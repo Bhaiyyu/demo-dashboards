@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Performance Report &middot; Guide &middot; Blue Maple Foundation</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --card:#fff; --border:#e3e6ec; --text:#1f2937; --muted:#6b7280;
+    --blue:#1d4ed8; --blue-dk:#1e3a8a; --blue-lt:#dbeafe; --blue-50:#eff6ff;
+    --accent:#0b1e54;
+    --ok:#16a34a; --warn:#d97706; --alert:#dc2626;
+    --row-hover:#f1f5f9;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,'Inter',Segoe UI,Roboto,sans-serif;
+    font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .top-nav{
+    position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--border);
+    padding:10px 22px;display:flex;align-items:center;gap:14px
+  }
+  .top-nav .logo{height:32px;width:32px;display:inline-flex}
+  .top-nav .logo svg{height:100%;width:100%}
+  .top-nav .brand-name{font-size:14px;font-weight:700;color:var(--blue-dk);
+    letter-spacing:.04em}
+  .top-nav .spacer{flex:1}
+  .top-nav a{font-size:13px;color:var(--text);font-weight:500}
+  .top-nav a.cta{background:var(--blue);color:#fff;padding:6px 14px;border-radius:6px;font-weight:600}
+  .top-nav a.cta:hover{background:var(--blue-dk);text-decoration:none}
+
+  .hero{background:linear-gradient(135deg,#0b1e54 0%, #1d4ed8 70%, #3b82f6 100%);
+    color:#fff;padding:64px 22px 56px;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;
+    background-image:radial-gradient(circle at 15% 30%, rgba(255,255,255,.08), transparent 40%),
+    radial-gradient(circle at 85% 70%, rgba(255,255,255,.05), transparent 40%);}
+  .hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1}
+  .hero .eyebrow{font-size:12px;font-weight:700;color:#bfdbfe;
+    letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
+  .hero h1{font-size:42px;font-weight:800;margin:0 0 14px;line-height:1.15;letter-spacing:-.01em}
+  .hero h2{font-size:32px;font-weight:800;margin:0 0 14px;line-height:1.2}
+  .hero .lede{font-size:18px;color:rgba(255,255,255,.85);max-width:720px;margin:0;line-height:1.55}
+  .hero .stats{display:flex;gap:36px;margin-top:30px;flex-wrap:wrap}
+  .hero .stats .stat .n{font-size:30px;font-weight:800;color:#fff}
+  .hero .stats .stat .l{font-size:11px;color:#bfdbfe;text-transform:uppercase;
+    letter-spacing:.1em;margin-top:2px;font-weight:600}
+  .hero .actions{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+  .hero .actions a{padding:12px 22px;border-radius:8px;font-weight:600;font-size:15px;
+    display:inline-flex;align-items:center;gap:8px}
+  .hero .actions .primary{background:#fff;color:var(--blue-dk)}
+  .hero .actions .primary:hover{background:#bfdbfe;text-decoration:none}
+  .hero .actions .secondary{background:rgba(255,255,255,.12);color:#fff;
+    border:1px solid rgba(255,255,255,.3)}
+  .hero .actions .secondary:hover{background:rgba(255,255,255,.2);text-decoration:none}
+
+  main{max-width:1100px;margin:0 auto;padding:48px 22px}
+  section{margin-bottom:56px}
+  section h2{font-size:26px;font-weight:800;margin:0 0 6px;color:var(--blue-dk);
+    letter-spacing:-.01em}
+  section h2 .num{display:inline-block;font-size:12px;font-weight:700;color:var(--blue);
+    background:var(--blue-lt);padding:2px 8px;border-radius:10px;
+    margin-right:10px;vertical-align:middle;letter-spacing:.05em}
+  section h3{font-size:18px;font-weight:700;margin:24px 0 8px;color:var(--text)}
+  section .sub{color:var(--muted);font-size:14px;margin:0 0 24px}
+  section p{margin:0 0 14px}
+  section ul{margin:0 0 14px;padding-left:22px}
+  section li{margin:6px 0}
+  section li strong{color:var(--blue-dk)}
+  .pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;
+    border-radius:10px;background:var(--blue-50);color:var(--blue-dk);
+    letter-spacing:.04em;margin:0 4px 4px 0}
+  .pill.warn{background:#fef3c7;color:#92400e}
+  .pill.ok{background:#dcfce7;color:#166534}
+  .pill.bad{background:#fee2e2;color:#991b1b}
+  code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+    background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:.92em}
+
+  .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:18px;margin:24px 0}
+  .feat-card{background:var(--card);border:1px solid var(--border);
+    border-radius:10px;padding:18px}
+  .feat-card .icon{font-size:22px;margin-bottom:8px}
+  .feat-card h4{margin:0 0 6px;font-size:15px;color:var(--blue-dk)}
+  .feat-card p{font-size:13px;color:var(--muted);margin:0;line-height:1.5}
+
+  .step{display:flex;gap:18px;align-items:flex-start;margin:30px 0;
+    padding:18px;background:var(--card);border:1px solid var(--border);
+    border-radius:10px}
+  .step .n{flex-shrink:0;width:32px;height:32px;border-radius:50%;
+    background:var(--blue);color:#fff;font-weight:700;
+    display:flex;align-items:center;justify-content:center;font-size:14px}
+  .step .body{flex:1;min-width:0}
+  .step h4{margin:0 0 4px;font-size:16px}
+  .step p{margin:0 0 8px;font-size:14px;color:var(--text)}
+  .step .tip{font-size:12px;color:var(--muted);font-style:italic;margin-top:6px}
+
+  figure{margin:18px 0;border:1px solid var(--border);border-radius:8px;
+    overflow:hidden;background:#fafbfc;text-align:center}
+  /* Display each screenshot at no larger than its natural pixel size so small clips
+     (sidebar, detail panels, waterfalls) stay crisp instead of being upscaled. */
+  figure img{max-width:100%;height:auto;display:block;margin:0 auto;
+    image-rendering:-webkit-optimize-contrast}
+  figcaption{padding:8px 14px;font-size:12px;color:var(--muted);
+    background:#fff;border-top:1px solid var(--border);text-align:left}
+
+  .data-table{width:100%;border-collapse:collapse;margin:14px 0;
+    background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+  .data-table th{background:var(--blue-50);color:var(--blue-dk);
+    font-size:11px;text-transform:uppercase;letter-spacing:.06em;
+    padding:8px 12px;text-align:left;border-bottom:1px solid var(--border)}
+  .data-table td{padding:8px 12px;border-bottom:1px solid var(--border);font-size:14px;vertical-align:top}
+  .data-table tr:last-child td{border-bottom:none}
+
+  .callout{background:var(--blue-50);border-left:4px solid var(--blue);
+    padding:14px 18px;border-radius:6px;margin:18px 0;font-size:14px}
+  .callout strong{color:var(--blue-dk)}
+
+  .footer-cta{background:linear-gradient(135deg,#0b1e54,#1d4ed8);color:#fff;
+    padding:48px 22px;text-align:center;border-radius:12px;margin:48px 0 0}
+  .footer-cta h3{font-size:24px;margin:0 0 8px;color:#fff;font-weight:800}
+  .footer-cta p{color:rgba(255,255,255,.8);margin:0 0 22px;font-size:15px}
+  .footer-cta a{background:#fff;color:var(--blue-dk);padding:12px 24px;
+    border-radius:8px;font-weight:700;display:inline-block}
+  .footer-cta a:hover{background:#bfdbfe;text-decoration:none}
+
+  footer.page-footer{padding:24px 22px;text-align:center;font-size:12px;color:#9ca3af}
+
+  .dashboard-card{background:var(--card);border:1px solid var(--border);
+    border-radius:14px;overflow:hidden;display:flex;flex-direction:column;
+    transition:box-shadow .15s,transform .15s}
+  .dashboard-card:hover{box-shadow:0 8px 24px rgba(0,0,0,.08);transform:translateY(-2px)}
+  .dashboard-card .thumb{aspect-ratio:16/9;background:#0b1e54;
+    background-size:cover;background-position:top center;border-bottom:1px solid var(--border)}
+  .dashboard-card .body{padding:20px 22px;display:flex;flex-direction:column;flex:1}
+  .dashboard-card h3{margin:0 0 8px;font-size:18px;color:var(--blue-dk)}
+  .dashboard-card .lede{color:var(--muted);font-size:13.5px;margin:0 0 14px;line-height:1.55;flex:1}
+  .dashboard-card .meta{font-size:11px;color:var(--blue);
+    text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:10px}
+  .dashboard-card .actions{display:flex;gap:10px;margin-top:auto}
+  .dashboard-card .actions a{padding:8px 14px;border-radius:6px;font-size:13px;font-weight:600;
+    text-align:center;flex:1}
+  .dashboard-card .actions .primary{background:var(--blue);color:#fff}
+  .dashboard-card .actions .primary:hover{background:var(--blue-dk);text-decoration:none}
+  .dashboard-card .actions .secondary{background:var(--blue-50);color:var(--blue-dk);
+    border:1px solid var(--blue-lt)}
+  .dashboard-card .actions .secondary:hover{background:var(--blue-lt);text-decoration:none}
+
+  .toc{background:var(--card);border:1px solid var(--border);border-radius:10px;
+    padding:14px 18px;margin:0 0 32px;font-size:13px;display:flex;gap:18px;flex-wrap:wrap}
+  .toc strong{color:var(--blue-dk);margin-right:6px}
+  .toc a{color:var(--text)}
+
+  
+  .group-heading{font-size:18px;font-weight:800;color:var(--blue-dk);
+    margin:8px 0 4px;display:flex;align-items:center;gap:10px;letter-spacing:-.005em}
+  .group-tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.14em;
+    text-transform:uppercase;padding:3px 9px;border-radius:12px}
+  .group-tag-inv{background:#dcfce7;color:#15803d}
+  .group-tag-ops{background:#dbeafe;color:#1e3a8a}
+  .group-sub{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+  @media (max-width:720px){
+    .hero h1{font-size:30px}
+    .hero h2{font-size:24px}
+    .hero .lede{font-size:15px}
+    .step{padding:14px;gap:12px}
+    main{padding:32px 16px}
+    section h2{font-size:22px}
+  }
+</style>
+</head>
+<body>
+<nav class="top-nav">
+  <span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -52 100 104" aria-label="Blue Maple Foundation">
+  <g>
+    <rect x="-1.2" y="36" width="2.4" height="14" rx="1" fill="#1e3a8a"/>
+    <path fill="#2563eb" stroke="#1e3a8a" stroke-width="1" stroke-linejoin="round"
+          d="M0,-46
+             L7,-26 L24,-30 L17,-13 L33,-6 L19,3 L37,12 L23,18 L28,36 L9,28 L0,42 L-9,28 L-28,36 L-23,18 L-37,12 L-19,3 L-33,-6 L-17,-13 L-24,-30 L-7,-26 Z"/>
+  </g>
+</svg></span>
+  <a href="index.html" class="brand-name">Blue Maple Foundation</a>
+  <span class="spacer"></span>
+  <a href="index.html">Overview</a>
+  <a href="performance-guide.html">Performance</a>
+  <a href="signoffs-guide.html">Sign-offs</a>
+  <a href="private-recon-guide.html">Private Recon</a>
+  <a href="public-recon-guide.html">Public Recon</a>
+  <a href="dealflow-guide.html">Dealflow</a>
+  <a href="canoe-guide.html">Canoe</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Dashboard 1 of 4 &middot; Multi-snapshot &middot; PDF &rarr; Interactive</div>
+    <h2>Performance Report Dashboard</h2>
+    <p class="lede">A multi-snapshot interactive view of monthly performance reports. Cascading Month &rarr; Run Date pickers, manager detail panel with valuation waterfalls, benchmark deltas, and peer rankings &mdash; all rendered from raw PDF inputs that nobody wants to read.</p>
+    <div class="stats">
+      <div class="stat"><div class="n">245+</div><div class="l">Managers per report</div></div>
+      <div class="stat"><div class="n">15+</div><div class="l">Historical snapshots</div></div>
+      <div class="stat"><div class="n">4</div><div class="l">Sections rendered</div></div>
+      <div class="stat"><div class="n">~350KB</div><div class="l">Self-contained HTML</div></div>
+    </div>
+    <div class="actions">
+      <a href="performance.html" class="primary">Open live demo &nbsp;&rsaquo;</a>
+      <a href="index.html" class="secondary">&lsaquo; All dashboards</a>
+    </div>
+  </div>
+</div>
+
+<main>
+<div class="toc">
+  <strong>On this page:</strong>
+  <a href="#why">Why it exists</a>
+  <a href="#data">Data sources</a>
+  <a href="#features">Salient features</a>
+  <a href="#guide">How to use</a>
+</div>
+
+<section id="why">
+  <h2><span class="num">01</span>Why this exists</h2>
+  <p>Every month the internal reporting team (usually operations or risk) publishes a 23-page Performance Report PDF: cover, summary tables, absolute &amp; relative returns, dollar PnL, public &amp; private valuation bridges, peer rankings, co-investments. Each section is a wall of tables. <strong>Pulling any one manager's story</strong> &mdash; "what was Manager X's FYTD vs benchmark, and how has that changed month over month?" &mdash; means cross-referencing four tables on four pages and scrolling back through a folder of last quarter's PDFs.</p>
+  <p>The investment team needs to answer that question fast, often in front of the CIO or the board. The dashboard turns 23 pages of static tables into one interactive screen where every manager is one click away.</p>
+  <div class="callout">
+    <strong>Concrete pain killed:</strong> "Get me Manager X's last six months of FYTD returns vs. their benchmark, plus their valuation bridge for the current quarter" used to be ~20 minutes of scrolling. It's now ~5 seconds.
+  </div>
+</section>
+
+<section id="data">
+  <h2><span class="num">02</span>Data sources &amp; pipeline</h2>
+  <p>The dashboard is built by a single Python script (<code>build_dashboard.py</code>) that walks a folder of PDFs and produces one self-contained HTML file.</p>
+  <table class="data-table">
+    <thead><tr><th>Source</th><th>Format</th><th>What it gives us</th></tr></thead>
+    <tbody>
+      <tr><td>Monthly Performance Report</td><td>PDF (15+ tables)</td><td>Returns, NAV, weights, valuation bridges, PnL, peer rank</td></tr>
+      <tr><td>Manager Aliases file</td><td>JSON (optional)</td><td>Collapses fund rebrands across snapshots</td></tr>
+      <tr><td>Internal CRM (live mode)</td><td>HTTP API</td><td>Meeting notes &amp; research linked to each manager</td></tr>
+    </tbody>
+  </table>
+  <p>Per-section parsing is pdfplumber + careful column-count invariants. The Summary table has 6 columns, Absolute % Returns has 7, the public valuation bridge has 11, and the private bridge has 13. Each parser knows exactly how many trailing numerics to pop off each line and what to do with the leftover label. Benchmark rows ("Russell 3000", "MSCI ACWI") need a second reparse at 5 columns so trailing digits in the benchmark name aren't eaten as data.</p>
+  <p>Fuzzy matching links each parsed manager to the internal CRM record (~1,150 entries) with a combined SequenceMatcher + token-set + brand-prefix score. Current match rate: <strong>235 of 245 (96%)</strong>; the unmatched ones are typically tiny side-pockets and terminated funds.</p>
+</section>
+
+<section id="features">
+  <h2><span class="num">03</span>Salient features</h2>
+  <div class="card-grid">
+    <div class="feat-card"><div class="icon">&#x1F4C5;</div><h4>Multi-snapshot browser</h4><p>Cascading Month &rarr; Run Date dropdowns let you switch between any historical report instantly. Every section re-renders with the picked snapshot's data.</p></div>
+    <div class="feat-card"><div class="icon">&#x1F50D;</div><h4>Manager detail panel</h4><p>Click any manager in any section and the right pane shows: hero stats, valuation bridge (waterfall), returns vs benchmark, dollar PnL, flows &amp; drivers, contribution to LTP, and recent CRM notes.</p></div>
+    <div class="feat-card"><div class="icon">&#x1F4C8;</div><h4>Peer rank by sub-class</h4><p>Each manager's rank within its sub-asset-class is computed live (e.g. &quot;#1 of 9 in U.S. Equity&quot;) and shown alongside their hero stats.</p></div>
+    <div class="feat-card"><div class="icon">&#x26A1;</div><h4>Cross-snapshot trends</h4><p>Click &quot;Trends&quot; in the sidebar to see LTP NAV and FYTD returns charted across every historical report &mdash; one line per asset class.</p></div>
+    <div class="feat-card"><div class="icon">&#x1F517;</div><h4>CRM integration</h4><p>Live mode hits the internal CRM at <code>localhost:8080</code> and surfaces matched meeting notes inline. Static mode (this demo) hides the CRM widgets gracefully.</p></div>
+    <div class="feat-card"><div class="icon">&#x1F517;</div><h4>Aliases for rebrands</h4><p>Optional <code>manager_aliases.json</code> collapses fund renames across snapshots so trend lines don't break when a manager rebrands mid-year.</p></div>
+  </div>
+  <p>An important design choice: <strong>the waterfall chart always renders if bridge data exists for the manager</strong>, even if you clicked them from the Returns or PnL tables. One consistent panel shape across sections.</p>
+</section>
+
+<section id="guide">
+  <h2><span class="num">04</span>How to use it</h2>
+  <p class="sub">The walkthrough below assumes the demo is open at <a href="performance.html">performance.html</a>.</p>
+
+  <div class="step">
+  <div class="n">1</div>
+  <div class="body"><h4>Land on the Summary section</h4><p>The default view is the Performance Summary &mdash; four tables stacked top-to-bottom: Headline Returns, NAV &amp; Weights by Asset Class, Modified Dietz Absolute Returns, and Modified Dietz Relative Returns. Each row is one asset class or sub-asset-class.</p><div class="tip">Tip &mdash; The current snapshot is shown in the top-right hero bar (e.g. &quot;As of 31-Mar-2026, Source: PDF + Backstop&quot;).</div><figure><img src="screenshots/perf-01-hero.png" alt="Default landing view &mdash; Performance Summary section with four stacked tables." loading="lazy"><figcaption>Default landing view &mdash; Performance Summary section with four stacked tables.</figcaption></figure></div>
+</div>
+
+  <div class="step">
+  <div class="n">2</div>
+  <div class="body"><h4>Switch between historical snapshots</h4><p>Use the Month and Run Date dropdowns in the top-right of the hero. Picking a different month re-renders every section with that snapshot's data &mdash; tables, manager detail panel, trends, the lot.</p><div class="tip">Tip &mdash; Run dates are nested under each month, so you can see exactly which version of a month's report you're looking at (final vs. preliminary).</div><figure><img src="screenshots/perf-10-snapshot-picker.png" alt="Snapshot picker in the hero bar &mdash; cascading Month / Run Date dropdowns." loading="lazy"><figcaption>Snapshot picker in the hero bar &mdash; cascading Month / Run Date dropdowns.</figcaption></figure></div>
+</div>
+
+  <div class="step">
+  <div class="n">3</div>
+  <div class="body"><h4>Navigate sections from the left sidebar</h4><p>Six sections live in the sidebar: Performance Summary, Absolute % Returns, Absolute $ PnL, Valuation Bridges, Trends, Compare Snapshots, Manager Aliases. The active section is highlighted; click another to swap the main panel.</p><figure><img src="screenshots/perf-02-sidebar.png" alt="Sidebar navigation &mdash; section list plus build stamp at the bottom." loading="lazy"><figcaption>Sidebar navigation &mdash; section list plus build stamp at the bottom.</figcaption></figure></div>
+</div>
+
+  <div class="step">
+  <div class="n">4</div>
+  <div class="body"><h4>Open the Absolute % Returns view</h4><p>The most-used section. Each manager row shows NAV, Unfunded, MTD, YTD, FYTD, 1Y, and 3Y returns alongside their benchmark. Color-tinted by sub-asset-class headers so the hierarchy is visually obvious.</p><figure><img src="screenshots/perf-05-abs-returns.png" alt="Absolute % Returns &mdash; manager-level returns grouped by sub-asset class." loading="lazy"><figcaption>Absolute % Returns &mdash; manager-level returns grouped by sub-asset class.</figcaption></figure></div>
+</div>
+
+  <div class="step">
+  <div class="n">5</div>
+  <div class="body"><h4>Drill into a manager</h4><p>Click any manager row in any table. The right-hand detail pane fills with their full profile: name &amp; asset class crumb, four hero stats (NAV, Weight, FYTD %, 1Y %), valuation bridge waterfall, returns-vs-benchmark line chart, dollar PnL by period, flow drivers, and contribution to total LTP in basis points.</p><div class="tip">Tip &mdash; Private fund managers also get TVPI &amp; IRR cards plus vintage / age / commitment / unfunded-percent.</div><figure><img src="screenshots/perf-03-manager-detail.png" alt="Manager detail panel filled after clicking a row." loading="lazy"><figcaption>Manager detail panel filled after clicking a row.</figcaption></figure></div>
+</div>
+
+  <div class="step">
+  <div class="n">6</div>
+  <div class="body"><h4>Read the valuation bridge</h4><p>Every waterfall has the same five-step shape: <strong>Start NAV &rarr; inflows &rarr; outflows &rarr; PnL / MV Change &rarr; End NAV</strong>. The labels swap by fund type &mdash; public funds show <em>Subscriptions &rarr; Redemptions &rarr; PnL</em>, private funds show <em>Calls &rarr; Distributions &rarr; MV Change</em>. Private funds also display vintage, TVPI, and IRR summary cards above the waterfall.</p><figure><img src="screenshots/perf-08-waterfall.png" alt="Valuation bridge close-up &mdash; five bars: Start NAV, two cash-flow components, PnL, End NAV." loading="lazy"><figcaption>Valuation bridge close-up &mdash; five bars: Start NAV, two cash-flow components, PnL, End NAV.</figcaption></figure></div>
+</div>
+
+  <div class="step">
+  <div class="n">7</div>
+  <div class="body"><h4>Jump to PnL or Bridges</h4><p>The Absolute $ PnL section shows dollar contribution to LTP (NAV-weighted) so you can quickly see who moved the needle this month. The Valuation Bridges section gives you the full bridge tables for every fund on one screen.</p><figure><img src="screenshots/perf-06-abs-pnl.png" alt="Absolute $ PnL section &mdash; dollar contributions per manager." loading="lazy"><figcaption>Absolute $ PnL section &mdash; dollar contributions per manager.</figcaption></figure></div>
+</div>
+
+  <div class="step">
+  <div class="n">8</div>
+  <div class="body"><h4>Look at cross-snapshot trends</h4><p>The Trends section breaks out of the single-snapshot view. Pick LTP NAV or FYTD return and you get a line chart per asset class across every snapshot ingested. Hover any point to see the exact value and snapshot date.</p><figure><img src="screenshots/perf-09-trends.png" alt="Trends section &mdash; cross-snapshot lines for total LTP and per asset class." loading="lazy"><figcaption>Trends section &mdash; cross-snapshot lines for total LTP and per asset class.</figcaption></figure></div>
+</div>
+
+  <div class="step">
+  <div class="n">9</div>
+  <div class="body"><h4>Resize the panes</h4><p>Drag the green vertical bars between the sidebar, main panel, and detail panel to give yourself more room. Double-click a bar to reset that pane to its default width. Widths persist in <code>localStorage</code> per browser.</p><div class="tip">Tip &mdash; Useful when you're focused on the detail panel and want to shrink the table on the left.</div></div>
+</div>
+
+  <div class="step">
+  <div class="n">10</div>
+  <div class="body"><h4>Export the current view</h4><p>The CSV button next to the snapshot picker downloads whatever's currently on screen as a CSV. Useful for pasting into emails or board materials without re-extracting from the PDF.</p><div class="tip">Tip &mdash; In live mode (not this demo) the export also includes the matched CRM document IDs as a trailing column.</div></div>
+</div>
+</section>
+
+<div class="footer-cta">
+  <h3>Open the live demo</h3>
+  <p>Click any manager, drag any pane, switch any snapshot &mdash; it's all wired up.</p>
+  <a href="performance.html">Open Performance Dashboard &rsaquo;</a>
+</div>
+
+</main>
+
+<footer class="page-footer">
+  All names, fund identifiers and financial figures shown are fictional and have no relation to any real entity.
+</footer>
+</body>
+</html>

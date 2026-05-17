@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recon Sign-offs &middot; Guide &middot; Blue Maple Foundation</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --card:#fff; --border:#e3e6ec; --text:#1f2937; --muted:#6b7280;
+    --blue:#1d4ed8; --blue-dk:#1e3a8a; --blue-lt:#dbeafe; --blue-50:#eff6ff;
+    --accent:#0b1e54;
+    --ok:#16a34a; --warn:#d97706; --alert:#dc2626;
+    --row-hover:#f1f5f9;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,'Inter',Segoe UI,Roboto,sans-serif;
+    font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .top-nav{
+    position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--border);
+    padding:10px 22px;display:flex;align-items:center;gap:14px
+  }
+  .top-nav .logo{height:32px;width:32px;display:inline-flex}
+  .top-nav .logo svg{height:100%;width:100%}
+  .top-nav .brand-name{font-size:14px;font-weight:700;color:var(--blue-dk);
+    letter-spacing:.04em}
+  .top-nav .spacer{flex:1}
+  .top-nav a{font-size:13px;color:var(--text);font-weight:500}
+  .top-nav a.cta{background:var(--blue);color:#fff;padding:6px 14px;border-radius:6px;font-weight:600}
+  .top-nav a.cta:hover{background:var(--blue-dk);text-decoration:none}
+
+  .hero{background:linear-gradient(135deg,#0b1e54 0%, #1d4ed8 70%, #3b82f6 100%);
+    color:#fff;padding:64px 22px 56px;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;
+    background-image:radial-gradient(circle at 15% 30%, rgba(255,255,255,.08), transparent 40%),
+    radial-gradient(circle at 85% 70%, rgba(255,255,255,.05), transparent 40%);}
+  .hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1}
+  .hero .eyebrow{font-size:12px;font-weight:700;color:#bfdbfe;
+    letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
+  .hero h1{font-size:42px;font-weight:800;margin:0 0 14px;line-height:1.15;letter-spacing:-.01em}
+  .hero h2{font-size:32px;font-weight:800;margin:0 0 14px;line-height:1.2}
+  .hero .lede{font-size:18px;color:rgba(255,255,255,.85);max-width:720px;margin:0;line-height:1.55}
+  .hero .stats{display:flex;gap:36px;margin-top:30px;flex-wrap:wrap}
+  .hero .stats .stat .n{font-size:30px;font-weight:800;color:#fff}
+  .hero .stats .stat .l{font-size:11px;color:#bfdbfe;text-transform:uppercase;
+    letter-spacing:.1em;margin-top:2px;font-weight:600}
+  .hero .actions{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+  .hero .actions a{padding:12px 22px;border-radius:8px;font-weight:600;font-size:15px;
+    display:inline-flex;align-items:center;gap:8px}
+  .hero .actions .primary{background:#fff;color:var(--blue-dk)}
+  .hero .actions .primary:hover{background:#bfdbfe;text-decoration:none}
+  .hero .actions .secondary{background:rgba(255,255,255,.12);color:#fff;
+    border:1px solid rgba(255,255,255,.3)}
+  .hero .actions .secondary:hover{background:rgba(255,255,255,.2);text-decoration:none}
+
+  main{max-width:1100px;margin:0 auto;padding:48px 22px}
+  section{margin-bottom:56px}
+  section h2{font-size:26px;font-weight:800;margin:0 0 6px;color:var(--blue-dk);
+    letter-spacing:-.01em}
+  section h2 .num{display:inline-block;font-size:12px;font-weight:700;color:var(--blue);
+    background:var(--blue-lt);padding:2px 8px;border-radius:10px;
+    margin-right:10px;vertical-align:middle;letter-spacing:.05em}
+  section h3{font-size:18px;font-weight:700;margin:24px 0 8px;color:var(--text)}
+  section .sub{color:var(--muted);font-size:14px;margin:0 0 24px}
+  section p{margin:0 0 14px}
+  section ul{margin:0 0 14px;padding-left:22px}
+  section li{margin:6px 0}
+  section li strong{color:var(--blue-dk)}
+  .pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;
+    border-radius:10px;background:var(--blue-50);color:var(--blue-dk);
+    letter-spacing:.04em;margin:0 4px 4px 0}
+  .pill.warn{background:#fef3c7;color:#92400e}
+  .pill.ok{background:#dcfce7;color:#166534}
+  .pill.bad{background:#fee2e2;color:#991b1b}
+  code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+    background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:.92em}
+
+  .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:18px;margin:24px 0}
+  .feat-card{background:var(--card);border:1px solid var(--border);
+    border-radius:10px;padding:18px}
+  .feat-card .icon{font-size:22px;margin-bottom:8px}
+  .feat-card h4{margin:0 0 6px;font-size:15px;color:var(--blue-dk)}
+  .feat-card p{font-size:13px;color:var(--muted);margin:0;line-height:1.5}
+
+  .step{display:flex;gap:18px;align-items:flex-start;margin:30px 0;
+    padding:18px;background:var(--card);border:1px solid var(--border);
+    border-radius:10px}
+  .step .n{flex-shrink:0;width:32px;height:32px;border-radius:50%;
+    background:var(--blue);color:#fff;font-weight:700;
+    display:flex;align-items:center;justify-content:center;font-size:14px}
+  .step .body{flex:1;min-width:0}
+  .step h4{margin:0 0 4px;font-size:16px}
+  .step p{margin:0 0 8px;font-size:14px;color:var(--text)}
+  .step .tip{font-size:12px;color:var(--muted);font-style:italic;margin-top:6px}
+
+  figure{margin:18px 0;border:1px solid var(--border);border-radius:8px;
+    overflow:hidden;background:#fafbfc;text-align:center}
+  /* Display each screenshot at no larger than its natural pixel size so small clips
+     (sidebar, detail panels, waterfalls) stay crisp instead of being upscaled. */
+  figure img{max-width:100%;height:auto;display:block;margin:0 auto;
+    image-rendering:-webkit-optimize-contrast}
+  figcaption{padding:8px 14px;font-size:12px;color:var(--muted);
+    background:#fff;border-top:1px solid var(--border);text-align:left}
+
+  .data-table{width:100%;border-collapse:collapse;margin:14px 0;
+    background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+  .data-table th{background:var(--blue-50);color:var(--blue-dk);
+    font-size:11px;text-transform:uppercase;letter-spacing:.06em;
+    padding:8px 12px;text-align:left;border-bottom:1px solid var(--border)}
+  .data-table td{padding:8px 12px;border-bottom:1px solid var(--border);font-size:14px;vertical-align:top}
+  .data-table tr:last-child td{border-bottom:none}
+
+  .callout{background:var(--blue-50);border-left:4px solid var(--blue);
+    padding:14px 18px;border-radius:6px;margin:18px 0;font-size:14px}
+  .callout strong{color:var(--blue-dk)}
+
+  .footer-cta{background:linear-gradient(135deg,#0b1e54,#1d4ed8);color:#fff;
+    padding:48px 22px;text-align:center;border-radius:12px;margin:48px 0 0}
+  .footer-cta h3{font-size:24px;margin:0 0 8px;color:#fff;font-weight:800}
+  .footer-cta p{color:rgba(255,255,255,.8);margin:0 0 22px;font-size:15px}
+  .footer-cta a{background:#fff;color:var(--blue-dk);padding:12px 24px;
+    border-radius:8px;font-weight:700;display:inline-block}
+  .footer-cta a:hover{background:#bfdbfe;text-decoration:none}
+
+  footer.page-footer{padding:24px 22px;text-align:center;font-size:12px;color:#9ca3af}
+
+  .dashboard-card{background:var(--card);border:1px solid var(--border);
+    border-radius:14px;overflow:hidden;display:flex;flex-direction:column;
+    transition:box-shadow .15s,transform .15s}
+  .dashboard-card:hover{box-shadow:0 8px 24px rgba(0,0,0,.08);transform:translateY(-2px)}
+  .dashboard-card .thumb{aspect-ratio:16/9;background:#0b1e54;
+    background-size:cover;background-position:top center;border-bottom:1px solid var(--border)}
+  .dashboard-card .body{padding:20px 22px;display:flex;flex-direction:column;flex:1}
+  .dashboard-card h3{margin:0 0 8px;font-size:18px;color:var(--blue-dk)}
+  .dashboard-card .lede{color:var(--muted);font-size:13.5px;margin:0 0 14px;line-height:1.55;flex:1}
+  .dashboard-card .meta{font-size:11px;color:var(--blue);
+    text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:10px}
+  .dashboard-card .actions{display:flex;gap:10px;margin-top:auto}
+  .dashboard-card .actions a{padding:8px 14px;border-radius:6px;font-size:13px;font-weight:600;
+    text-align:center;flex:1}
+  .dashboard-card .actions .primary{background:var(--blue);color:#fff}
+  .dashboard-card .actions .primary:hover{background:var(--blue-dk);text-decoration:none}
+  .dashboard-card .actions .secondary{background:var(--blue-50);color:var(--blue-dk);
+    border:1px solid var(--blue-lt)}
+  .dashboard-card .actions .secondary:hover{background:var(--blue-lt);text-decoration:none}
+
+  .toc{background:var(--card);border:1px solid var(--border);border-radius:10px;
+    padding:14px 18px;margin:0 0 32px;font-size:13px;display:flex;gap:18px;flex-wrap:wrap}
+  .toc strong{color:var(--blue-dk);margin-right:6px}
+  .toc a{color:var(--text)}
+
+  
+  .group-heading{font-size:18px;font-weight:800;color:var(--blue-dk);
+    margin:8px 0 4px;display:flex;align-items:center;gap:10px;letter-spacing:-.005em}
+  .group-tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.14em;
+    text-transform:uppercase;padding:3px 9px;border-radius:12px}
+  .group-tag-inv{background:#dcfce7;color:#15803d}
+  .group-tag-ops{background:#dbeafe;color:#1e3a8a}
+  .group-sub{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+  @media (max-width:720px){
+    .hero h1{font-size:30px}
+    .hero h2{font-size:24px}
+    .hero .lede{font-size:15px}
+    .step{padding:14px;gap:12px}
+    main{padding:32px 16px}
+    section h2{font-size:22px}
+  }
+</style>
+</head>
+<body>
+<nav class="top-nav">
+  <span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -52 100 104" aria-label="Blue Maple Foundation">
+  <g>
+    <rect x="-1.2" y="36" width="2.4" height="14" rx="1" fill="#1e3a8a"/>
+    <path fill="#2563eb" stroke="#1e3a8a" stroke-width="1" stroke-linejoin="round"
+          d="M0,-46
+             L7,-26 L24,-30 L17,-13 L33,-6 L19,3 L37,12 L23,18 L28,36 L9,28 L0,42 L-9,28 L-28,36 L-23,18 L-37,12 L-19,3 L-33,-6 L-17,-13 L-24,-30 L-7,-26 Z"/>
+  </g>
+</svg></span>
+  <a href="index.html" class="brand-name">Blue Maple Foundation</a>
+  <span class="spacer"></span>
+  <a href="index.html">Overview</a>
+  <a href="performance-guide.html">Performance</a>
+  <a href="signoffs-guide.html">Sign-offs</a>
+  <a href="private-recon-guide.html">Private Recon</a>
+  <a href="public-recon-guide.html">Public Recon</a>
+  <a href="dealflow-guide.html">Dealflow</a>
+  <a href="canoe-guide.html">Canoe</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Dashboard 2 of 4 &middot; Sign-off workflow &middot; Multi-source recon</div>
+    <h2>Recon Sign-offs Dashboard</h2>
+    <p class="lede">Side-by-side reconciliation of MSCI Excel against the Backstop PDF, with severity-tinted cells, auto-generated likely-cause hints, manager-level sign-off forms, and shared persistence for the whole team to see.</p>
+    <div class="stats">
+      <div class="stat"><div class="n">221</div><div class="l">Manager leaves reconciled</div></div>
+      <div class="stat"><div class="n">6</div><div class="l">Metrics per row</div></div>
+      <div class="stat"><div class="n">4</div><div class="l">Severity tiers</div></div>
+      <div class="stat"><div class="n">&plusmn;5 bps</div><div class="l">Default returns tolerance</div></div>
+    </div>
+    <div class="actions">
+      <a href="signoffs.html" class="primary">Open live demo &nbsp;&rsaquo;</a>
+      <a href="index.html" class="secondary">&lsaquo; All dashboards</a>
+    </div>
+  </div>
+</div>
+
+<main>
+<div class="toc">
+  <strong>On this page:</strong>
+  <a href="#why">Why it exists</a>
+  <a href="#data">Data sources</a>
+  <a href="#features">Salient features</a>
+  <a href="#guide">How to use</a>
+</div>
+
+<section id="why">
+  <h2><span class="num">01</span>Why this exists</h2>
+  <p>Monthly close: the team has two numbers for everything &mdash; what MSCI says, and what Backstop says. They don't match. Some differences are noise (rounding to one decimal on a $1B portfolio is &plusmn;$50K per row), some are real (a manager booked a redemption on the 30th but the PDF was generated on the 28th), some are bugs (a feeder fund was rolled up on one side but not the other).</p>
+  <p>Before this dashboard the workflow was a 200-row Excel with a "comments" column. People forgot which rows they'd checked, two reviewers signed off the same row independently with conflicting notes, and stale sign-offs from the previous month carried over silently when the new MSCI export landed.</p>
+  <div class="callout">
+    <strong>Concrete pain killed:</strong> Sign-off state used to live in tribal memory and one person's Excel. Now it's in a shared file the whole team sees, with timestamps, owners, and stale-signoff detection that fires when the underlying numbers move after you signed off.
+  </div>
+</section>
+
+<section id="data">
+  <h2><span class="num">02</span>Data sources &amp; pipeline</h2>
+  <table class="data-table">
+    <thead><tr><th>Side</th><th>Source</th><th>Pulls</th></tr></thead>
+    <tbody>
+      <tr><td>System A (left)</td><td>MSCI Performance Overview Export</td><td>xlsx &mdash; market value, MTD/YTD/FYTD/1Y/3Y returns, hierarchy via indent levels</td></tr>
+      <tr><td>System B (right)</td><td>Backstop Performance Report</td><td>PDF &mdash; same metrics, parsed with pdfplumber</td></tr>
+      <tr><td>Sign-off state</td><td><code>signoffs.js</code></td><td>Shared file on the team drive (one JS object keyed by ac/sub/manager)</td></tr>
+    </tbody>
+  </table>
+  <p>The Python build script walks both sources, normalises asset-class names (so "Credit &amp; Fixed Income" on one side matches "Fixed Income" on the other), flattens the four-level Excel hierarchy down to the three the PDF uses, and joins each row with fuzzy matching. Special cases handled: rollup feeders (one MSCI row vs. multiple Backstop rows or vice versa), unmatched rows on either side, and benchmark-only rows.</p>
+  <p>Per row the dashboard computes a <strong>delta</strong> and an <strong>effective delta</strong> &mdash; the effective delta accounts for the PDF's 1-decimal rounding precision (returns within &plusmn;5 bps, market value within &plusmn;$50K per row are treated as equal). The severity tier (<span class="pill ok">OK</span> <span class="pill warn">Warn</span> <span class="pill bad">Alert</span> <span class="pill">Missing</span>) is then assigned by metric-specific thresholds you can tune in the UI.</p>
+</section>
+
+<section id="features">
+  <h2><span class="num">03</span>Salient features</h2>
+  <div class="card-grid">
+    <div class="feat-card"><div class="icon">&#x1F4D1;</div><h4>Hierarchical view</h4><p>Asset Class &rarr; Sub-class &rarr; Manager. Expand-to-sub or expand-all buttons let you zoom in on just one segment or see everything.</p></div>
+    <div class="feat-card"><div class="icon">&#x1F3AF;</div><h4>Severity tinting</h4><p>Every cell is coloured by how far out of tolerance its delta is. <span class=&quot;pill ok&quot;>OK</span> rows stay white; <span class=&quot;pill warn&quot;>Warn</span> rows tint amber; <span class=&quot;pill bad&quot;>Alert</span> rows tint red; one-sided rows show as <span class=&quot;pill&quot;>Missing</span>.</p></div>
+    <div class="feat-card"><div class="icon">&#x1F4DD;</div><h4>Sign-off workflow</h4><p>Click a manager &rarr; detail panel opens &rarr; you see side-by-side values, leave a note, assign an owner, click &quot;Sign off&quot;. State is timestamped and saved.</p></div>
+    <div class="feat-card"><div class="icon">&#x1F4A1;</div><h4>Likely-cause hints</h4><p>For each unresolved row the engine generates plain-English hypotheses: &quot;MV differs but returns match &mdash; likely a valuation timing or FX or cash treatment difference.&quot; Six rule families cover the common cases.</p></div>
+    <div class="feat-card"><div class="icon">&#x1F501;</div><h4>Stale-signoff detection</h4><p>When the source data changes after you signed off, the row is flagged as stale until you re-validate. Prevents last month's approval from carrying forward silently.</p></div>
+    <div class="feat-card"><div class="icon">&#x1F39A;</div><h4>Tunable thresholds</h4><p>MV warn/alert, MV-relative warn/alert, and return warn/alert thresholds are all user-configurable and persist in <code>localStorage</code>.</p></div>
+    <div class="feat-card"><div class="icon">&#x1F50D;</div><h4>Multi-filter</h4><p>Drop-down: all rows / only warn-or-alert / only alerts / any metric out of tolerance / only unresolved / only one-sided. Plus a free-text search for manager names.</p></div>
+    <div class="feat-card"><div class="icon">&#x1F4BE;</div><h4>Shared file persistence</h4><p>Sign-offs save back to <code>signoffs.js</code> on the team drive. Anyone who opens the dashboard sees the latest state. Reviewer A's sign-off appears on Reviewer B's screen on next refresh.</p></div>
+  </div>
+</section>
+
+<section id="guide">
+  <h2><span class="num">04</span>How to use it</h2>
+  <p class="sub">Demo URL: <a href="signoffs.html">signoffs.html</a>. In the live version sign-offs persist to a shared file; in this demo they persist to your browser's localStorage.</p>
+
+  <div class="step">
+  <div class="n">1</div>
+  <div class="body"><h4>Open the dashboard and orient yourself</h4><p>Top bar shows the period (As of MM/DD/YYYY) and the source labels &mdash; &quot;Backstop PDF&quot; vs &quot;MSCI Excel&quot;. The toolbar below has a metric switcher (Market Value / MTD / YTD / FYTD / 1Y / 3Y), a filter dropdown, a search box, and the threshold settings.</p><figure><img src="screenshots/sign-01-hero.png" alt="Default view &mdash; hierarchical table with severity-tinted delta column." loading="lazy"><figcaption>Default view &mdash; hierarchical table with severity-tinted delta column.</figcaption></figure></div>
+</div>
+
+  <div class="step">
+  <div class="n">2</div>
+  <div class="body"><h4>Read the row layout</h4><p>Each row shows: a checkbox (sign-off state), the manager name with its asset-class crumb, MSCI value, Backstop value, raw delta, percent delta, and the match-type chip (direct / rollup / split / unmatched). Cell tint shows severity at a glance.</p><figure><img src="screenshots/sign-02-table.png" alt="Table close-up &mdash; severity tints, match-type chips, hierarchy indentation." loading="lazy"><figcaption>Table close-up &mdash; severity tints, match-type chips, hierarchy indentation.</figcaption></figure></div>
+</div>
+
+  <div class="step">
+  <div class="n">3</div>
+  <div class="body"><h4>Filter to only what needs attention</h4><p>Open the Filter dropdown and pick &quot;Only unresolved&quot; to hide rows already signed off. Or pick &quot;Any metric out of tolerance&quot; to surface rows where any of the six metrics (not just the current one) is flagged. Combine with the search box to scope further.</p><div class="tip">Tip &mdash; The filter dropdown auto-expands the tree to the level where unresolved rows live, so you don't have to manually drill down.</div><figure><img src="screenshots/sign-05-filter-unresolved.png" alt="Filter applied &mdash; only unresolved manager rows remain." loading="lazy"><figcaption>Filter applied &mdash; only unresolved manager rows remain.</figcaption></figure></div>
+</div>
+
+  <div class="step">
+  <div class="n">4</div>
+  <div class="body"><h4>Open a manager's detail panel</h4><p>Click any manager row. The right-hand pane shows: manager name + asset class header, side-by-side values for all six metrics (MV, MTD, YTD, FYTD, 1Y, 3Y) with deltas and effective deltas, the likely-cause hints, and the sign-off form.</p><figure><img src="screenshots/sign-03-detail-panel.png" alt="Detail panel for a manager &mdash; side-by-side values, hints, sign-off form." loading="lazy"><figcaption>Detail panel for a manager &mdash; side-by-side values, hints, sign-off form.</figcaption></figure></div>
+</div>
+
+  <div class="step">
+  <div class="n">5</div>
+  <div class="body"><h4>Read the auto-generated hints</h4><p>Below the side-by-side values, the dashboard lists plain-English hypotheses for what could explain the deltas. Examples: &quot;Market value differs materially but returns match &mdash; likely a valuation-timing, FX, or cash/accrual treatment difference&quot; or &quot;Period may predate the manager's inception in Backstop.&quot; Six rule families cover most cases.</p><div class="tip">Tip &mdash; The hints are heuristic, not authoritative &mdash; use them as a starting point. They're suggestive enough to short-circuit the obvious cases.</div></div>
+</div>
+
+  <div class="step">
+  <div class="n">6</div>
+  <div class="body"><h4>Sign the row off</h4><p>In the sign-off form: pick an owner from the dropdown, type a note explaining what you concluded, click the checkbox. The row is now timestamped to you. The dashboard captures a snapshot of the deltas at sign-off time &mdash; if those numbers change later, the row goes stale and re-prompts.</p><figure><img src="screenshots/sign-08-signed-row.png" alt="A signed-off row &mdash; checkbox ticked, owner assigned, note saved." loading="lazy"><figcaption>A signed-off row &mdash; checkbox ticked, owner assigned, note saved.</figcaption></figure></div>
+</div>
+
+  <div class="step">
+  <div class="n">7</div>
+  <div class="body"><h4>Tune the tolerance thresholds</h4><p>Open the Thresholds details panel (top of the toolbar). You can edit: MV warn/alert (absolute dollar), MV warn/alert (relative %), and return warn/alert (basis points). Defaults are conservative; adjust based on what your CIO cares about. Reset button restores defaults.</p><figure><img src="screenshots/sign-04-thresholds.png" alt="Thresholds panel &mdash; per-metric warn/alert cutoffs." loading="lazy"><figcaption>Thresholds panel &mdash; per-metric warn/alert cutoffs.</figcaption></figure></div>
+</div>
+
+  <div class="step">
+  <div class="n">8</div>
+  <div class="body"><h4>Save to the shared drive</h4><p>In the live version, when you've completed your sign-offs the &quot;Save to shared drive&quot; button downloads an updated <code>signoffs.js</code>. Drop it back into the shared folder, and the rest of the team sees your sign-offs on their next reload. The save button is disabled until you have unsaved changes &mdash; an &quot;All saved&quot; indicator confirms when you're sync'd.</p><div class="tip">Tip &mdash; In this demo, sign-offs persist to your browser's localStorage instead of a shared file, so they're per-machine.</div><figure><img src="screenshots/sign-07-toolbar.png" alt="Toolbar &mdash; metric switcher, filter, search, save indicator." loading="lazy"><figcaption>Toolbar &mdash; metric switcher, filter, search, save indicator.</figcaption></figure></div>
+</div>
+</section>
+
+<div class="footer-cta">
+  <h3>Try it &mdash; click a row, leave a note, watch it sign off</h3>
+  <p>State persists in your browser; refresh and your sign-offs are still there.</p>
+  <a href="signoffs.html">Open Sign-offs Dashboard &rsaquo;</a>
+</div>
+
+</main>
+
+<footer class="page-footer">
+  All names, fund identifiers and financial figures shown are fictional and have no relation to any real entity.
+</footer>
+</body>
+</html>

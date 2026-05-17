@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blue Maple Foundation &middot; Analytics Demos</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --card:#fff; --border:#e3e6ec; --text:#1f2937; --muted:#6b7280;
+    --blue:#1d4ed8; --blue-dk:#1e3a8a; --blue-lt:#dbeafe; --blue-50:#eff6ff;
+    --accent:#0b1e54;
+    --ok:#16a34a; --warn:#d97706; --alert:#dc2626;
+    --row-hover:#f1f5f9;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,'Inter',Segoe UI,Roboto,sans-serif;
+    font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .top-nav{
+    position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--border);
+    padding:10px 22px;display:flex;align-items:center;gap:14px
+  }
+  .top-nav .logo{height:32px;width:32px;display:inline-flex}
+  .top-nav .logo svg{height:100%;width:100%}
+  .top-nav .brand-name{font-size:14px;font-weight:700;color:var(--blue-dk);
+    letter-spacing:.04em}
+  .top-nav .spacer{flex:1}
+  .top-nav a{font-size:13px;color:var(--text);font-weight:500}
+  .top-nav a.cta{background:var(--blue);color:#fff;padding:6px 14px;border-radius:6px;font-weight:600}
+  .top-nav a.cta:hover{background:var(--blue-dk);text-decoration:none}
+
+  .hero{background:linear-gradient(135deg,#0b1e54 0%, #1d4ed8 70%, #3b82f6 100%);
+    color:#fff;padding:64px 22px 56px;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;
+    background-image:radial-gradient(circle at 15% 30%, rgba(255,255,255,.08), transparent 40%),
+    radial-gradient(circle at 85% 70%, rgba(255,255,255,.05), transparent 40%);}
+  .hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1}
+  .hero .eyebrow{font-size:12px;font-weight:700;color:#bfdbfe;
+    letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
+  .hero h1{font-size:42px;font-weight:800;margin:0 0 14px;line-height:1.15;letter-spacing:-.01em}
+  .hero h2{font-size:32px;font-weight:800;margin:0 0 14px;line-height:1.2}
+  .hero .lede{font-size:18px;color:rgba(255,255,255,.85);max-width:720px;margin:0;line-height:1.55}
+  .hero .stats{display:flex;gap:36px;margin-top:30px;flex-wrap:wrap}
+  .hero .stats .stat .n{font-size:30px;font-weight:800;color:#fff}
+  .hero .stats .stat .l{font-size:11px;color:#bfdbfe;text-transform:uppercase;
+    letter-spacing:.1em;margin-top:2px;font-weight:600}
+  .hero .actions{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+  .hero .actions a{padding:12px 22px;border-radius:8px;font-weight:600;font-size:15px;
+    display:inline-flex;align-items:center;gap:8px}
+  .hero .actions .primary{background:#fff;color:var(--blue-dk)}
+  .hero .actions .primary:hover{background:#bfdbfe;text-decoration:none}
+  .hero .actions .secondary{background:rgba(255,255,255,.12);color:#fff;
+    border:1px solid rgba(255,255,255,.3)}
+  .hero .actions .secondary:hover{background:rgba(255,255,255,.2);text-decoration:none}
+
+  main{max-width:1100px;margin:0 auto;padding:48px 22px}
+  section{margin-bottom:56px}
+  section h2{font-size:26px;font-weight:800;margin:0 0 6px;color:var(--blue-dk);
+    letter-spacing:-.01em}
+  section h2 .num{display:inline-block;font-size:12px;font-weight:700;color:var(--blue);
+    background:var(--blue-lt);padding:2px 8px;border-radius:10px;
+    margin-right:10px;vertical-align:middle;letter-spacing:.05em}
+  section h3{font-size:18px;font-weight:700;margin:24px 0 8px;color:var(--text)}
+  section .sub{color:var(--muted);font-size:14px;margin:0 0 24px}
+  section p{margin:0 0 14px}
+  section ul{margin:0 0 14px;padding-left:22px}
+  section li{margin:6px 0}
+  section li strong{color:var(--blue-dk)}
+  .pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;
+    border-radius:10px;background:var(--blue-50);color:var(--blue-dk);
+    letter-spacing:.04em;margin:0 4px 4px 0}
+  .pill.warn{background:#fef3c7;color:#92400e}
+  .pill.ok{background:#dcfce7;color:#166534}
+  .pill.bad{background:#fee2e2;color:#991b1b}
+  code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+    background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:.92em}
+
+  .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:18px;margin:24px 0}
+  .feat-card{background:var(--card);border:1px solid var(--border);
+    border-radius:10px;padding:18px}
+  .feat-card .icon{font-size:22px;margin-bottom:8px}
+  .feat-card h4{margin:0 0 6px;font-size:15px;color:var(--blue-dk)}
+  .feat-card p{font-size:13px;color:var(--muted);margin:0;line-height:1.5}
+
+  .step{display:flex;gap:18px;align-items:flex-start;margin:30px 0;
+    padding:18px;background:var(--card);border:1px solid var(--border);
+    border-radius:10px}
+  .step .n{flex-shrink:0;width:32px;height:32px;border-radius:50%;
+    background:var(--blue);color:#fff;font-weight:700;
+    display:flex;align-items:center;justify-content:center;font-size:14px}
+  .step .body{flex:1;min-width:0}
+  .step h4{margin:0 0 4px;font-size:16px}
+  .step p{margin:0 0 8px;font-size:14px;color:var(--text)}
+  .step .tip{font-size:12px;color:var(--muted);font-style:italic;margin-top:6px}
+
+  figure{margin:18px 0;border:1px solid var(--border);border-radius:8px;
+    overflow:hidden;background:#fafbfc;text-align:center}
+  /* Display each screenshot at no larger than its natural pixel size so small clips
+     (sidebar, detail panels, waterfalls) stay crisp instead of being upscaled. */
+  figure img{max-width:100%;height:auto;display:block;margin:0 auto;
+    image-rendering:-webkit-optimize-contrast}
+  figcaption{padding:8px 14px;font-size:12px;color:var(--muted);
+    background:#fff;border-top:1px solid var(--border);text-align:left}
+
+  .data-table{width:100%;border-collapse:collapse;margin:14px 0;
+    background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+  .data-table th{background:var(--blue-50);color:var(--blue-dk);
+    font-size:11px;text-transform:uppercase;letter-spacing:.06em;
+    padding:8px 12px;text-align:left;border-bottom:1px solid var(--border)}
+  .data-table td{padding:8px 12px;border-bottom:1px solid var(--border);font-size:14px;vertical-align:top}
+  .data-table tr:last-child td{border-bottom:none}
+
+  .callout{background:var(--blue-50);border-left:4px solid var(--blue);
+    padding:14px 18px;border-radius:6px;margin:18px 0;font-size:14px}
+  .callout strong{color:var(--blue-dk)}
+
+  .footer-cta{background:linear-gradient(135deg,#0b1e54,#1d4ed8);color:#fff;
+    padding:48px 22px;text-align:center;border-radius:12px;margin:48px 0 0}
+  .footer-cta h3{font-size:24px;margin:0 0 8px;color:#fff;font-weight:800}
+  .footer-cta p{color:rgba(255,255,255,.8);margin:0 0 22px;font-size:15px}
+  .footer-cta a{background:#fff;color:var(--blue-dk);padding:12px 24px;
+    border-radius:8px;font-weight:700;display:inline-block}
+  .footer-cta a:hover{background:#bfdbfe;text-decoration:none}
+
+  footer.page-footer{padding:24px 22px;text-align:center;font-size:12px;color:#9ca3af}
+
+  .dashboard-card{background:var(--card);border:1px solid var(--border);
+    border-radius:14px;overflow:hidden;display:flex;flex-direction:column;
+    transition:box-shadow .15s,transform .15s}
+  .dashboard-card:hover{box-shadow:0 8px 24px rgba(0,0,0,.08);transform:translateY(-2px)}
+  .dashboard-card .thumb{aspect-ratio:16/9;background:#0b1e54;
+    background-size:cover;background-position:top center;border-bottom:1px solid var(--border)}
+  .dashboard-card .body{padding:20px 22px;display:flex;flex-direction:column;flex:1}
+  .dashboard-card h3{margin:0 0 8px;font-size:18px;color:var(--blue-dk)}
+  .dashboard-card .lede{color:var(--muted);font-size:13.5px;margin:0 0 14px;line-height:1.55;flex:1}
+  .dashboard-card .meta{font-size:11px;color:var(--blue);
+    text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:10px}
+  .dashboard-card .actions{display:flex;gap:10px;margin-top:auto}
+  .dashboard-card .actions a{padding:8px 14px;border-radius:6px;font-size:13px;font-weight:600;
+    text-align:center;flex:1}
+  .dashboard-card .actions .primary{background:var(--blue);color:#fff}
+  .dashboard-card .actions .primary:hover{background:var(--blue-dk);text-decoration:none}
+  .dashboard-card .actions .secondary{background:var(--blue-50);color:var(--blue-dk);
+    border:1px solid var(--blue-lt)}
+  .dashboard-card .actions .secondary:hover{background:var(--blue-lt);text-decoration:none}
+
+  .toc{background:var(--card);border:1px solid var(--border);border-radius:10px;
+    padding:14px 18px;margin:0 0 32px;font-size:13px;display:flex;gap:18px;flex-wrap:wrap}
+  .toc strong{color:var(--blue-dk);margin-right:6px}
+  .toc a{color:var(--text)}
+
+  
+  .group-heading{font-size:18px;font-weight:800;color:var(--blue-dk);
+    margin:8px 0 4px;display:flex;align-items:center;gap:10px;letter-spacing:-.005em}
+  .group-tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.14em;
+    text-transform:uppercase;padding:3px 9px;border-radius:12px}
+  .group-tag-inv{background:#dcfce7;color:#15803d}
+  .group-tag-ops{background:#dbeafe;color:#1e3a8a}
+  .group-sub{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+  @media (max-width:720px){
+    .hero h1{font-size:30px}
+    .hero h2{font-size:24px}
+    .hero .lede{font-size:15px}
+    .step{padding:14px;gap:12px}
+    main{padding:32px 16px}
+    section h2{font-size:22px}
+  }
+</style>
+</head>
+<body>
+<nav class="top-nav">
+  <span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -52 100 104" aria-label="Blue Maple Foundation">
+  <g>
+    <rect x="-1.2" y="36" width="2.4" height="14" rx="1" fill="#1e3a8a"/>
+    <path fill="#2563eb" stroke="#1e3a8a" stroke-width="1" stroke-linejoin="round"
+          d="M0,-46
+             L7,-26 L24,-30 L17,-13 L33,-6 L19,3 L37,12 L23,18 L28,36 L9,28 L0,42 L-9,28 L-28,36 L-23,18 L-37,12 L-19,3 L-33,-6 L-17,-13 L-24,-30 L-7,-26 Z"/>
+  </g>
+</svg></span>
+  <a href="index.html" class="brand-name">Blue Maple Foundation</a>
+  <span class="spacer"></span>
+  <a href="index.html">Overview</a>
+  <a href="performance-guide.html">Performance</a>
+  <a href="signoffs-guide.html">Sign-offs</a>
+  <a href="private-recon-guide.html">Private Recon</a>
+  <a href="public-recon-guide.html">Public Recon</a>
+  <a href="dealflow-guide.html">Dealflow</a>
+  <a href="canoe-guide.html">Canoe</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Blue Maple Foundation &middot; Investment Operations Demos</div>
+    <h1>Six dashboards across both halves<br>of an investment office.</h1>
+    <p class="lede">A working portfolio of internal tools spanning the two sides of the desk:
+    <strong>four operations dashboards</strong> for the ops &amp; recon team (data reconciliation, sign-offs, document retrieval)
+    and <strong>two investments dashboards</strong> for the investment team (performance reporting and the manager-research pipeline).
+    Built to replace Excel pivots, PDF squinting, and the back-and-forth emails that start with &ldquo;does this number look right to you?&rdquo;</p>
+    <div class="stats">
+      <div class="stat"><div class="n">4</div><div class="l">Operations tools</div></div>
+      <div class="stat"><div class="n">2</div><div class="l">Investment tools</div></div>
+      <div class="stat"><div class="n">247</div><div class="l">Managers tracked</div></div>
+      <div class="stat"><div class="n">1,400+</div><div class="l">Fund-period rows reconciled</div></div>
+    </div>
+    <div class="actions">
+      <a href="performance.html" class="primary">Open a live demo &nbsp;&rsaquo;</a>
+      <a href="#dashboards" class="secondary">Browse all six</a>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<section>
+  <h2><span class="num">Why</span>The problems these solve</h2>
+  <p class="sub">Investment offices run a handful of workflows that don't fit cleanly into any single SaaS tool. The six dashboards in this collection cover four of them &mdash; data reconciliation, performance reporting, document gathering, and dealflow tracking.</p>
+
+  <h3>1. Reconciling three different &ldquo;systems of record&rdquo;</h3>
+  <p>An investment team running a long-term capital pool typically pulls fund data from <strong>three independent systems</strong>:</p>
+  <ul>
+    <li><strong>An analytics platform</strong> (MSCI Caissa, Solovis, etc.) &mdash; the platform investment teams use to slice returns, run attribution, and produce board materials</li>
+    <li><strong>An official system of record</strong> &mdash; usually a custodian (BNY, Northern Trust, State Street) holding the authoritative cash flows, NAV, and tax lots</li>
+    <li><strong>The manager itself</strong> &mdash; quarterly capital account statements (PCAPs) and monthly factsheets, almost always PDFs</li>
+  </ul>
+  <p>None of these agree, and the gaps matter: a 3% difference on a $100M fund is $3M, and the recon team gets paged when it shows up in board materials. <strong>&rarr; Private Recon, Public Recon, Recon Sign-offs.</strong></p>
+
+  <h3>2. Pulling stories out of a 23-page monthly PDF</h3>
+  <p>The internal reporting team (typically operations or risk) publishes a 23-page Performance Report each month: cover page, summary tables, absolute and relative returns, dollar PnL, public and private valuation bridges, peer rankings, co-investments. The data is all there &mdash; but answering one specific question, like &ldquo;what was Manager X's FYTD vs benchmark, and how has that changed month over month?&rdquo; still means cross-referencing four tables on four pages and scrolling back through a folder of last quarter's PDFs. <strong>&rarr; Performance Report Dashboard.</strong></p>
+
+  <h3>3. Finding the right document, fast</h3>
+  <p>Capital calls, distribution notices, K-1s, audited financials &mdash; all flow into the team's document store (Canoe Intelligence is the market leader). The vendor's native UI works one-document-at-a-time, but the team's actual job is usually batch: &ldquo;pull every 2025 capital call from a specific sponsor, organized by fund, for the tax team.&rdquo; That's a several-hours-of-clicking exercise. Tax season multiplies it by a hundred. <strong>&rarr; Canoe Documents.</strong></p>
+
+  <h3>4. Tracking the manager research pipeline</h3>
+  <p>New manager research lives in scattered emails, Excel screening sheets, and people's memory. As the pipeline grows from a dozen to fifty active conversations, items drop &mdash; an intro thread goes cold, a diligence task gets assigned twice, a fund's target close slips by unnoticed. Onboarding a new analyst is slow; answering &ldquo;what's the status of Manager X's fund III?&rdquo; should not require pinging two people on Teams. <strong>&rarr; Dealflow Tracker.</strong></p>
+</section>
+
+<section id="dashboards">
+  <h2><span class="num">Demos</span>The six dashboards</h2>
+  <p class="sub">Grouped by which team uses them day to day. Click any card to open the live demo, or read the guide for the why, the data, the features, and a step-by-step walkthrough.</p>
+
+  <h3 class="group-heading"><span class="group-tag group-tag-inv">Investments</span> Tools the portfolio team lives in</h3>
+  <p class="group-sub">Read-and-decide tools &mdash; how the portfolio is doing, and who is next in the pipeline.</p>
+  <div class="card-grid">
+
+    <div class="dashboard-card">
+      <div class="thumb" style="background-image:url(screenshots/perf-01-hero.png)"></div>
+      <div class="body">
+        <div class="meta">Multi-snapshot &middot; 245+ managers</div>
+        <h3>Performance Report Dashboard</h3>
+        <p class="lede">Interactive view of every monthly performance report. Cascading Month &rarr; Run Date pickers, manager detail panels with valuation waterfalls and benchmark deltas, peer rankings, and cross-snapshot trends &mdash; all from raw PDF inputs.</p>
+        <div class="actions">
+          <a href="performance.html" class="primary">Open demo</a>
+          <a href="performance-guide.html" class="secondary">Read the guide</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-card">
+      <div class="thumb" style="background-image:url(screenshots/deal-01-hero.png)"></div>
+      <div class="body">
+        <div class="meta">Pipeline &middot; Kanban &middot; Multi-user</div>
+        <h3>Dealflow Tracker</h3>
+        <p class="lede">FastAPI + SQLite pipeline tool for the manager-research team. Every prospective manager, every fund, every diligence task in one workspace &mdash; with Kanban-style task boards, comments, document uploads, and a fundraise calendar.</p>
+        <div class="actions">
+          <a href="dealflow/index.html" class="primary">Open demo</a>
+          <a href="dealflow-guide.html" class="secondary">Read the guide</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <h3 class="group-heading" style="margin-top:36px"><span class="group-tag group-tag-ops">Operations</span> Tools the ops &amp; recon team lives in</h3>
+  <p class="group-sub">Reconciliation, sign-off, and document-retrieval tools &mdash; how the numbers get checked and the files get found.</p>
+  <div class="card-grid">
+
+    <div class="dashboard-card">
+      <div class="thumb" style="background-image:url(screenshots/priv-01-hero.png)"></div>
+      <div class="body">
+        <div class="meta">Quarterly &middot; PCAP extraction</div>
+        <h3>Private Fund Recon</h3>
+        <p class="lede">Three-way reconciliation across MSCI, Backstop, and PDF capital account statements for ~160 private funds across multiple quarters. Includes a scatter explorer with selectable axes (any system &times; any metric) plus a column visibility picker.</p>
+        <div class="actions">
+          <a href="private-recon.html" class="primary">Open demo</a>
+          <a href="private-recon-guide.html" class="secondary">Read the guide</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-card">
+      <div class="thumb" style="background-image:url(screenshots/pub-01-hero.png)"></div>
+      <div class="body">
+        <div class="meta">Monthly &middot; Returns &amp; PnL</div>
+        <h3>Public Fund Recon</h3>
+        <p class="lede">Same recon engine for publicly traded funds &mdash; 11 metrics per system (returns + PnL across MTD, YTD, FYTD, 1Y, 3Y), 33 metric columns total. Column picker hides 22 columns by default for a clean monthly review view.</p>
+        <div class="actions">
+          <a href="public-recon.html" class="primary">Open demo</a>
+          <a href="public-recon-guide.html" class="secondary">Read the guide</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-card">
+      <div class="thumb" style="background-image:url(screenshots/sign-01-hero.png)"></div>
+      <div class="body">
+        <div class="meta">Sign-off workflow &middot; Multi-source recon</div>
+        <h3>Recon Sign-offs Dashboard</h3>
+        <p class="lede">Compares the MSCI Excel export against the Backstop PDF row-by-row, tinted by tolerance severity. Reviewers click a manager, read the auto-generated likely-cause hints, leave a note, and sign off. Approvals persist to a shared file the whole team reads.</p>
+        <div class="actions">
+          <a href="signoffs.html" class="primary">Open demo</a>
+          <a href="signoffs-guide.html" class="secondary">Read the guide</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-card">
+      <div class="thumb" style="background-image:url(screenshots/canoe-01-hero.png)"></div>
+      <div class="body">
+        <div class="meta">API client &middot; NL search &middot; Voice input</div>
+        <h3>Canoe Documents</h3>
+        <p class="lede">Natural-language search and one-click batch downloads over the team's Canoe document store. Type &ldquo;all 2025 capital calls from Stonehaven Group&rdquo; and Claude turns it into a Canoe filter; results stream in; download arrives pre-organized.</p>
+        <div class="actions">
+          <a href="canoe/index.html" class="primary">Open demo</a>
+          <a href="canoe-guide.html" class="secondary">Read the guide</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">How</span>Engineering notes</h2>
+  <div class="callout" style="border-left-color:#16a34a;background:#dcfce7">
+    <strong style="color:#166534">LLM-powered PCAP extraction.</strong>
+    The recon dashboards don't ask the user to re-key numbers from a PDF. An LLM (Anthropic Claude) reads every quarterly capital account statement and extracts the seven fields the recon team needs &mdash; commitment, unfunded, paid-in, distributions, NAV, DPI, TVPI &mdash; with a per-field confidence score and the verbatim source snippet. The same workflow at a typical mid-sized investment office is outsourced to a data-extraction vendor (Canoe, Backstop's PCAP service, Cogent) at <strong>tens to hundreds of thousands of dollars per year</strong> in subscription and per-statement fees. Here it's a few cents per PDF and runs as part of the same Python pipeline that builds the dashboards.
+  </div>
+  <p>All six dashboards run <strong>fully client-side in the demo</strong> &mdash; no backend, no build pipeline, no framework at runtime. The first four are a single self-contained HTML file each with the data baked into a <code>const</code> block. The Dealflow tracker is a folder of ~200 pre-rendered HTML pages. The Canoe dashboard is its original frontend plus a fake-fetch shim that serves anonymized API responses from an inline JS object. Three properties that matter on shared drives and SharePoint:</p>
+  <ul>
+    <li><strong>Portable.</strong> Drop the file anywhere &mdash; SharePoint, Slack, Netlify, a USB stick &mdash; and it just works.</li>
+    <li><strong>Versionable.</strong> A snapshot is one file. <code>git log</code> on a folder of them gives a complete audit trail of what every report said at every point in time.</li>
+    <li><strong>Offline-friendly.</strong> No CDN dependencies, no API calls, no auth flows. Open the file, see the data.</li>
+  </ul>
+  <p>The data side is a Python pipeline: pdfplumber for table extraction, SQLAlchemy + SQLite for the recon stores, the Anthropic API for ambiguous PDF fields with confidence scores, rapidfuzz for cross-system manager matching. The dashboards in this demo collection are produced by an <code>build_demos.py</code> script that takes the production data, anonymises all identifying names with mountain-themed pseudonyms, and jitters every financial figure by &plusmn;5&ndash;15%.</p>
+</section>
+
+<div class="footer-cta">
+  <h3>Pick one and dive in</h3>
+  <p>Each dashboard's guide page covers the problem, the data, the salient features, and a step-by-step walkthrough.</p>
+  <a href="#dashboards">See all six dashboards</a>
+</div>
+
+</main>
+
+<footer class="page-footer">
+  All names, fund identifiers and financial figures shown are fictional and have no relation to any real entity.
+</footer>
+</body>
+</html>

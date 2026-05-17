@@ -1,0 +1,1293 @@
+<!doctype html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calendar — Dealflow Tracker</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23006d3b'%3E%3Cpath d='M17.75 2c-2.5 0-4.7 1.2-6.1 3.05C10.2 3.2 8 2 5.5 2 3.6 2 2 3.6 2 5.5c0 6.4 5.2 11.6 11.6 11.6.6 0 1.1-.05 1.7-.13v4.53a.5.5 0 0 0 1 0v-4.7c4.6-1.05 8.1-5.15 8.1-10.05C24.4 4.5 21.4 2 17.75 2z'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+  <script src="https://unpkg.com/htmx.org@1.9.12" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="static/app.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans:  ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+          },
+          colors: {
+            // Forest-green ramp (matches Canoe + CRM)
+            primary: {
+              50:'#f0f9f3', 100:'#dcefe2', 200:'#b8dec5', 300:'#8bc7a1',
+              400:'#5fac7c', 500:'#3d9261', 600:'#006d3b', 700:'#005a30',
+              800:'#004a28', 900:'#003a1f',
+            },
+            // Earth/sand accent
+            earth: {
+              50:'#faf8f3', 100:'#f3ede0', 200:'#e6d9bf', 300:'#d4be93',
+              400:'#bfa066', 500:'#a68548', 600:'#8a6b36', 700:'#6b522a',
+            },
+            // Sky/water teal accent — used for "In Progress" status
+            sky2: {
+              50:'#eef7f9', 100:'#d4ebef', 200:'#a8d7df', 300:'#7bc3cf',
+              400:'#4ea4b4', 500:'#3a8a96', 600:'#2d6e78', 700:'#21525a',
+            },
+            // Keep the legacy `brand` key as an alias so older classes still work.
+            brand: {
+              50:'#f0f9f3', 100:'#dcefe2', 200:'#b8dec5', 300:'#8bc7a1',
+              400:'#5fac7c', 500:'#3d9261', 600:'#006d3b', 700:'#005a30',
+              800:'#004a28', 900:'#003a1f',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; background: #f8f9f6; }
+    h1, h2, .serif { font-family: 'Source Serif 4', Georgia, serif; letter-spacing: -0.01em; }
+  </style>
+</head>
+<body class="h-full antialiased text-slate-800">
+  
+  <div class="flex h-full">
+    <aside class="w-64 shrink-0 bg-primary-900 text-white flex flex-col">
+  <div class="px-5 py-5 border-b border-white/10">
+    <div class="flex items-center gap-3">
+      <div class="h-9 w-9 rounded-lg bg-gradient-to-br from-primary-400 to-primary-700 grid place-content-center shadow-sm">
+        <svg class="h-5 w-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.75 2c-2.5 0-4.7 1.2-6.1 3.05C10.2 3.2 8 2 5.5 2 3.6 2 2 3.6 2 5.5c0 6.4 5.2 11.6 11.6 11.6.6 0 1.1-.05 1.7-.13v4.53a.5.5 0 0 0 1 0v-4.7c4.6-1.05 8.1-5.15 8.1-10.05C24.4 4.5 21.4 2 17.75 2z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="serif text-base font-semibold leading-tight">Dealflow Tracker</div>
+        <div class="text-[10px] uppercase tracking-[0.16em] text-primary-200/70">Blue Maple Foundation</div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="px-3 py-4 flex-1 text-sm">
+    <div class="text-[10px] uppercase tracking-wider text-primary-200/60 px-3 mb-2 font-semibold">Workspace</div>
+    <a href="index.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-white/10 ">
+      <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M3 4h14v2H3V4zm0 5h14v2H3V9zm0 5h14v2H3v-2z"/></svg>
+      Pipeline
+    </a>
+    <a href="dashboard.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-white/10 ">
+      <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M2 11h4v7H2v-7zm6-6h4v13H8V5zm6 3h4v10h-4V8z"/></svg>
+      Dashboards
+    </a>
+    <a href="calendar.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-white/10 bg-white/10 font-semibold">
+      <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M6 2a1 1 0 011 1v1h6V3a1 1 0 112 0v1h1a2 2 0 012 2v11a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2h1V3a1 1 0 011-1zm10 7H4v8h12V9zM4 7h12V6H4v1z" clip-rule="evenodd"/></svg>
+      Calendar
+    </a>
+    <a href="my-tasks.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-white/10 ">
+      <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a2 2 0 012-2h2.586A2 2 0 019 2.586l1 1A2 2 0 0011.414 4H15a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V4z"/></svg>
+      My Tasks
+    </a>
+  </nav>
+
+  <div class="px-3 py-3 border-t border-white/10">
+    <div class="flex items-center gap-2 px-2 py-2 rounded-lg bg-white/5">
+      <div class="h-8 w-8 rounded-full grid place-content-center text-xs font-semibold text-white"
+           style="background-color: #6366f1">
+        E
+      </div>
+      <div class="flex-1 min-w-0">
+        <div class="text-xs font-semibold truncate">Erin</div>
+        <a href="#" class="text-[11px] text-primary-200/80 hover:text-white">Switch user</a>
+      </div>
+    </div>
+  </div>
+</aside>
+    <main class="flex-1 overflow-y-auto">
+      
+<div class="px-8 py-5 border-b border-slate-200 bg-white">
+  <div class="flex items-center justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-bold tracking-tight text-slate-900">Calendar</h1>
+      <p class="text-sm text-slate-500 mt-0.5">Meetings, task deadlines, fundraise closes, and completed work — all in one place.</p>
+    </div>
+    <a href="meeting-new.html"
+       class="inline-flex items-center gap-1.5 rounded-lg bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold px-4 py-2 shadow-sm">
+      <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"/></svg>
+      New meeting
+    </a>
+  </div>
+
+  <!-- Toolbar: month nav · scope · tag filters -->
+  <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-2">
+      <a href="?month=2026-02&scope=all&tag=All"
+         class="h-8 w-8 grid place-content-center rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600">
+        <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path d="M12.79 5.23a.75.75 0 010 1.06L9.06 10l3.73 3.71a.75.75 0 11-1.06 1.06l-4.25-4.24a.75.75 0 010-1.06l4.25-4.24a.75.75 0 011.06 0z"/></svg>
+      </a>
+      <h2 class="serif text-xl font-semibold text-slate-900 min-w-[12ch] text-center">March 2026</h2>
+      <a href="?month=2026-04&scope=all&tag=All"
+         class="h-8 w-8 grid place-content-center rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600">
+        <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path d="M7.21 5.23a.75.75 0 011.06 0l4.25 4.24a.75.75 0 010 1.06l-4.25 4.24a.75.75 0 11-1.06-1.06L10.94 10 7.21 6.29a.75.75 0 010-1.06z"/></svg>
+      </a>
+      <a href="calendar.html"
+         class="ml-2 text-xs font-semibold text-primary-700 hover:text-primary-900 underline-offset-2 hover:underline">Today</a>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <!-- Scope toggle -->
+      <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-white text-xs font-semibold">
+        <a href="?month=2026-03&scope=mine&tag=All&selected=2026-03-29"
+           class="px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900">My events</a>
+        <a href="?month=2026-03&scope=all&tag=All&selected=2026-03-29"
+           class="px-3 py-1.5 rounded-md bg-primary-600 text-white">Team</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tag legend / filter chips -->
+  <div class="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
+    <a href="?month=2026-03&scope=all&tag=All&selected=2026-03-29"
+       class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold
+              bg-slate-900 text-white border-slate-900">
+      All tags
+    </a>
+    
+      <a href="?month=2026-03&scope=all&tag=Manager Meeting&selected=2026-03-29"
+         class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-semibold
+                bg-white text-slate-600 border-slate-200 hover:bg-slate-50">
+        <span class="h-1.5 w-1.5 rounded-full" style="background-color: #006d3b"></span>
+        Manager Meeting
+      </a>
+    
+      <a href="?month=2026-03&scope=all&tag=Internal IC&selected=2026-03-29"
+         class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-semibold
+                bg-white text-slate-600 border-slate-200 hover:bg-slate-50">
+        <span class="h-1.5 w-1.5 rounded-full" style="background-color: #7c3aed"></span>
+        Internal IC
+      </a>
+    
+      <a href="?month=2026-03&scope=all&tag=Reference Call&selected=2026-03-29"
+         class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-semibold
+                bg-white text-slate-600 border-slate-200 hover:bg-slate-50">
+        <span class="h-1.5 w-1.5 rounded-full" style="background-color: #d97706"></span>
+        Reference Call
+      </a>
+    
+      <a href="?month=2026-03&scope=all&tag=DD Onsite&selected=2026-03-29"
+         class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-semibold
+                bg-white text-slate-600 border-slate-200 hover:bg-slate-50">
+        <span class="h-1.5 w-1.5 rounded-full" style="background-color: #a68548"></span>
+        DD Onsite
+      </a>
+    
+      <a href="?month=2026-03&scope=all&tag=Quarterly Check-in&selected=2026-03-29"
+         class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-semibold
+                bg-white text-slate-600 border-slate-200 hover:bg-slate-50">
+        <span class="h-1.5 w-1.5 rounded-full" style="background-color: #3a8a96"></span>
+        Quarterly Check-in
+      </a>
+    
+      <a href="?month=2026-03&scope=all&tag=Fundraise Deadline&selected=2026-03-29"
+         class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-semibold
+                bg-white text-slate-600 border-slate-200 hover:bg-slate-50">
+        <span class="h-1.5 w-1.5 rounded-full" style="background-color: #ea580c"></span>
+        Fundraise Deadline
+      </a>
+    
+      <a href="?month=2026-03&scope=all&tag=Other&selected=2026-03-29"
+         class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-semibold
+                bg-white text-slate-600 border-slate-200 hover:bg-slate-50">
+        <span class="h-1.5 w-1.5 rounded-full" style="background-color: #64748b"></span>
+        Other
+      </a>
+    
+  </div>
+</div>
+
+<div class="px-8 py-6 grid grid-cols-12 gap-6">
+  <!-- Month grid -->
+  <section class="col-span-8 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+    <div class="grid grid-cols-7 border-b border-slate-200 bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500 font-semibold">
+      
+        <div class="px-3 py-2 text-center">Sun</div>
+      
+        <div class="px-3 py-2 text-center">Mon</div>
+      
+        <div class="px-3 py-2 text-center">Tue</div>
+      
+        <div class="px-3 py-2 text-center">Wed</div>
+      
+        <div class="px-3 py-2 text-center">Thu</div>
+      
+        <div class="px-3 py-2 text-center">Fri</div>
+      
+        <div class="px-3 py-2 text-center">Sat</div>
+      
+    </div>
+    <div class="grid grid-cols-7 grid-rows-6">
+      
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-03-01"
+             hx-get="/calendar/day?date_iso=2026-03-01&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-03-01"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-700
+                ">1</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-03-02"
+             hx-get="/calendar/day?date_iso=2026-03-02&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-03-02"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-700
+                ">2</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-03-03"
+             hx-get="/calendar/day?date_iso=2026-03-03&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-03-03"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-700
+                ">3</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-03-04"
+             hx-get="/calendar/day?date_iso=2026-03-04&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-03-04"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-700
+                ">4</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-03-05"
+             hx-get="/calendar/day?date_iso=2026-03-05&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-03-05"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-700
+                ">5</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-03-06"
+             hx-get="/calendar/day?date_iso=2026-03-06&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-03-06"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-700
+                ">6</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-03-07"
+             hx-get="/calendar/day?date_iso=2026-03-07&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-03-07"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-700
+                ">7</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+      
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-03-08"
+             hx-get="/calendar/day?date_iso=2026-03-08&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-03-08"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-700
+                ">8</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-03-09"
+             hx-get="/calendar/day?date_iso=2026-03-09&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-03-09"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-700
+                ">9</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-03-10"
+             hx-get="/calendar/day?date_iso=2026-03-10&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-03-10"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-700
+                ">10</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-03-11"
+             hx-get="/calendar/day?date_iso=2026-03-11&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-03-11"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-700
+                ">11</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-03-12"
+             hx-get="/calendar/day?date_iso=2026-03-12&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-03-12"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-700
+                ">12</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-03-13"
+             hx-get="/calendar/day?date_iso=2026-03-13&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-03-13"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-700
+                ">13</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-03-14"
+             hx-get="/calendar/day?date_iso=2026-03-14&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-03-14"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-700
+                ">14</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+      
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-03-15"
+             hx-get="/calendar/day?date_iso=2026-03-15&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-03-15"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-700
+                ">15</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-03-16"
+             hx-get="/calendar/day?date_iso=2026-03-16&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-03-16"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-700
+                ">16</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-03-17"
+             hx-get="/calendar/day?date_iso=2026-03-17&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-03-17"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-700
+                ">17</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-03-18"
+             hx-get="/calendar/day?date_iso=2026-03-18&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-03-18"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-700
+                ">18</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-03-19"
+             hx-get="/calendar/day?date_iso=2026-03-19&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-03-19"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-700
+                ">19</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-03-20"
+             hx-get="/calendar/day?date_iso=2026-03-20&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-03-20"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-700
+                ">20</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-03-21"
+             hx-get="/calendar/day?date_iso=2026-03-21&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-03-21"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-700
+                ">21</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+      
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-03-22"
+             hx-get="/calendar/day?date_iso=2026-03-22&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-03-22"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-700
+                ">22</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-03-23"
+             hx-get="/calendar/day?date_iso=2026-03-23&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-03-23"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-700
+                ">23</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-03-24"
+             hx-get="/calendar/day?date_iso=2026-03-24&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-03-24"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-700
+                ">24</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-03-25"
+             hx-get="/calendar/day?date_iso=2026-03-25&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-03-25"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-700
+                ">25</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+                <div class="flex items-center gap-1 text-[10px] truncate
+                            opacity-70">
+                  <span class="h-1.5 w-1.5 rounded-full shrink-0" style="background-color: #d97706"></span>
+                  <span class="font-mono text-slate-500">09:45</span>
+                  <span class="truncate text-slate-700">Eaglecrest Impact Partners - GP visit</span>
+                </div>
+              
+                <div class="flex items-center gap-1 text-[10px] truncate
+                            opacity-70">
+                  <span class="h-1.5 w-1.5 rounded-full shrink-0" style="background-color: #3a8a96"></span>
+                  <span class="font-mono text-slate-500">16:00</span>
+                  <span class="truncate text-slate-700">Intro call - Meadowlark Asset Management</span>
+                </div>
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-03-26"
+             hx-get="/calendar/day?date_iso=2026-03-26&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-03-26"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-700
+                ">26</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-03-27"
+             hx-get="/calendar/day?date_iso=2026-03-27&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-03-27"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-700
+                ">27</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-03-28"
+             hx-get="/calendar/day?date_iso=2026-03-28&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-03-28"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-700
+                ">28</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+      
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-03-29"
+             hx-get="/calendar/day?date_iso=2026-03-29&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-03-29"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    
+                    !bg-primary-50/50 ring-1 ring-primary-300 ring-inset">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-700
+                ">29</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+                <div class="flex items-center gap-1 text-[10px] truncate
+                            ">
+                  <span class="h-1.5 w-1.5 rounded-full shrink-0" style="background-color: #006d3b"></span>
+                  <span class="font-mono text-slate-500">14:45</span>
+                  <span class="truncate text-slate-700">Intro call - Stonebridge Management</span>
+                </div>
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-03-30"
+             hx-get="/calendar/day?date_iso=2026-03-30&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-03-30"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-700
+                ">30</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-03-31"
+             hx-get="/calendar/day?date_iso=2026-03-31&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-03-31"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-700
+                ">31</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-04-01"
+             hx-get="/calendar/day?date_iso=2026-04-01&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-04-01"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    bg-slate-50/40 text-slate-300
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-300">1</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-04-02"
+             hx-get="/calendar/day?date_iso=2026-04-02&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-04-02"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    bg-slate-50/40 text-slate-300
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-300">2</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-04-03"
+             hx-get="/calendar/day?date_iso=2026-04-03&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-04-03"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    bg-slate-50/40 text-slate-300
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-300">3</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-04-04"
+             hx-get="/calendar/day?date_iso=2026-04-04&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-04-04"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    bg-slate-50/40 text-slate-300
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-300">4</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+      
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-04-05"
+             hx-get="/calendar/day?date_iso=2026-04-05&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-04-05"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    bg-slate-50/40 text-slate-300
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-300">5</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-04-06"
+             hx-get="/calendar/day?date_iso=2026-04-06&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-04-06"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    bg-slate-50/40 text-slate-300
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-300">6</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-04-07"
+             hx-get="/calendar/day?date_iso=2026-04-07&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-04-07"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    bg-slate-50/40 text-slate-300
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-300">7</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-04-08"
+             hx-get="/calendar/day?date_iso=2026-04-08&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-04-08"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    bg-slate-50/40 text-slate-300
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-300">8</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-04-09"
+             hx-get="/calendar/day?date_iso=2026-04-09&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-04-09"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    bg-slate-50/40 text-slate-300
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-300">9</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-04-10"
+             hx-get="/calendar/day?date_iso=2026-04-10&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-04-10"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    bg-slate-50/40 text-slate-300
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-300">10</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+          
+          
+          
+          
+          
+          <a href="?month=2026-03&scope=all&tag=All&selected=2026-04-11"
+             hx-get="/calendar/day?date_iso=2026-04-11&scope=all&tag=All"
+             hx-target="#day-panel" hx-swap="innerHTML"
+             hx-push-url="?month=2026-03&scope=all&tag=All&selected=2026-04-11"
+             class="min-h-[5.5rem] border-b border-r border-slate-100 px-2 py-1.5 hover:bg-slate-50 text-left flex flex-col
+                    bg-slate-50/40 text-slate-300
+                    ">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold
+                text-slate-300">11</span>
+              
+            </div>
+            <div class="space-y-0.5 overflow-hidden">
+              
+            </div>
+          </a>
+        
+      
+    </div>
+  </section>
+
+  <!-- Day side panel -->
+  <aside id="day-panel" class="col-span-4">
+    <div class="sticky top-6 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+  <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-2">
+    <div>
+      <div class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Day detail</div>
+      <h3 class="serif text-lg font-semibold text-slate-900 mt-0.5">2026-03-29</h3>
+    </div>
+    <a href="meeting-new.html"
+       class="inline-flex items-center gap-1 rounded-md bg-primary-600 hover:bg-primary-700 text-white text-xs font-semibold px-2.5 py-1.5">
+      <svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"/></svg>
+      Meeting
+    </a>
+  </div>
+
+  
+    <ul class="divide-y divide-slate-100">
+      
+      <li class="px-5 py-3">
+        <div class="flex items-start gap-2.5">
+          <span class="mt-1.5 h-2 w-2 rounded-full shrink-0" style="background-color: #006d3b"></span>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-medium text-sm text-slate-900 truncate">
+                <a href="meeting-21-edit.html" class="hover:text-primary-700">Intro call - Stonebridge Management</a>
+              </div>
+              <span class="text-[11px] font-mono text-slate-500 shrink-0">14:45</span>
+            </div>
+
+            <!-- meta line: type/tag + manager/fund + assignee -->
+            <div class="mt-1 flex flex-wrap items-center gap-1.5 text-[11px]">
+              
+                <span class="inline-flex items-center rounded-full border px-1.5 py-0.5 font-semibold bg-primary-100 text-primary-800 border-primary-200">Manager Meeting</span>
+              
+
+              
+                <span class="text-slate-400">·</span>
+                <a href="manager-1.html" class="text-slate-600 hover:text-primary-700 truncate">Stonebridge Management</a>
+              
+              
+                <span class="text-slate-400">·</span>
+                <a href="fund-1.html" class="text-slate-600 hover:text-primary-700 truncate">Stonebridge Management Flagship Fund II</a>
+              
+            </div>
+
+            
+
+            
+              <div class="mt-1.5 flex items-center gap-3 text-[11px]">
+                <a href="meeting-21-edit.html" class="text-primary-700 hover:text-primary-900 font-semibold">Edit</a>
+                <form method="post" action="#" class="inline"
+                      onsubmit="return confirm('Delete meeting &quot;Intro call - Stonebridge Management&quot;?');">
+                  <button class="text-rose-600 hover:text-rose-800 font-semibold">Delete</button>
+                </form>
+              </div>
+            
+          </div>
+        </div>
+      </li>
+      
+    </ul>
+  
+</div>
+  </aside>
+</div>
+
+    </main>
+  </div>
+  
+
+  <div id="modal-container"></div>
+</body>
+</html>

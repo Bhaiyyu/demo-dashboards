@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Canoe — Blue Maple Investment Documents</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23006d3b'%3E%3Cpath d='M17.75 2c-2.5 0-4.7 1.2-6.1 3.05C10.2 3.2 8 2 5.5 2 3.6 2 2 3.6 2 5.5c0 6.4 5.2 11.6 11.6 11.6.6 0 1.1-.05 1.7-.13v4.53a.5.5 0 0 0 1 0v-4.7c4.6-1.05 8.1-5.15 8.1-10.05C24.4 4.5 21.4 2 17.75 2z'/%3E%3C/svg%3E" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          primary: { 50: '#f0f9f3', 100: '#dcefe2', 200: '#b8dec5', 300: '#8bc7a1', 400: '#5fac7c', 500: '#3d9261', 600: '#006d3b', 700: '#005a30', 800: '#004a28', 900: '#003a1f' },
+          earth:   { 50: '#faf8f3', 100: '#f3ede0', 200: '#e6d9bf', 300: '#d4be93', 400: '#bfa066', 500: '#a68548', 600: '#8a6b36', 700: '#6b522a' },
+          sky2:    { 50: '#eef7f9', 100: '#d4ebef', 500: '#3a8a96' },
+        },
+        fontFamily: {
+          sans:  ['Inter', 'system-ui', 'sans-serif'],
+          serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+        },
+      },
+    },
+  };
+</script>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body class="min-h-screen">
+
+<!-- ─────────────────────────────  Login gate (always shown on page load)  ───────────────────────────── -->
+<div id="auth-gate" class="fixed inset-0 z-[100] flex items-center justify-center bg-primary-900/95 backdrop-blur-sm">
+  <div class="bg-white max-w-md w-[92%] mx-auto rounded-2xl shadow-2xl border border-primary-100 overflow-hidden">
+    <div class="h-1.5 bg-gradient-to-r from-primary-700 via-primary-500 to-sky2-500"></div>
+    <div class="px-7 py-6">
+      <div class="flex items-center gap-3 mb-5">
+        <span class="h-10 w-10 inline-flex items-center justify-center" aria-label="Blue Maple Foundation"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -52 100 104" style="height:100%;width:100%" aria-label="Blue Maple Foundation">
+  <g>
+    <rect x="-1.2" y="36" width="2.4" height="14" rx="1" fill="#1e3a8a"/>
+    <path fill="#2563eb" stroke="#1e3a8a" stroke-width="1" stroke-linejoin="round"
+          d="M0,-46
+             L7,-26 L24,-30 L17,-13 L33,-6 L19,3 L37,12 L23,18 L28,36 L9,28 L0,42 L-9,28 L-28,36 L-23,18 L-37,12 L-19,3 L-33,-6 L-17,-13 L-24,-30 L-7,-26 Z"/>
+  </g>
+</svg></span>
+        <div>
+          <h2 class="serif text-xl font-semibold text-primary-800 leading-tight">Sign in to Canoe Downloader</h2>
+          <p class="text-[11px] text-primary-600 uppercase tracking-wider">Office of Investments · Blue Maple Foundation</p>
+        </div>
+      </div>
+      <p class="text-xs text-primary-700/80 mb-4 leading-relaxed">
+        Enter your personal Canoe + Anthropic keys. They live only in <em>your</em> browser and <em>your</em>
+        local backend's memory — never written to the shared drive.
+      </p>
+      <form id="auth-form" class="space-y-3">
+        <label class="flex flex-col gap-1 text-xs font-semibold text-primary-700">
+          Canoe Client ID
+          <input id="auth-canoe-id" type="text" autocomplete="off" required class="w-full border border-primary-200 rounded-lg px-3 py-2 text-sm font-normal focus:outline-none focus:border-primary-600" />
+        </label>
+        <label class="flex flex-col gap-1 text-xs font-semibold text-primary-700">
+          Canoe Client Secret
+          <input id="auth-canoe-secret" type="password" autocomplete="off" required class="w-full border border-primary-200 rounded-lg px-3 py-2 text-sm font-normal focus:outline-none focus:border-primary-600" />
+        </label>
+        <label class="flex flex-col gap-1 text-xs font-semibold text-primary-700">
+          Anthropic API Key
+          <input id="auth-anthropic-key" type="password" autocomplete="off" required placeholder="sk-ant-api03-..." class="w-full border border-primary-200 rounded-lg px-3 py-2 text-sm font-normal focus:outline-none focus:border-primary-600" />
+        </label>
+        <label class="flex items-center gap-2 text-xs text-primary-700 pt-1">
+          <input id="auth-remember" type="checkbox" checked class="rounded text-primary-600 focus:ring-primary-500" />
+          Remember on this browser (localStorage)
+        </label>
+        <button id="auth-submit" type="submit" class="w-full mt-2 px-4 py-2.5 bg-primary-600 hover:bg-primary-700 text-white rounded-lg text-sm font-medium shadow-sm transition disabled:opacity-50 disabled:cursor-wait">
+          Continue →
+        </button>
+      </form>
+      <div id="auth-error" class="hidden mt-3 p-3 bg-red-50 border border-red-200 rounded-lg text-xs text-red-800"></div>
+      <p class="text-[10px] text-primary-500 italic mt-4 leading-relaxed">
+        Validates against the live Canoe and Anthropic APIs. Costs roughly ¼¢ per sign-in.
+        Your keys never leave this machine — the backend running on <code>localhost:8770</code>
+        is your own local Python process.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────────────────────  Sticky header  ───────────────────────────── -->
+<header class="bg-white border-b border-primary-100 sticky top-0 z-50 shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+      <div class="flex items-center gap-3">
+        <span class="h-12 w-12 inline-flex items-center justify-center logo-img" aria-label="Blue Maple Foundation"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -52 100 104" style="height:100%;width:100%" aria-label="Blue Maple Foundation">
+  <g>
+    <rect x="-1.2" y="36" width="2.4" height="14" rx="1" fill="#1e3a8a"/>
+    <path fill="#2563eb" stroke="#1e3a8a" stroke-width="1" stroke-linejoin="round"
+          d="M0,-46
+             L7,-26 L24,-30 L17,-13 L33,-6 L19,3 L37,12 L23,18 L28,36 L9,28 L0,42 L-9,28 L-28,36 L-23,18 L-37,12 L-19,3 L-33,-6 L-17,-13 L-24,-30 L-7,-26 Z"/>
+  </g>
+</svg></span>
+        <div class="ml-1">
+          <h1 class="text-xl font-semibold text-primary-800 leading-tight tracking-tight serif">Canoe Documents</h1>
+          <p class="text-[11px] text-primary-600 font-medium tracking-wider uppercase">Anonymized demo · Blue Maple Foundation</p>
+        </div>
+      </div>
+      <div id="stats-bar" class="hidden md:flex items-center gap-4 text-xs text-primary-700">
+        <span><span class="stat-num font-semibold text-primary-800" id="hstat-funds">—</span> funds</span>
+        <span class="text-primary-200">·</span>
+        <span><span class="stat-num font-semibold text-primary-800" id="hstat-docs">—</span> docs</span>
+        <span class="text-primary-200">·</span>
+        <span><span class="stat-num font-semibold text-primary-800" id="hstat-classes">—</span> classes</span>
+      </div>
+      <div id="health-pill" class="flex items-center gap-2 text-xs">
+        <span class="w-2 h-2 rounded-full bg-zinc-300" id="health-dot"></span>
+        <span class="text-primary-700" id="health-text">checking…</span>
+      </div>
+    </div>
+  </div>
+  <div class="h-[3px] bg-gradient-to-r from-primary-700 via-primary-500 to-sky2-500"></div>
+</header>
+
+<!-- ─────────────────────────────  Layered hero  ───────────────────────────── -->
+<div class="hero-section">
+  <div class="hero-bg-gradient"></div>
+  <div class="hero-bg-image"></div>
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-vignette"></div>
+
+  <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 mb-6">
+      <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+      <span id="hero-badge" class="text-xs font-medium text-white tracking-wider uppercase">Loading portfolio…</span>
+    </div>
+    <h2 class="serif text-4xl sm:text-5xl md:text-6xl font-semibold text-white tracking-tight mb-4 leading-tight" style="text-shadow:0 2px 20px rgba(0,0,0,0.3);">
+      Every document.<br><span class="italic text-primary-200">Where you can find it.</span>
+    </h2>
+    <p class="text-base sm:text-lg text-primary-50/90 max-w-2xl mx-auto leading-relaxed">
+      Pull investment documents from Canoe by fund, asset class, or natural-language query —
+      organize them on disk, ready for review.
+    </p>
+    <!-- Animated stat trio -->
+    <div class="grid grid-cols-3 gap-4 max-w-2xl mx-auto mt-10">
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-4">
+        <div class="stat-num text-3xl sm:text-4xl font-bold text-white" id="hero-funds">0</div>
+        <div class="text-[10px] tracking-wider uppercase text-primary-100/80 mt-1">funds tracked</div>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-4">
+        <div class="stat-num text-3xl sm:text-4xl font-bold text-white" id="hero-docs">0</div>
+        <div class="text-[10px] tracking-wider uppercase text-primary-100/80 mt-1">documents</div>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-4">
+        <div class="stat-num text-3xl sm:text-4xl font-bold text-white" id="hero-classes">0</div>
+        <div class="text-[10px] tracking-wider uppercase text-primary-100/80 mt-1">asset classes</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────────────────────  Reflection strip  ───────────────────────────── -->
+<div class="border-b border-primary-100 bg-gradient-to-b from-primary-50/40 to-transparent">
+  <div class="max-w-3xl mx-auto px-4 py-10 text-center">
+    <div class="inline-flex items-center gap-3 mb-4">
+      <span class="h-px w-10 bg-primary-300"></span>
+      <span class="text-[10px] uppercase tracking-[0.2em] text-primary-500 font-semibold">A small reflection</span>
+      <span class="h-px w-10 bg-primary-300"></span>
+    </div>
+    <p id="reflection-text" class="serif text-lg sm:text-xl italic text-primary-800 leading-relaxed" style="min-height: 3.5rem;">&nbsp;</p>
+    <p id="reflection-attribution" class="mt-3 text-xs tracking-wide text-primary-600 font-medium">&nbsp;</p>
+  </div>
+</div>
+
+<!-- ─────────────────────────────  Did You Know carousel  ───────────────────────────── -->
+<div class="border-b border-primary-100 bg-white/60">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="flex items-center justify-between mb-4">
+      <div class="flex items-center gap-3">
+        <span class="h-px w-8 bg-primary-300"></span>
+        <span class="text-[10px] uppercase tracking-[0.2em] text-primary-500 font-semibold">Did you know</span>
+        <span class="h-px w-8 bg-primary-300"></span>
+      </div>
+      <button onclick="rotateFact(+1)" class="text-xs px-3 py-1 bg-primary-50 hover:bg-primary-100 rounded-full text-primary-700 border border-primary-100 transition">Next →</button>
+    </div>
+    <div id="fact-card" class="p-5 bg-gradient-to-r from-primary-50 to-white border border-primary-100 rounded-xl serif italic text-primary-900 text-base leading-relaxed min-h-[64px]">Loading…</div>
+  </div>
+</div>
+
+<!-- ─────────────────────────────  Main: search + filters + stats sidebar  ───────────────────────────── -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+    <!-- ============ LEFT: search + structured filters + results ============ -->
+    <section class="lg:col-span-2 space-y-6">
+
+      <!-- NL search bar -->
+      <div>
+        <div class="relative">
+          <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="nl-query" type="text" placeholder="Ask in plain English… e.g. all capital calls from Blackstone in Q1 2025"
+            class="w-full pl-12 pr-28 py-4 text-base bg-white border border-primary-200 rounded-xl search-glow focus:outline-none focus:border-primary-600 shadow-sm transition" autocomplete="off" />
+          <div class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
+            <!-- Hidden easter-egg: Shift+click the mic button to reveal the language picker. -->
+            <select id="mic-lang" class="hidden text-xs text-primary-700 bg-primary-50 border border-primary-100 rounded-md px-1.5 py-1 focus:outline-none cursor-pointer" title="Speech language">
+              <option value="en-US">🇺🇸 EN</option>
+              <option value="hi-IN">🇮🇳 HI</option>
+              <option value="ur-PK">🇵🇰 UR</option>
+              <option value="ja-JP">🇯🇵 JA</option>
+              <option value="fr-FR">🇫🇷 FR</option>
+              <option value="he-IL">🇮🇱 HE</option>
+              <option value="es-ES">🇪🇸 ES</option>
+            </select>
+            <button id="mic-btn" type="button" class="text-primary-700 hover:bg-primary-50 w-9 h-9 rounded-lg transition flex items-center justify-center" title="Speak your query (Chrome/Edge)">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-14 0M12 19v4m0-4a3 3 0 003-3V7a3 3 0 00-6 0v9a3 3 0 003 3z"/></svg>
+            </button>
+            <button id="nl-parse" type="button" class="px-3 py-1.5 bg-primary-600 hover:bg-primary-700 text-white text-xs font-medium rounded-lg shadow-sm transition">Parse</button>
+          </div>
+        </div>
+        <!-- Quick chips: top doc types + recent queries -->
+        <div class="mt-3 flex items-center gap-2 flex-wrap">
+          <span class="text-xs text-primary-600 font-medium">Quick:</span>
+          <span id="doctype-chips" class="contents"></span>
+        </div>
+        <div id="recent-queries-row" class="mt-2 flex items-center gap-2 flex-wrap hidden">
+          <span class="text-xs text-primary-500 font-medium">Recent:</span>
+          <span id="recent-queries-chips" class="contents"></span>
+          <button onclick="clearRecentQueries()" class="text-[11px] text-primary-400 hover:text-primary-700 ml-1">clear</button>
+        </div>
+      </div>
+
+      <!-- Structured filters (collapsible) -->
+      <details class="bg-white border border-primary-100 rounded-xl shadow-sm">
+        <summary class="cursor-pointer px-5 py-4 flex items-center justify-between text-sm font-medium text-primary-800 select-none">
+          <span class="flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
+            Build a structured query
+          </span>
+          <span class="text-xs text-primary-500">click to expand ▾</span>
+        </summary>
+        <div class="px-5 pb-5 pt-1 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <label class="flex flex-col gap-1 text-xs font-semibold text-primary-700">Asset class
+            <select id="f-asset-class" multiple size="6" class="w-full border border-primary-200 rounded-lg px-3 py-2 text-sm font-normal text-primary-900 focus:outline-none focus:border-primary-600"></select>
+            <span class="text-[11px] font-normal text-primary-400">Empty = all funds shown</span>
+          </label>
+          <label class="flex flex-col gap-1 text-xs font-semibold text-primary-700">
+            <span class="flex items-center justify-between">
+              <span>Fund / Investment</span>
+              <span class="inline-flex rounded-md border border-primary-200 overflow-hidden text-[10px] font-medium uppercase tracking-wider">
+                <button type="button" id="group-by-class" class="px-2 py-0.5 bg-primary-600 text-white" title="Group by Asset Class · Sub-Class">By class</button>
+                <button type="button" id="group-by-manager" class="px-2 py-0.5 bg-white text-primary-700 hover:bg-primary-50" title="Group by Manager">By manager</button>
+              </span>
+            </span>
+            <select id="f-fund" multiple size="12" class="w-full border border-primary-200 rounded-lg px-3 py-2 text-sm font-normal text-primary-900 focus:outline-none focus:border-primary-600"></select>
+            <span class="text-[11px] font-normal text-primary-400" id="fund-count-hint"></span>
+          </label>
+          <label class="flex flex-col gap-1 text-xs font-semibold text-primary-700">
+            <span class="flex items-center justify-between">
+              <span>Document type</span>
+              <label class="inline-flex items-center gap-1.5 text-[10px] font-medium text-primary-500 cursor-pointer normal-case">
+                <input type="checkbox" id="show-all-doctypes" class="accent-primary-600">
+                Show all doc types
+              </label>
+            </span>
+            <select id="f-doctype" multiple size="6" class="w-full border border-primary-200 rounded-lg px-3 py-2 text-sm font-normal text-primary-900 focus:outline-none focus:border-primary-600"></select>
+            <span class="text-[11px] font-normal text-primary-400" id="doctype-hint"></span>
+          </label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="flex flex-col gap-1 text-xs font-semibold text-primary-700">Investor entity
+              <select id="f-entity" multiple size="2" class="w-full border border-primary-200 rounded-lg px-3 py-2 text-sm font-normal text-primary-900 focus:outline-none focus:border-primary-600"></select>
+            </label>
+            <label class="flex flex-col gap-1 text-xs font-semibold text-primary-700">Account
+              <select id="f-account" multiple size="2" class="w-full border border-primary-200 rounded-lg px-3 py-2 text-sm font-normal text-primary-900 focus:outline-none focus:border-primary-600"></select>
+            </label>
+            <label class="flex flex-col gap-1 text-xs font-semibold text-primary-700">From
+              <input id="f-data-start" type="date" class="w-full border border-primary-200 rounded-lg px-3 py-2 text-sm font-normal" />
+            </label>
+            <label class="flex flex-col gap-1 text-xs font-semibold text-primary-700">To
+              <input id="f-data-end" type="date" class="w-full border border-primary-200 rounded-lg px-3 py-2 text-sm font-normal" />
+            </label>
+            <label class="flex flex-col gap-1 text-xs font-semibold text-primary-700 col-span-2">Status
+              <select id="f-status" class="w-full border border-primary-200 rounded-lg px-3 py-2 text-sm font-normal">
+                <option value="Complete" selected>Complete only</option>
+                <option value="Complete,Potential Discrepancy,Storage Only">Include in-review</option>
+                <option value="">Any status</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1 text-xs font-semibold text-primary-700 col-span-2">Fund sponsor
+              <input id="f-sponsor" type="text" placeholder="e.g. Blackstone" class="w-full border border-primary-200 rounded-lg px-3 py-2 text-sm font-normal" />
+            </label>
+          </div>
+        </div>
+        <div class="px-5 pb-4 text-[11px] text-primary-500" id="taxonomy-source">Asset-class grouping from <code>—</code>. <a href="#" id="refresh-taxonomy" class="text-primary-700 hover:underline">Refresh from supporting data/</a></div>
+      </details>
+
+      <!-- Active filters readout -->
+      <div id="active-filters" class="text-[11px] text-primary-600"></div>
+
+      <!-- Folder scheme + destination + action buttons -->
+      <div class="bg-white border border-primary-100 rounded-xl p-5 shadow-sm">
+        <div class="flex flex-wrap items-end gap-4">
+          <label class="flex-1 min-w-[220px] flex flex-col gap-1 text-xs font-semibold text-primary-700">Folder scheme
+            <select id="scheme" class="w-full border border-primary-200 rounded-lg px-3 py-2 text-sm font-normal"></select>
+          </label>
+          <label class="flex-1 min-w-[200px] flex flex-col gap-1 text-xs font-semibold text-primary-700">Save to
+            <select id="destination" class="w-full border border-primary-200 rounded-lg px-3 py-2 text-sm font-normal">
+              <option value="local" selected>📁 Local only</option>
+            </select>
+          </label>
+          <div class="flex gap-2">
+            <button id="btn-download" class="px-5 py-2.5 bg-primary-600 hover:bg-primary-700 text-white rounded-lg text-sm font-medium shadow-sm transition flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17v3a1 1 0 001 1h16a1 1 0 001-1v-3"/></svg>
+              Download all matches
+            </button>
+          </div>
+        </div>
+        <p class="mt-2 text-[11px] text-primary-500" id="dest-hint">Existing files are skipped at the chosen destination.</p>
+      </div>
+
+      <!-- Results -->
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="serif text-xl font-semibold text-primary-800" id="results-title">Results</h3>
+          <span class="text-xs text-primary-600" id="results-meta"></span>
+        </div>
+        <div id="results" class="space-y-2"></div>
+      </div>
+
+      <div id="download-summary"></div>
+    </section>
+
+    <!-- ============ RIGHT: charts + recent activity ============ -->
+    <aside class="space-y-6 lg:sticky lg:top-24 lg:self-start">
+
+      <!-- By manager -->
+      <div id="manager-card" class="hidden bg-white border border-primary-100 rounded-xl p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="serif text-lg font-semibold text-primary-800">By manager</h3>
+          <span class="text-[10px] uppercase tracking-wider text-primary-500" id="manager-summary"></span>
+        </div>
+        <div id="manager-chips" class="flex flex-wrap gap-1.5"></div>
+        <p class="mt-3 text-[10px] text-primary-400 italic">Click a manager to filter the fund dropdown.</p>
+      </div>
+
+      <!-- Asset-class breakdown -->
+      <div class="bg-white border border-primary-100 rounded-xl p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="serif text-lg font-semibold text-primary-800">Portfolio breakdown</h3>
+          <span class="text-[10px] uppercase tracking-wider text-primary-500">funds by class</span>
+        </div>
+        <div class="relative h-[220px]">
+          <canvas id="asset-chart"></canvas>
+        </div>
+        <ul id="asset-legend" class="mt-3 space-y-1.5 text-xs"></ul>
+        <p class="mt-3 text-[10px] text-primary-400 italic">Click a slice or label to filter.</p>
+      </div>
+
+      <!-- Recent activity feed -->
+      <div class="bg-white border border-primary-100 rounded-xl p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="serif text-lg font-semibold text-primary-800">Recent activity</h3>
+          <span class="text-[10px] uppercase tracking-wider text-primary-500">last 5 uploads</span>
+        </div>
+        <ul id="recent-feed" class="space-y-3 text-xs">
+          <li class="text-primary-400 italic">Loading…</li>
+        </ul>
+      </div>
+
+      <!-- Fund hover tooltip -->
+      <div id="fund-tooltip" class="hidden fixed z-[60] bg-white border border-primary-200 rounded-xl shadow-xl p-4 max-w-xs text-xs pointer-events-none">
+        <div class="serif font-semibold text-primary-800 text-sm mb-1" id="ft-name"></div>
+        <div class="text-primary-600 mb-2" id="ft-summary"></div>
+        <ul id="ft-types" class="space-y-1"></ul>
+      </div>
+
+    </aside>
+  </div>
+</main>
+
+<footer class="border-t border-primary-100 bg-white/60">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between text-[11px] text-primary-500">
+    <span>Anonymized demo · Blue Maple Foundation</span>
+    <span>Local launcher · Canoe API on port 8770</span>
+  </div>
+</footer>
+
+<script src="canoe-demo-data.js?v=1778861323"></script>
+<script src="canoe-demo-shim.js?v=1778861323"></script>
+<script src="app.js"></script>
+</body>
+</html>

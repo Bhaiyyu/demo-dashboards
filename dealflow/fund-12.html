@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Westfall Partners Strategic Fund IV — Dealflow Tracker</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23006d3b'%3E%3Cpath d='M17.75 2c-2.5 0-4.7 1.2-6.1 3.05C10.2 3.2 8 2 5.5 2 3.6 2 2 3.6 2 5.5c0 6.4 5.2 11.6 11.6 11.6.6 0 1.1-.05 1.7-.13v4.53a.5.5 0 0 0 1 0v-4.7c4.6-1.05 8.1-5.15 8.1-10.05C24.4 4.5 21.4 2 17.75 2z'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+  <script src="https://unpkg.com/htmx.org@1.9.12" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="static/app.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans:  ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+          },
+          colors: {
+            // Forest-green ramp (matches Canoe + CRM)
+            primary: {
+              50:'#f0f9f3', 100:'#dcefe2', 200:'#b8dec5', 300:'#8bc7a1',
+              400:'#5fac7c', 500:'#3d9261', 600:'#006d3b', 700:'#005a30',
+              800:'#004a28', 900:'#003a1f',
+            },
+            // Earth/sand accent
+            earth: {
+              50:'#faf8f3', 100:'#f3ede0', 200:'#e6d9bf', 300:'#d4be93',
+              400:'#bfa066', 500:'#a68548', 600:'#8a6b36', 700:'#6b522a',
+            },
+            // Sky/water teal accent — used for "In Progress" status
+            sky2: {
+              50:'#eef7f9', 100:'#d4ebef', 200:'#a8d7df', 300:'#7bc3cf',
+              400:'#4ea4b4', 500:'#3a8a96', 600:'#2d6e78', 700:'#21525a',
+            },
+            // Keep the legacy `brand` key as an alias so older classes still work.
+            brand: {
+              50:'#f0f9f3', 100:'#dcefe2', 200:'#b8dec5', 300:'#8bc7a1',
+              400:'#5fac7c', 500:'#3d9261', 600:'#006d3b', 700:'#005a30',
+              800:'#004a28', 900:'#003a1f',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; background: #f8f9f6; }
+    h1, h2, .serif { font-family: 'Source Serif 4', Georgia, serif; letter-spacing: -0.01em; }
+  </style>
+</head>
+<body class="h-full antialiased text-slate-800">
+  
+  <div class="flex h-full">
+    <aside class="w-64 shrink-0 bg-primary-900 text-white flex flex-col">
+  <div class="px-5 py-5 border-b border-white/10">
+    <div class="flex items-center gap-3">
+      <div class="h-9 w-9 rounded-lg bg-gradient-to-br from-primary-400 to-primary-700 grid place-content-center shadow-sm">
+        <svg class="h-5 w-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.75 2c-2.5 0-4.7 1.2-6.1 3.05C10.2 3.2 8 2 5.5 2 3.6 2 2 3.6 2 5.5c0 6.4 5.2 11.6 11.6 11.6.6 0 1.1-.05 1.7-.13v4.53a.5.5 0 0 0 1 0v-4.7c4.6-1.05 8.1-5.15 8.1-10.05C24.4 4.5 21.4 2 17.75 2z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="serif text-base font-semibold leading-tight">Dealflow Tracker</div>
+        <div class="text-[10px] uppercase tracking-[0.16em] text-primary-200/70">Blue Maple Foundation</div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="px-3 py-4 flex-1 text-sm">
+    <div class="text-[10px] uppercase tracking-wider text-primary-200/60 px-3 mb-2 font-semibold">Workspace</div>
+    <a href="index.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-white/10 ">
+      <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M3 4h14v2H3V4zm0 5h14v2H3V9zm0 5h14v2H3v-2z"/></svg>
+      Pipeline
+    </a>
+    <a href="dashboard.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-white/10 ">
+      <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M2 11h4v7H2v-7zm6-6h4v13H8V5zm6 3h4v10h-4V8z"/></svg>
+      Dashboards
+    </a>
+    <a href="calendar.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-white/10 ">
+      <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M6 2a1 1 0 011 1v1h6V3a1 1 0 112 0v1h1a2 2 0 012 2v11a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2h1V3a1 1 0 011-1zm10 7H4v8h12V9zM4 7h12V6H4v1z" clip-rule="evenodd"/></svg>
+      Calendar
+    </a>
+    <a href="my-tasks.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-white/10 ">
+      <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a2 2 0 012-2h2.586A2 2 0 019 2.586l1 1A2 2 0 0011.414 4H15a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V4z"/></svg>
+      My Tasks
+    </a>
+  </nav>
+
+  <div class="px-3 py-3 border-t border-white/10">
+    <div class="flex items-center gap-2 px-2 py-2 rounded-lg bg-white/5">
+      <div class="h-8 w-8 rounded-full grid place-content-center text-xs font-semibold text-white"
+           style="background-color: #6366f1">
+        E
+      </div>
+      <div class="flex-1 min-w-0">
+        <div class="text-xs font-semibold truncate">Erin</div>
+        <a href="#" class="text-[11px] text-primary-200/80 hover:text-white">Switch user</a>
+      </div>
+    </div>
+  </div>
+</aside>
+    <main class="flex-1 overflow-y-auto">
+      
+<div class="px-8 py-5 border-b border-slate-200 bg-white">
+  <a href="manager-25.html" class="text-xs text-slate-500 hover:text-slate-700 inline-flex items-center gap-1">
+    <svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path d="M12.79 5.23a.75.75 0 010 1.06L9.06 10l3.73 3.71a.75.75 0 11-1.06 1.06l-4.25-4.24a.75.75 0 010-1.06l4.25-4.24a.75.75 0 011.06 0z"/></svg>
+    Westfall Partners
+  </a>
+  <div class="mt-2 flex items-center justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-bold tracking-tight text-slate-900">Westfall Partners Strategic Fund IV</h1>
+      <div class="mt-1.5 flex items-center gap-2 text-sm">
+        <span class="inline-flex items-center rounded-full bg-slate-100 text-slate-700 px-2.5 py-0.5 text-xs font-semibold">Co-Invest</span>
+        <span class="inline-flex items-center rounded-full bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-0.5 text-xs font-semibold">Target close · 2026-07-31</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="grid grid-cols-12 gap-6 px-8 py-6">
+  <!-- left: fund metadata -->
+  <aside class="col-span-3">
+    <form method="post" action="#"
+          class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4 sticky top-6">
+      <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Fund Facts</div>
+      <div>
+        <div class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Type & Strategy</div>
+        <input name="fund_type" value="Co-Invest" placeholder="Hedge Fund / Buyout"
+               class="mt-1 w-full rounded-lg border-slate-300 text-sm focus:border-primary-500 focus:ring-primary-500" />
+        <input name="investment_strategy" value="Climate Powerhouse" placeholder="Macro / Climate"
+               class="mt-1 w-full rounded-lg border-slate-300 text-sm focus:border-primary-500 focus:ring-primary-500" />
+      </div>
+      <div>
+        <div class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Structure</div>
+        <input name="structure" value="" placeholder="Active Trading"
+               class="mt-1 w-full rounded-lg border-slate-300 text-sm focus:border-primary-500 focus:ring-primary-500" />
+      </div>
+      <div>
+        <div class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Geographic Focus</div>
+        <input name="geographic_focus" value=""
+               class="mt-1 w-full rounded-lg border-slate-300 text-sm focus:border-primary-500 focus:ring-primary-500" />
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <div class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Fund size</div>
+          <input name="fund_size" value=""
+                 class="mt-1 w-full rounded-lg border-slate-300 text-sm focus:border-primary-500 focus:ring-primary-500" />
+        </div>
+        <div>
+          <div class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Return</div>
+          <input name="fund_return" value=""
+                 class="mt-1 w-full rounded-lg border-slate-300 text-sm focus:border-primary-500 focus:ring-primary-500" />
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <div class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Inception</div>
+          <input name="inception_date" value="" placeholder="3/8/16"
+                 class="mt-1 w-full rounded-lg border-slate-300 text-sm focus:border-primary-500 focus:ring-primary-500" />
+        </div>
+        <div>
+          <div class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Target close</div>
+          <input name="target_close" value="2026-07-31"
+                 class="mt-1 w-full rounded-lg border-slate-300 text-sm focus:border-primary-500 focus:ring-primary-500" />
+        </div>
+      </div>
+      <div>
+        <div class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Fund Facts / Description</div>
+        <textarea name="fund_facts" rows="4" class="mt-1 w-full rounded-lg border-slate-300 text-sm focus:border-primary-500 focus:ring-primary-500"></textarea>
+      </div>
+      <button class="w-full rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2 text-sm">Save fund</button>
+    </form>
+
+    <!-- Danger zone -->
+    <form method="post" action="#"
+          onsubmit="return confirm('Delete &quot;Westfall Partners Strategic Fund IV&quot;? This permanently removes the fund, all Screening / Diligence / Monitoring tasks, comments, and uploaded documents. The manager record is kept. This cannot be undone.');"
+          class="mt-4 bg-white rounded-xl border border-rose-200 p-4 shadow-sm sticky">
+      <div class="text-[10px] uppercase tracking-wider text-rose-700 font-semibold mb-1">Danger zone</div>
+      <div class="text-xs text-slate-600 mb-3">Permanently remove this fund and all its tasks, comments, and documents. The manager <span class="font-medium text-slate-700">Westfall Partners</span> is kept.</div>
+      <button class="w-full rounded-lg border border-rose-300 bg-white hover:bg-rose-50 text-rose-700 hover:text-rose-800 font-semibold py-2 text-sm">
+        Delete fund
+      </button>
+    </form>
+  </aside>
+
+  <!-- right: phases + tasks -->
+  <section class="col-span-9 space-y-4">
+    <!-- phase tabs with progress -->
+    <section id="phase-tabs" 
+         class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+  <div class="grid grid-cols-3 divide-x divide-slate-200">
+    
+      
+      <a href="?phase=Screening"
+         title="Screening · 1 done, 1 in progress, 3 blocked, 0 not started (5 total)"
+         class="block px-5 py-4 hover:bg-slate-50 ">
+
+        <!-- header: phase name + total count -->
+        <div class="flex items-center justify-between">
+          <div class="font-semibold text-sm text-slate-700">Screening</div>
+          <div class="text-xs">
+            <span class="font-semibold text-slate-700">1</span><span class="text-slate-400"> of 5 done</span>
+          </div>
+        </div>
+
+        <!-- stacked progress bar: emerald=done, sky2 teal=in_progress, rose=blocked, light grey=not started -->
+        <div class="mt-2 flex h-1.5 rounded-full bg-slate-100 overflow-hidden">
+          <div class="bg-emerald-500 transition-all" style="width: 20%"></div>
+          <div class="bg-sky2-500 transition-all" style="width: 20%"></div>
+          <div class="bg-rose-500 transition-all" style="width: 60%"></div>
+        </div>
+
+        <!-- legend row: counts by status -->
+        <div class="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-medium">
+          <span class="inline-flex items-center gap-1 text-emerald-700">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+            1 done
+          </span>
+          <span class="inline-flex items-center gap-1 text-sky2-700">
+            <span class="h-1.5 w-1.5 rounded-full bg-sky2-500"></span>
+            1 active
+          </span>
+          <span class="inline-flex items-center gap-1 text-rose-700">
+            <span class="h-1.5 w-1.5 rounded-full bg-rose-500"></span>
+            3 blocked
+          </span>
+          <span class="inline-flex items-center gap-1 text-slate-400">
+            <span class="h-1.5 w-1.5 rounded-full bg-slate-300"></span>
+            0 to do
+          </span>
+        </div>
+      </a>
+    
+      
+      <a href="?phase=Diligence"
+         title="Diligence · 0 done, 0 in progress, 0 blocked, 6 not started (6 total)"
+         class="block px-5 py-4 hover:bg-slate-50 bg-primary-50/40">
+
+        <!-- header: phase name + total count -->
+        <div class="flex items-center justify-between">
+          <div class="font-semibold text-sm text-primary-800">Diligence</div>
+          <div class="text-xs">
+            <span class="font-semibold text-slate-700">0</span><span class="text-slate-400"> of 6 done</span>
+          </div>
+        </div>
+
+        <!-- stacked progress bar: emerald=done, sky2 teal=in_progress, rose=blocked, light grey=not started -->
+        <div class="mt-2 flex h-1.5 rounded-full bg-slate-100 overflow-hidden">
+          
+          
+          
+        </div>
+
+        <!-- legend row: counts by status -->
+        <div class="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-medium">
+          <span class="inline-flex items-center gap-1 text-slate-400">
+            <span class="h-1.5 w-1.5 rounded-full bg-slate-300"></span>
+            0 done
+          </span>
+          <span class="inline-flex items-center gap-1 text-slate-400">
+            <span class="h-1.5 w-1.5 rounded-full bg-slate-300"></span>
+            0 active
+          </span>
+          <span class="inline-flex items-center gap-1 text-slate-400">
+            <span class="h-1.5 w-1.5 rounded-full bg-slate-300"></span>
+            0 blocked
+          </span>
+          <span class="inline-flex items-center gap-1 text-slate-400">
+            <span class="h-1.5 w-1.5 rounded-full bg-slate-300"></span>
+            6 to do
+          </span>
+        </div>
+      </a>
+    
+      
+      <a href="?phase=Monitoring"
+         title="Monitoring · 0 done, 0 in progress, 0 blocked, 6 not started (6 total)"
+         class="block px-5 py-4 hover:bg-slate-50 ">
+
+        <!-- header: phase name + total count -->
+        <div class="flex items-center justify-between">
+          <div class="font-semibold text-sm text-slate-700">Monitoring</div>
+          <div class="text-xs">
+            <span class="font-semibold text-slate-700">0</span><span class="text-slate-400"> of 6 done</span>
+          </div>
+        </div>
+
+        <!-- stacked progress bar: emerald=done, sky2 teal=in_progress, rose=blocked, light grey=not started -->
+        <div class="mt-2 flex h-1.5 rounded-full bg-slate-100 overflow-hidden">
+          
+          
+          
+        </div>
+
+        <!-- legend row: counts by status -->
+        <div class="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-medium">
+          <span class="inline-flex items-center gap-1 text-slate-400">
+            <span class="h-1.5 w-1.5 rounded-full bg-slate-300"></span>
+            0 done
+          </span>
+          <span class="inline-flex items-center gap-1 text-slate-400">
+            <span class="h-1.5 w-1.5 rounded-full bg-slate-300"></span>
+            0 active
+          </span>
+          <span class="inline-flex items-center gap-1 text-slate-400">
+            <span class="h-1.5 w-1.5 rounded-full bg-slate-300"></span>
+            0 blocked
+          </span>
+          <span class="inline-flex items-center gap-1 text-slate-400">
+            <span class="h-1.5 w-1.5 rounded-full bg-slate-300"></span>
+            6 to do
+          </span>
+        </div>
+      </a>
+    
+  </div>
+</section>
+
+    <div class="bg-white rounded-xl border border-slate-200 shadow-sm">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <h2 class="font-semibold text-slate-900">Diligence <span class="ml-1 text-xs text-slate-500 font-normal">(6 tasks)</span></h2>
+        <button onclick="document.getElementById('add-task-modal').classList.remove('hidden')"
+                class="text-sm font-semibold text-primary-700 hover:text-primary-900">+ Add task</button>
+      </div>
+
+      <ul class="divide-y divide-slate-100">
+        
+          <li id="task-row-193" class="px-5 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+  <button hx-get="/tasks/193" hx-target="#modal-container" hx-swap="innerHTML"
+          class="col-span-5 text-left">
+    <div class="flex items-center gap-3">
+      
+        <svg class="h-5 w-5 text-slate-300 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/></svg>
+      
+      <div class="min-w-0">
+        <div class="font-medium text-slate-900 text-sm truncate ">
+          In-depth Fund Strategy Analysis
+        </div>
+        <div class="text-[11px] text-slate-500 flex items-center gap-2 mt-0.5">
+          
+          
+        </div>
+      </div>
+    </div>
+  </button>
+  <div class="col-span-3">
+    
+      <select hx-post="/tasks/193/assign" hx-trigger="change" name="assignee_user_id"
+              hx-target="#task-row-193" hx-swap="outerHTML"
+              class="text-xs rounded-md border-slate-200 bg-slate-50">
+        <option value="">Unassigned</option>
+        <option value="3">Andy</option><option value="11">Angela</option><option value="7">Dwight</option><option value="1">Erin</option><option value="2">Jim</option><option value="13">Kelly</option><option value="8">Kevin</option><option value="4">Meredith</option><option value="9">Michael</option><option value="10">Oscar</option><option value="6">Pam</option><option value="12">Phyllis</option><option value="5">Stanley</option><option value="14">Toby</option>
+      </select>
+    
+  </div>
+  <div class="col-span-2">
+    <select hx-post="/tasks/193/status" hx-trigger="change" name="status_value"
+            hx-target="#task-row-193" hx-swap="outerHTML"
+            class="text-xs w-full rounded-md border-slate-200 bg-slate-50">
+      <option selected>Not started</option><option >In Progress</option><option >Blocked</option><option >Done</option>
+    </select>
+  </div>
+  <div class="col-span-2">
+    <input type="date" value="" name="due_date"
+           hx-post="/tasks/193/due" hx-trigger="change"
+           hx-target="#task-row-193" hx-swap="outerHTML"
+           class="text-xs w-full rounded-md border-slate-200 bg-slate-50" />
+  </div>
+</li>
+        
+          <li id="task-row-194" class="px-5 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+  <button hx-get="/tasks/194" hx-target="#modal-container" hx-swap="innerHTML"
+          class="col-span-5 text-left">
+    <div class="flex items-center gap-3">
+      
+        <svg class="h-5 w-5 text-slate-300 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/></svg>
+      
+      <div class="min-w-0">
+        <div class="font-medium text-slate-900 text-sm truncate ">
+          Detailed Performance Evaluation
+        </div>
+        <div class="text-[11px] text-slate-500 flex items-center gap-2 mt-0.5">
+          
+          
+        </div>
+      </div>
+    </div>
+  </button>
+  <div class="col-span-3">
+    
+      <select hx-post="/tasks/194/assign" hx-trigger="change" name="assignee_user_id"
+              hx-target="#task-row-194" hx-swap="outerHTML"
+              class="text-xs rounded-md border-slate-200 bg-slate-50">
+        <option value="">Unassigned</option>
+        <option value="3">Andy</option><option value="11">Angela</option><option value="7">Dwight</option><option value="1">Erin</option><option value="2">Jim</option><option value="13">Kelly</option><option value="8">Kevin</option><option value="4">Meredith</option><option value="9">Michael</option><option value="10">Oscar</option><option value="6">Pam</option><option value="12">Phyllis</option><option value="5">Stanley</option><option value="14">Toby</option>
+      </select>
+    
+  </div>
+  <div class="col-span-2">
+    <select hx-post="/tasks/194/status" hx-trigger="change" name="status_value"
+            hx-target="#task-row-194" hx-swap="outerHTML"
+            class="text-xs w-full rounded-md border-slate-200 bg-slate-50">
+      <option selected>Not started</option><option >In Progress</option><option >Blocked</option><option >Done</option>
+    </select>
+  </div>
+  <div class="col-span-2">
+    <input type="date" value="" name="due_date"
+           hx-post="/tasks/194/due" hx-trigger="change"
+           hx-target="#task-row-194" hx-swap="outerHTML"
+           class="text-xs w-full rounded-md border-slate-200 bg-slate-50" />
+  </div>
+</li>
+        
+          <li id="task-row-195" class="px-5 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+  <button hx-get="/tasks/195" hx-target="#modal-container" hx-swap="innerHTML"
+          class="col-span-5 text-left">
+    <div class="flex items-center gap-3">
+      
+        <svg class="h-5 w-5 text-slate-300 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/></svg>
+      
+      <div class="min-w-0">
+        <div class="font-medium text-slate-900 text-sm truncate ">
+          Operational Risk Assessment
+        </div>
+        <div class="text-[11px] text-slate-500 flex items-center gap-2 mt-0.5">
+          
+          
+        </div>
+      </div>
+    </div>
+  </button>
+  <div class="col-span-3">
+    
+      <select hx-post="/tasks/195/assign" hx-trigger="change" name="assignee_user_id"
+              hx-target="#task-row-195" hx-swap="outerHTML"
+              class="text-xs rounded-md border-slate-200 bg-slate-50">
+        <option value="">Unassigned</option>
+        <option value="3">Andy</option><option value="11">Angela</option><option value="7">Dwight</option><option value="1">Erin</option><option value="2">Jim</option><option value="13">Kelly</option><option value="8">Kevin</option><option value="4">Meredith</option><option value="9">Michael</option><option value="10">Oscar</option><option value="6">Pam</option><option value="12">Phyllis</option><option value="5">Stanley</option><option value="14">Toby</option>
+      </select>
+    
+  </div>
+  <div class="col-span-2">
+    <select hx-post="/tasks/195/status" hx-trigger="change" name="status_value"
+            hx-target="#task-row-195" hx-swap="outerHTML"
+            class="text-xs w-full rounded-md border-slate-200 bg-slate-50">
+      <option selected>Not started</option><option >In Progress</option><option >Blocked</option><option >Done</option>
+    </select>
+  </div>
+  <div class="col-span-2">
+    <input type="date" value="" name="due_date"
+           hx-post="/tasks/195/due" hx-trigger="change"
+           hx-target="#task-row-195" hx-swap="outerHTML"
+           class="text-xs w-full rounded-md border-slate-200 bg-slate-50" />
+  </div>
+</li>
+        
+          <li id="task-row-196" class="px-5 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+  <button hx-get="/tasks/196" hx-target="#modal-container" hx-swap="innerHTML"
+          class="col-span-5 text-left">
+    <div class="flex items-center gap-3">
+      
+        <svg class="h-5 w-5 text-slate-300 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/></svg>
+      
+      <div class="min-w-0">
+        <div class="font-medium text-slate-900 text-sm truncate ">
+          Legal and Structural Review
+        </div>
+        <div class="text-[11px] text-slate-500 flex items-center gap-2 mt-0.5">
+          
+          
+        </div>
+      </div>
+    </div>
+  </button>
+  <div class="col-span-3">
+    
+      <select hx-post="/tasks/196/assign" hx-trigger="change" name="assignee_user_id"
+              hx-target="#task-row-196" hx-swap="outerHTML"
+              class="text-xs rounded-md border-slate-200 bg-slate-50">
+        <option value="">Unassigned</option>
+        <option value="3">Andy</option><option value="11">Angela</option><option value="7">Dwight</option><option value="1">Erin</option><option value="2">Jim</option><option value="13">Kelly</option><option value="8">Kevin</option><option value="4">Meredith</option><option value="9">Michael</option><option value="10">Oscar</option><option value="6">Pam</option><option value="12">Phyllis</option><option value="5">Stanley</option><option value="14">Toby</option>
+      </select>
+    
+  </div>
+  <div class="col-span-2">
+    <select hx-post="/tasks/196/status" hx-trigger="change" name="status_value"
+            hx-target="#task-row-196" hx-swap="outerHTML"
+            class="text-xs w-full rounded-md border-slate-200 bg-slate-50">
+      <option selected>Not started</option><option >In Progress</option><option >Blocked</option><option >Done</option>
+    </select>
+  </div>
+  <div class="col-span-2">
+    <input type="date" value="" name="due_date"
+           hx-post="/tasks/196/due" hx-trigger="change"
+           hx-target="#task-row-196" hx-swap="outerHTML"
+           class="text-xs w-full rounded-md border-slate-200 bg-slate-50" />
+  </div>
+</li>
+        
+          <li id="task-row-197" class="px-5 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+  <button hx-get="/tasks/197" hx-target="#modal-container" hx-swap="innerHTML"
+          class="col-span-5 text-left">
+    <div class="flex items-center gap-3">
+      
+        <svg class="h-5 w-5 text-slate-300 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/></svg>
+      
+      <div class="min-w-0">
+        <div class="font-medium text-slate-900 text-sm truncate ">
+          Reference Calls
+        </div>
+        <div class="text-[11px] text-slate-500 flex items-center gap-2 mt-0.5">
+          
+          
+        </div>
+      </div>
+    </div>
+  </button>
+  <div class="col-span-3">
+    
+      <select hx-post="/tasks/197/assign" hx-trigger="change" name="assignee_user_id"
+              hx-target="#task-row-197" hx-swap="outerHTML"
+              class="text-xs rounded-md border-slate-200 bg-slate-50">
+        <option value="">Unassigned</option>
+        <option value="3">Andy</option><option value="11">Angela</option><option value="7">Dwight</option><option value="1">Erin</option><option value="2">Jim</option><option value="13">Kelly</option><option value="8">Kevin</option><option value="4">Meredith</option><option value="9">Michael</option><option value="10">Oscar</option><option value="6">Pam</option><option value="12">Phyllis</option><option value="5">Stanley</option><option value="14">Toby</option>
+      </select>
+    
+  </div>
+  <div class="col-span-2">
+    <select hx-post="/tasks/197/status" hx-trigger="change" name="status_value"
+            hx-target="#task-row-197" hx-swap="outerHTML"
+            class="text-xs w-full rounded-md border-slate-200 bg-slate-50">
+      <option selected>Not started</option><option >In Progress</option><option >Blocked</option><option >Done</option>
+    </select>
+  </div>
+  <div class="col-span-2">
+    <input type="date" value="" name="due_date"
+           hx-post="/tasks/197/due" hx-trigger="change"
+           hx-target="#task-row-197" hx-swap="outerHTML"
+           class="text-xs w-full rounded-md border-slate-200 bg-slate-50" />
+  </div>
+</li>
+        
+          <li id="task-row-198" class="px-5 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+  <button hx-get="/tasks/198" hx-target="#modal-container" hx-swap="innerHTML"
+          class="col-span-5 text-left">
+    <div class="flex items-center gap-3">
+      
+        <svg class="h-5 w-5 text-slate-300 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/></svg>
+      
+      <div class="min-w-0">
+        <div class="font-medium text-slate-900 text-sm truncate ">
+          Final IC Memo and Pack
+        </div>
+        <div class="text-[11px] text-slate-500 flex items-center gap-2 mt-0.5">
+          
+          
+        </div>
+      </div>
+    </div>
+  </button>
+  <div class="col-span-3">
+    
+      <select hx-post="/tasks/198/assign" hx-trigger="change" name="assignee_user_id"
+              hx-target="#task-row-198" hx-swap="outerHTML"
+              class="text-xs rounded-md border-slate-200 bg-slate-50">
+        <option value="">Unassigned</option>
+        <option value="3">Andy</option><option value="11">Angela</option><option value="7">Dwight</option><option value="1">Erin</option><option value="2">Jim</option><option value="13">Kelly</option><option value="8">Kevin</option><option value="4">Meredith</option><option value="9">Michael</option><option value="10">Oscar</option><option value="6">Pam</option><option value="12">Phyllis</option><option value="5">Stanley</option><option value="14">Toby</option>
+      </select>
+    
+  </div>
+  <div class="col-span-2">
+    <select hx-post="/tasks/198/status" hx-trigger="change" name="status_value"
+            hx-target="#task-row-198" hx-swap="outerHTML"
+            class="text-xs w-full rounded-md border-slate-200 bg-slate-50">
+      <option selected>Not started</option><option >In Progress</option><option >Blocked</option><option >Done</option>
+    </select>
+  </div>
+  <div class="col-span-2">
+    <input type="date" value="" name="due_date"
+           hx-post="/tasks/198/due" hx-trigger="change"
+           hx-target="#task-row-198" hx-swap="outerHTML"
+           class="text-xs w-full rounded-md border-slate-200 bg-slate-50" />
+  </div>
+</li>
+        
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- Add task modal -->
+<div id="add-task-modal" class="hidden fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-sm grid place-items-center p-4">
+  <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg overflow-hidden">
+    <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+      <h2 class="font-semibold text-slate-900">Add task to Diligence</h2>
+      <button onclick="document.getElementById('add-task-modal').classList.add('hidden')" class="text-slate-400 hover:text-slate-600">✕</button>
+    </div>
+    <form method="post" action="#" class="px-6 py-5 space-y-4">
+      <div>
+        <label class="block text-xs font-semibold text-slate-700 mb-1">Task title *</label>
+        <input name="title" required class="w-full rounded-lg border-slate-300 text-sm focus:border-primary-500 focus:ring-primary-500" />
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-700 mb-1">Description</label>
+        <textarea name="description" rows="3" class="w-full rounded-lg border-slate-300 text-sm focus:border-primary-500 focus:ring-primary-500"></textarea>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" onclick="document.getElementById('add-task-modal').classList.add('hidden')"
+                class="px-3 py-2 text-sm rounded-lg text-slate-600 hover:text-slate-900">Cancel</button>
+        <button class="px-4 py-2 text-sm rounded-lg bg-primary-600 hover:bg-primary-700 text-white font-semibold">Create</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+    </main>
+  </div>
+  
+
+  <div id="modal-container"></div>
+
+<script>
+(function() {
+  // Icon SVGs for each status — mirror task_row.html exactly so the row's
+  // leading glyph stays in sync when the user changes a dropdown.
+  var STATUS_ICONS = {
+    'Done': '<svg class="h-5 w-5 text-emerald-500 shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>',
+    'In Progress': '<svg class="h-5 w-5 text-sky2-500 shrink-0" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a8 8 0 100 16 8 8 0 000-16zm0 2a6 6 0 110 12V4z"/></svg>',
+    'Blocked': '<svg class="h-5 w-5 text-rose-500 shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clip-rule="evenodd"/></svg>',
+    'Not started': '<svg class="h-5 w-5 text-slate-300 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/></svg>'
+  };
+
+  // Small palette for assignee chips — picked by user id so the same person
+  // always gets the same colour within the demo.
+  var ASSIGNEE_PALETTE = ['#6366f1','#0ea5e9','#10b981','#f59e0b','#ef4444',
+                         '#a855f7','#ec4899','#14b8a6','#8b5cf6','#f97316'];
+
+  function colorForUserId(uid) {
+    var n = parseInt(uid, 10);
+    if (isNaN(n)) return ASSIGNEE_PALETTE[0];
+    return ASSIGNEE_PALETTE[n % ASSIGNEE_PALETTE.length];
+  }
+
+  function initialsForName(name) {
+    var parts = (name || '').trim().split(/\s+/);
+    if (!parts.length) return '?';
+    if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
+    return (parts[0].charAt(0) + parts[parts.length-1].charAt(0)).toUpperCase();
+  }
+
+  function updateRowVisuals(row, newStatus) {
+    if (!row) return;
+    // Replace the leading status icon (first <svg> inside the row's button)
+    var btn = row.querySelector('button');
+    if (btn) {
+      var oldSvg = btn.querySelector('svg');
+      if (oldSvg && STATUS_ICONS[newStatus]) {
+        oldSvg.outerHTML = STATUS_ICONS[newStatus];
+      }
+    }
+    // Toggle line-through on the title div
+    var title = row.querySelector('button .font-medium');
+    if (title) {
+      var done = newStatus === 'Done';
+      title.classList.toggle('line-through', done);
+      title.classList.toggle('text-slate-400', done);
+      title.classList.toggle('text-slate-900', !done);
+    }
+  }
+
+  function replaceAssigneeDropdownWithChip(sel) {
+    var uid = sel.value;
+    if (!uid) return;  // "Unassigned" — leave the dropdown in place
+    var name = '';
+    for (var i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].value === uid) { name = sel.options[i].text; break; }
+    }
+    var chip = document.createElement('div');
+    chip.className = 'inline-flex items-center gap-2 rounded-full bg-slate-100 px-2 py-1 text-xs';
+    chip.innerHTML =
+      '<span class="h-5 w-5 rounded-full grid place-content-center text-[10px] font-semibold text-white" ' +
+        'style="background-color: ' + colorForUserId(uid) + '">' + initialsForName(name) + '</span>' +
+      '<span class="text-slate-700">' + name + '</span>';
+    sel.parentNode.replaceChild(chip, sel);
+  }
+
+  function recompute() {
+    var selects = document.querySelectorAll('select[name="status_value"]');
+    if (!selects.length) return;
+    var c = {Done:0, 'In Progress':0, Blocked:0, 'Not started':0};
+    selects.forEach(function(s) {
+      if (s.value in c) c[s.value]++;
+      else c['Not started']++;
+    });
+    var total = selects.length;
+    var tabs = document.querySelectorAll('#phase-tabs a');
+    var active = null;
+    tabs.forEach(function(t) { if (t.className.indexOf('bg-primary-50/40') >= 0) active = t; });
+    if (!active) active = tabs[0];
+    if (!active) return;
+    // Walk the legend spans by their trailing text and replace just the leading number
+    active.querySelectorAll('span.inline-flex').forEach(function(span) {
+      var txt = (span.textContent || '').trim();
+      var m = txt.match(/^(\d+)\s+(done|active|blocked|to do)$/);
+      if (!m) return;
+      var label = m[2];
+      var n = label === 'done' ? c.Done :
+              label === 'active' ? c['In Progress'] :
+              label === 'blocked' ? c.Blocked :
+              c['Not started'];
+      // Replace text-node count (last child after the dot span)
+      var last = span.lastChild;
+      if (last && last.nodeType === 3) last.nodeValue = ' ' + n + ' ' + label;
+      // Recolor based on whether the count is now > 0 (mirrors the server-side conditional)
+      var dot = span.querySelector('span');
+      var colorMap = {done:['emerald-700','emerald-500'], active:['sky2-700','sky2-500'],
+                      blocked:['rose-700','rose-500'], 'to do':[null, null]};
+      var cls = colorMap[label];
+      if (cls && cls[0]) {
+        span.classList.remove('text-' + cls[0], 'text-slate-400');
+        span.classList.add(n > 0 ? 'text-' + cls[0] : 'text-slate-400');
+      }
+      if (dot && cls && cls[1]) {
+        dot.classList.remove('bg-' + cls[1], 'bg-slate-300');
+        dot.classList.add(n > 0 ? 'bg-' + cls[1] : 'bg-slate-300');
+      }
+    });
+    // Update the "X of Y done" header
+    var header = active.querySelector('.text-xs');
+    if (header) {
+      var firstNum = header.querySelector('.font-semibold');
+      var rest = header.querySelector('.text-slate-400');
+      if (firstNum) firstNum.textContent = c.Done;
+      if (rest) rest.textContent = ' of ' + total + ' done';
+    }
+    // Update the stacked progress bar widths
+    function pct(n) { return total ? Math.round(100 * n / total) : 0; }
+    var bars = active.querySelectorAll('.flex.h-1\\.5 > div');
+    // We can't reliably target by index because the bars only render when non-zero,
+    // so replace the whole progress bar inner HTML
+    var progBar = active.querySelector('.flex.h-1\\.5');
+    if (progBar) {
+      var parts = [];
+      if (c.Done) parts.push('<div class="bg-emerald-500 transition-all" style="width: ' + pct(c.Done) + '%"></div>');
+      if (c['In Progress']) parts.push('<div class="bg-sky2-500 transition-all" style="width: ' + pct(c['In Progress']) + '%"></div>');
+      if (c.Blocked) parts.push('<div class="bg-rose-500 transition-all" style="width: ' + pct(c.Blocked) + '%"></div>');
+      progBar.innerHTML = parts.join('');
+    }
+  }
+  document.addEventListener('change', function(e) {
+    if (!e.target) return;
+    if (e.target.name === 'status_value') {
+      // Update the parent row's icon + line-through, then recompute the header.
+      var row = e.target.closest('li[id^="task-row-"]');
+      updateRowVisuals(row, e.target.value);
+      recompute();
+    } else if (e.target.name === 'assignee_user_id') {
+      replaceAssigneeDropdownWithChip(e.target);
+    }
+  });
+  // Also recompute once on load in case the static HTML's tally was stale
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', recompute);
+  } else {
+    recompute();
+  }
+})();
+</script>
+</body>
+</html>

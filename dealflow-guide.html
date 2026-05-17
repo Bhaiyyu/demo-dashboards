@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dealflow Tracker &middot; Guide &middot; Blue Maple Foundation</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --card:#fff; --border:#e3e6ec; --text:#1f2937; --muted:#6b7280;
+    --blue:#1d4ed8; --blue-dk:#1e3a8a; --blue-lt:#dbeafe; --blue-50:#eff6ff;
+    --accent:#0b1e54;
+    --ok:#16a34a; --warn:#d97706; --alert:#dc2626;
+    --row-hover:#f1f5f9;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,'Inter',Segoe UI,Roboto,sans-serif;
+    font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .top-nav{
+    position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--border);
+    padding:10px 22px;display:flex;align-items:center;gap:14px
+  }
+  .top-nav .logo{height:32px;width:32px;display:inline-flex}
+  .top-nav .logo svg{height:100%;width:100%}
+  .top-nav .brand-name{font-size:14px;font-weight:700;color:var(--blue-dk);
+    letter-spacing:.04em}
+  .top-nav .spacer{flex:1}
+  .top-nav a{font-size:13px;color:var(--text);font-weight:500}
+  .top-nav a.cta{background:var(--blue);color:#fff;padding:6px 14px;border-radius:6px;font-weight:600}
+  .top-nav a.cta:hover{background:var(--blue-dk);text-decoration:none}
+
+  .hero{background:linear-gradient(135deg,#0b1e54 0%, #1d4ed8 70%, #3b82f6 100%);
+    color:#fff;padding:64px 22px 56px;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;
+    background-image:radial-gradient(circle at 15% 30%, rgba(255,255,255,.08), transparent 40%),
+    radial-gradient(circle at 85% 70%, rgba(255,255,255,.05), transparent 40%);}
+  .hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1}
+  .hero .eyebrow{font-size:12px;font-weight:700;color:#bfdbfe;
+    letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
+  .hero h1{font-size:42px;font-weight:800;margin:0 0 14px;line-height:1.15;letter-spacing:-.01em}
+  .hero h2{font-size:32px;font-weight:800;margin:0 0 14px;line-height:1.2}
+  .hero .lede{font-size:18px;color:rgba(255,255,255,.85);max-width:720px;margin:0;line-height:1.55}
+  .hero .stats{display:flex;gap:36px;margin-top:30px;flex-wrap:wrap}
+  .hero .stats .stat .n{font-size:30px;font-weight:800;color:#fff}
+  .hero .stats .stat .l{font-size:11px;color:#bfdbfe;text-transform:uppercase;
+    letter-spacing:.1em;margin-top:2px;font-weight:600}
+  .hero .actions{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+  .hero .actions a{padding:12px 22px;border-radius:8px;font-weight:600;font-size:15px;
+    display:inline-flex;align-items:center;gap:8px}
+  .hero .actions .primary{background:#fff;color:var(--blue-dk)}
+  .hero .actions .primary:hover{background:#bfdbfe;text-decoration:none}
+  .hero .actions .secondary{background:rgba(255,255,255,.12);color:#fff;
+    border:1px solid rgba(255,255,255,.3)}
+  .hero .actions .secondary:hover{background:rgba(255,255,255,.2);text-decoration:none}
+
+  main{max-width:1100px;margin:0 auto;padding:48px 22px}
+  section{margin-bottom:56px}
+  section h2{font-size:26px;font-weight:800;margin:0 0 6px;color:var(--blue-dk);
+    letter-spacing:-.01em}
+  section h2 .num{display:inline-block;font-size:12px;font-weight:700;color:var(--blue);
+    background:var(--blue-lt);padding:2px 8px;border-radius:10px;
+    margin-right:10px;vertical-align:middle;letter-spacing:.05em}
+  section h3{font-size:18px;font-weight:700;margin:24px 0 8px;color:var(--text)}
+  section .sub{color:var(--muted);font-size:14px;margin:0 0 24px}
+  section p{margin:0 0 14px}
+  section ul{margin:0 0 14px;padding-left:22px}
+  section li{margin:6px 0}
+  section li strong{color:var(--blue-dk)}
+  .pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;
+    border-radius:10px;background:var(--blue-50);color:var(--blue-dk);
+    letter-spacing:.04em;margin:0 4px 4px 0}
+  .pill.warn{background:#fef3c7;color:#92400e}
+  .pill.ok{background:#dcfce7;color:#166534}
+  .pill.bad{background:#fee2e2;color:#991b1b}
+  code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+    background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:.92em}
+
+  .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:18px;margin:24px 0}
+  .feat-card{background:var(--card);border:1px solid var(--border);
+    border-radius:10px;padding:18px}
+  .feat-card .icon{font-size:22px;margin-bottom:8px}
+  .feat-card h4{margin:0 0 6px;font-size:15px;color:var(--blue-dk)}
+  .feat-card p{font-size:13px;color:var(--muted);margin:0;line-height:1.5}
+
+  .step{display:flex;gap:18px;align-items:flex-start;margin:30px 0;
+    padding:18px;background:var(--card);border:1px solid var(--border);
+    border-radius:10px}
+  .step .n{flex-shrink:0;width:32px;height:32px;border-radius:50%;
+    background:var(--blue);color:#fff;font-weight:700;
+    display:flex;align-items:center;justify-content:center;font-size:14px}
+  .step .body{flex:1;min-width:0}
+  .step h4{margin:0 0 4px;font-size:16px}
+  .step p{margin:0 0 8px;font-size:14px;color:var(--text)}
+  .step .tip{font-size:12px;color:var(--muted);font-style:italic;margin-top:6px}
+
+  figure{margin:18px 0;border:1px solid var(--border);border-radius:8px;
+    overflow:hidden;background:#fafbfc;text-align:center}
+  /* Display each screenshot at no larger than its natural pixel size so small clips
+     (sidebar, detail panels, waterfalls) stay crisp instead of being upscaled. */
+  figure img{max-width:100%;height:auto;display:block;margin:0 auto;
+    image-rendering:-webkit-optimize-contrast}
+  figcaption{padding:8px 14px;font-size:12px;color:var(--muted);
+    background:#fff;border-top:1px solid var(--border);text-align:left}
+
+  .data-table{width:100%;border-collapse:collapse;margin:14px 0;
+    background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+  .data-table th{background:var(--blue-50);color:var(--blue-dk);
+    font-size:11px;text-transform:uppercase;letter-spacing:.06em;
+    padding:8px 12px;text-align:left;border-bottom:1px solid var(--border)}
+  .data-table td{padding:8px 12px;border-bottom:1px solid var(--border);font-size:14px;vertical-align:top}
+  .data-table tr:last-child td{border-bottom:none}
+
+  .callout{background:var(--blue-50);border-left:4px solid var(--blue);
+    padding:14px 18px;border-radius:6px;margin:18px 0;font-size:14px}
+  .callout strong{color:var(--blue-dk)}
+
+  .footer-cta{background:linear-gradient(135deg,#0b1e54,#1d4ed8);color:#fff;
+    padding:48px 22px;text-align:center;border-radius:12px;margin:48px 0 0}
+  .footer-cta h3{font-size:24px;margin:0 0 8px;color:#fff;font-weight:800}
+  .footer-cta p{color:rgba(255,255,255,.8);margin:0 0 22px;font-size:15px}
+  .footer-cta a{background:#fff;color:var(--blue-dk);padding:12px 24px;
+    border-radius:8px;font-weight:700;display:inline-block}
+  .footer-cta a:hover{background:#bfdbfe;text-decoration:none}
+
+  footer.page-footer{padding:24px 22px;text-align:center;font-size:12px;color:#9ca3af}
+
+  .dashboard-card{background:var(--card);border:1px solid var(--border);
+    border-radius:14px;overflow:hidden;display:flex;flex-direction:column;
+    transition:box-shadow .15s,transform .15s}
+  .dashboard-card:hover{box-shadow:0 8px 24px rgba(0,0,0,.08);transform:translateY(-2px)}
+  .dashboard-card .thumb{aspect-ratio:16/9;background:#0b1e54;
+    background-size:cover;background-position:top center;border-bottom:1px solid var(--border)}
+  .dashboard-card .body{padding:20px 22px;display:flex;flex-direction:column;flex:1}
+  .dashboard-card h3{margin:0 0 8px;font-size:18px;color:var(--blue-dk)}
+  .dashboard-card .lede{color:var(--muted);font-size:13.5px;margin:0 0 14px;line-height:1.55;flex:1}
+  .dashboard-card .meta{font-size:11px;color:var(--blue);
+    text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:10px}
+  .dashboard-card .actions{display:flex;gap:10px;margin-top:auto}
+  .dashboard-card .actions a{padding:8px 14px;border-radius:6px;font-size:13px;font-weight:600;
+    text-align:center;flex:1}
+  .dashboard-card .actions .primary{background:var(--blue);color:#fff}
+  .dashboard-card .actions .primary:hover{background:var(--blue-dk);text-decoration:none}
+  .dashboard-card .actions .secondary{background:var(--blue-50);color:var(--blue-dk);
+    border:1px solid var(--blue-lt)}
+  .dashboard-card .actions .secondary:hover{background:var(--blue-lt);text-decoration:none}
+
+  .toc{background:var(--card);border:1px solid var(--border);border-radius:10px;
+    padding:14px 18px;margin:0 0 32px;font-size:13px;display:flex;gap:18px;flex-wrap:wrap}
+  .toc strong{color:var(--blue-dk);margin-right:6px}
+  .toc a{color:var(--text)}
+
+  
+  .group-heading{font-size:18px;font-weight:800;color:var(--blue-dk);
+    margin:8px 0 4px;display:flex;align-items:center;gap:10px;letter-spacing:-.005em}
+  .group-tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.14em;
+    text-transform:uppercase;padding:3px 9px;border-radius:12px}
+  .group-tag-inv{background:#dcfce7;color:#15803d}
+  .group-tag-ops{background:#dbeafe;color:#1e3a8a}
+  .group-sub{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+  @media (max-width:720px){
+    .hero h1{font-size:30px}
+    .hero h2{font-size:24px}
+    .hero .lede{font-size:15px}
+    .step{padding:14px;gap:12px}
+    main{padding:32px 16px}
+    section h2{font-size:22px}
+  }
+</style>
+</head>
+<body>
+<nav class="top-nav">
+  <span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -52 100 104" aria-label="Blue Maple Foundation">
+  <g>
+    <rect x="-1.2" y="36" width="2.4" height="14" rx="1" fill="#1e3a8a"/>
+    <path fill="#2563eb" stroke="#1e3a8a" stroke-width="1" stroke-linejoin="round"
+          d="M0,-46
+             L7,-26 L24,-30 L17,-13 L33,-6 L19,3 L37,12 L23,18 L28,36 L9,28 L0,42 L-9,28 L-28,36 L-23,18 L-37,12 L-19,3 L-33,-6 L-17,-13 L-24,-30 L-7,-26 Z"/>
+  </g>
+</svg></span>
+  <a href="index.html" class="brand-name">Blue Maple Foundation</a>
+  <span class="spacer"></span>
+  <a href="index.html">Overview</a>
+  <a href="performance-guide.html">Performance</a>
+  <a href="signoffs-guide.html">Sign-offs</a>
+  <a href="private-recon-guide.html">Private Recon</a>
+  <a href="public-recon-guide.html">Public Recon</a>
+  <a href="dealflow-guide.html">Dealflow</a>
+  <a href="canoe-guide.html">Canoe</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Dashboard 5 of 6 &middot; Pipeline workflow &middot; FastAPI + SQLite</div>
+    <h2>Dealflow Tracker</h2>
+    <p class="lede">A purpose-built pipeline tool for the manager-research team: every prospective manager, every fund, every diligence task, every meeting, in one place. Replaces the &ldquo;Excel + email + people's memory&rdquo; sprawl that creeps in as the pipeline grows.</p>
+    <div class="stats">
+      <div class="stat"><div class="n">33</div><div class="l">Managers tracked</div></div>
+      <div class="stat"><div class="n">9</div><div class="l">Active funds</div></div>
+      <div class="stat"><div class="n">153</div><div class="l">Diligence tasks</div></div>
+      <div class="stat"><div class="n">30</div><div class="l">Meetings on calendar</div></div>
+    </div>
+    <div class="actions">
+      <a href="dealflow/index.html" class="primary">Open live demo &nbsp;&rsaquo;</a>
+      <a href="index.html" class="secondary">&lsaquo; All dashboards</a>
+    </div>
+  </div>
+</div>
+
+<main>
+<div class="toc">
+  <strong>On this page:</strong>
+  <a href="#why">Why it exists</a>
+  <a href="#data">Data sources</a>
+  <a href="#features">Salient features</a>
+  <a href="#guide">How to use</a>
+</div>
+
+<section id="why">
+  <h2><span class="num">01</span>Why this exists</h2>
+  <p>Investment offices that allocate to external managers are constantly screening new ones. At any given time the team is talking to dozens of GPs at different stages: just-introduced, in diligence, contracts being negotiated, recently funded. The data lives everywhere &mdash; intro emails, Excel screening sheets, the head-of-research's memory, post-meeting notes in a shared drive. It's slow to onboard a new team member, easy to drop a manager mid-process, and impossible to answer &ldquo;what's our active pipeline?&rdquo; without a meeting.</p>
+  <p>This tool gives the team a single, structured workspace for the whole pipeline. Every manager has a record. Every fund under a manager gets a Kanban board with the standard diligence phases. Every task has an owner, a due date, comments, and document attachments. Nothing falls through the cracks; everyone can see who's responsible.</p>
+  <div class="callout">
+    <strong>Concrete pain killed:</strong> &ldquo;What's the status of Manager X's fund III?&rdquo; used to require two emails or Teams chats with different people to triangulate. It's now a one-click drill from the pipeline to the fund's Kanban, with every open task and recent comment visible.
+  </div>
+</section>
+
+<section id="data">
+  <h2><span class="num">02</span>Data sources &amp; pipeline</h2>
+  <p>Everything is local: a FastAPI app backed by SQLite. The schema is small and intentional.</p>
+  <table class="data-table">
+    <thead><tr><th>Table</th><th>Holds</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><code>managers</code></td><td>One row per GP: status, geography, sectors, fundraise year, fund size, contact metadata</td><td>Seeded from a one-off CSV; new managers added via the UI</td></tr>
+      <tr><td><code>funds</code></td><td>Funds under each manager: name, target close, fund type, strategy, geographic focus</td><td>Adding a fund auto-creates its phases and standard tasks</td></tr>
+      <tr><td><code>phases</code></td><td>Per-fund phase rows: Screening, Diligence, Monitoring</td><td>Templated by <code>templates_data.py</code></td></tr>
+      <tr><td><code>tasks</code></td><td>Diligence checklist items: title, status, assignee, due date</td><td>~17 standard tasks per fund (screening = 4, diligence = 9, monitoring = 4)</td></tr>
+      <tr><td><code>task_comments</code></td><td>Comment threads on tasks</td><td>Author + timestamp + body</td></tr>
+      <tr><td><code>task_documents</code></td><td>File attachments per task</td><td>Stored in <code>uploads/&lt;task_id&gt;/</code></td></tr>
+      <tr><td><code>meetings</code></td><td>Scheduled manager / fund meetings: title, date-time, duration, location, tag, notes</td><td>Drives the calendar view; tagged Intro / Diligence / Update / IC Pre-read / Reference / GP visit</td></tr>
+      <tr><td><code>meeting_attendees</code></td><td>Many-to-many: which team members are on which meeting</td><td>Each user's calendar can be filtered to &ldquo;my meetings only&rdquo;</td></tr>
+      <tr><td><code>users</code></td><td>Team members for assignment + cookie-based identity</td><td>No passwords &mdash; just pick your name to identify yourself</td></tr>
+    </tbody>
+  </table>
+  <p>Auth is intentionally lightweight: pick your name from a dropdown on first visit and it persists in a cookie. The app sits on the team's shared drive and is reached over the corporate VPN, so the security boundary is the network rather than the app. That said, members can open it from anywhere with VPN access, so future hardening (SSO via the corporate IdP, signed cookies tied to a directory user) is on the backlog &mdash; the current model trades login friction for adoption velocity in a small, trusted team.</p>
+</section>
+
+<section id="features">
+  <h2><span class="num">03</span>Salient features</h2>
+  <div class="card-grid">
+    <div class="feat-card"><div class="icon">&#x1F4CB;</div><h4>Pipeline view with filters</h4><p>All managers in one ranked list. Filter by status, stage (Buyout / Growth), or actively-raising. KPI strip at top shows total managers, in-diligence count, currently raising, upcoming target closes.</p></div>
+    <div class="feat-card"><div class="icon">&#x1F504;</div><h4>Inline status updates</h4><p>Manager status (Not contacted &rarr; Intro &rarr; Diligence &rarr; IC &rarr; Funded &rarr; Passed) and individual task status (Not started / In Progress / Blocked / Done) are inline dropdowns &mdash; one click to update, no modal, no save button. KPI counters re-tally on every change.</p></div>
+    <div class="feat-card"><div class="icon">&#x1F5C2;</div><h4>Manager workspace</h4><p>Per-manager profile + funds list + metadata form. Edit status, geography, sectors, fund size, SFDR classification, HQ &mdash; all without leaving the page.</p></div>
+    <div class="feat-card"><div class="icon">&#x1F4CA;</div><h4>Fund Kanban board</h4><p>Three phase tabs (Screening / Diligence / Monitoring), tasks grouped by status. Add tasks, reassign, mark done, attach files, comment.</p></div>
+    <div class="feat-card"><div class="icon">&#x2705;</div><h4>Auto-templated diligence checklist</h4><p>Adding a fund pre-populates ~17 standard tasks from <code>templates_data.py</code> &mdash; Fund Strategy Overview, Management Background Check, GP Reference Calls, etc. Customize per fund as needed.</p></div>
+    <div class="feat-card"><div class="icon">&#x1F4C6;</div><h4>Calendar &amp; meeting scheduling</h4><p>Month-grid calendar of every scheduled meeting across the team: intro calls, GP visits, diligence sessions, IC pre-reads, reference calls. Click a day for the agenda; click a meeting to edit; one-click &ldquo;+ Add a meeting&rdquo; pre-fills the date.</p></div>
+    <div class="feat-card"><div class="icon">&#x1F465;</div><h4>Meeting attendees</h4><p>Each meeting carries a list of attendees from the team. Filter the calendar to &ldquo;my meetings only&rdquo; to see just your schedule, or &ldquo;all&rdquo; for the team-wide view.</p></div>
+    <div class="feat-card"><div class="icon">&#x1F4DD;</div><h4>Comments + document attachments</h4><p>Every task has a thread of comments and a list of uploaded files. Files are stored in <code>uploads/&lt;task_id&gt;/</code>; downloads stream through the FastAPI route.</p></div>
+    <div class="feat-card"><div class="icon">&#x1F4C8;</div><h4>Dashboard with fundraise calendar</h4><p>Aggregated view: pipeline by status chart, currently-raising list, upcoming target closes (next 6 months), by-stage breakdown. The view senior leaders open weekly.</p></div>
+    <div class="feat-card"><div class="icon">&#x1F464;</div><h4>&quot;My tasks&quot; view</h4><p>Per-user filter of open tasks assigned to you, plus an &quot;All open&quot; toggle for team-level review. Shows manager + fund context for each task so you can prioritize.</p></div>
+    <div class="feat-card"><div class="icon">&#x1F511;</div><h4>Cookie-based identity</h4><p>No passwords. Pick your name once; it persists in a cookie. Trades login security for zero-friction team adoption.</p></div>
+  </div>
+</section>
+
+<section id="guide">
+  <h2><span class="num">04</span>How to use it</h2>
+  <p class="sub">Demo URL: <a href="dealflow/index.html">dealflow/index.html</a>. The static demo is read-only &mdash; clicking edit / assign / comment in the live version mutates the SQLite DB.</p>
+
+  <div class="step">
+  <div class="n">1</div>
+  <div class="body"><h4>Land on the pipeline</h4><p>Default view is the manager pipeline, ranked by status priority. Each row shows the manager name, status, stage, geography, fund count, and an indicator if they're actively raising.</p><figure><img src="screenshots/deal-01-hero.png" alt="Pipeline view &mdash; every manager, ranked by status." loading="lazy"><figcaption>Pipeline view &mdash; every manager, ranked by status.</figcaption></figure></div>
+</div>
+
+  <div class="step">
+  <div class="n">2</div>
+  <div class="body"><h4>Read the KPI strip</h4><p>Four cards at the top: total managers in pipeline, in-diligence count, currently-raising count, upcoming target closes (funds with a target close date in the table). These are computed live on every render.</p><div class="tip">Tip &mdash; The numbers update immediately when you change a manager's status or add a new fund.</div><figure><img src="screenshots/deal-02b-kpi.png" alt="KPI strip &mdash; four counts at a glance." loading="lazy"><figcaption>KPI strip &mdash; four counts at a glance.</figcaption></figure></div>
+</div>
+
+  <div class="step">
+  <div class="n">3</div>
+  <div class="body"><h4>Drill into a manager</h4><p>Click any manager name. You land on their profile page: metadata form (status, geography, sectors, fund size, etc.) at the top, list of their funds below.</p><figure><img src="screenshots/deal-04-manager.png" alt="Manager workspace &mdash; metadata above, fund list below." loading="lazy"><figcaption>Manager workspace &mdash; metadata above, fund list below.</figcaption></figure></div>
+</div>
+
+  <div class="step">
+  <div class="n">4</div>
+  <div class="body"><h4>Open a fund</h4><p>From the manager page, click into one of their funds. You get a Kanban-style workspace: three phase tabs (Screening / Diligence / Monitoring), tasks grouped by status under each.</p><figure><img src="screenshots/deal-05-fund.png" alt="Fund workspace &mdash; Kanban phases with tasks per status." loading="lazy"><figcaption>Fund workspace &mdash; Kanban phases with tasks per status.</figcaption></figure></div>
+</div>
+
+  <div class="step">
+  <div class="n">5</div>
+  <div class="body"><h4>Open a task</h4><p>Click a task title. A detail page opens with: description, assignee dropdown, due-date picker, status selector, comment thread, and file upload. Editing any field saves immediately.</p><figure><img src="screenshots/deal-07-task.png" alt="Task detail &mdash; description, owner, due date, comments, attachments." loading="lazy"><figcaption>Task detail &mdash; description, owner, due date, comments, attachments.</figcaption></figure></div>
+</div>
+
+  <div class="step">
+  <div class="n">6</div>
+  <div class="body"><h4>Check your queue</h4><p>Sidebar &rarr; My tasks. Shows every open task assigned to you across all managers + funds, with the manager and fund name as breadcrumbs so you have context. Toggle &quot;All open&quot; to see the team-wide queue.</p><figure><img src="screenshots/deal-03-my-tasks.png" alt="My tasks &mdash; per-user filter with full context." loading="lazy"><figcaption>My tasks &mdash; per-user filter with full context.</figcaption></figure></div>
+</div>
+
+  <div class="step">
+  <div class="n">7</div>
+  <div class="body"><h4>Read the dashboard</h4><p>Sidebar &rarr; Dashboard. Aggregated view: pipeline by status (horizontal bar chart), currently-raising list, upcoming target closes table, by-stage breakdown. The view senior leadership opens weekly.</p><figure><img src="screenshots/deal-02-dashboard.png" alt="Dashboard &mdash; pipeline mix + fundraise calendar." loading="lazy"><figcaption>Dashboard &mdash; pipeline mix + fundraise calendar.</figcaption></figure></div>
+</div>
+
+  <div class="step">
+  <div class="n">8</div>
+  <div class="body"><h4>Open the calendar</h4><p>Sidebar &rarr; Calendar. Month-grid view of every scheduled meeting across the team &mdash; intro calls, GP visits, diligence sessions, IC pre-reads. Each day cell shows the meeting count and tag mix; the previous- and next-month arrows let you page forward and back.</p><div class="tip">Tip &mdash; The scope dropdown toggles between &ldquo;All meetings&rdquo; and &ldquo;My meetings&rdquo; (filtered to the current user as an attendee).</div><figure><img src="screenshots/deal-09-calendar.png" alt="Calendar &mdash; one cell per day, meetings counted and tagged." loading="lazy"><figcaption>Calendar &mdash; one cell per day, meetings counted and tagged.</figcaption></figure></div>
+</div>
+
+  <div class="step">
+  <div class="n">9</div>
+  <div class="body"><h4>Drill into a single day</h4><p>Click any day cell. The right-hand pane fills with that day's agenda: each meeting's time, duration, location, tag, attendees, and a quick link to the linked manager or fund. From here you can edit any meeting or click &ldquo;+ Add a meeting&rdquo; to create a new one pre-filled with that date.</p><figure><img src="screenshots/deal-10-day-panel.png" alt="Day panel &mdash; full agenda for the selected date." loading="lazy"><figcaption>Day panel &mdash; full agenda for the selected date.</figcaption></figure></div>
+</div>
+
+  <div class="step">
+  <div class="n">10</div>
+  <div class="body"><h4>Schedule a new meeting</h4><p>From the day panel or the calendar header, click &ldquo;+ Add a meeting.&rdquo; The form has title, date-time, duration, location, tag, attendees, optional linked manager / fund, and notes. Save and it lands on the calendar instantly.</p><div class="tip">Tip &mdash; If you arrive at the form from a day cell or a manager page, the relevant fields are pre-filled.</div><figure><img src="screenshots/deal-12-meeting-new.png" alt="New meeting form &mdash; fields pre-fill from the originating context." loading="lazy"><figcaption>New meeting form &mdash; fields pre-fill from the originating context.</figcaption></figure></div>
+</div>
+
+  <div class="step">
+  <div class="n">11</div>
+  <div class="body"><h4>Edit an existing meeting</h4><p>Click any meeting title from the day panel. The same form opens with the meeting's current values; change anything, save, deletes are also one click. The calendar and the manager / fund page both re-render with the new state.</p><figure><img src="screenshots/deal-11-meeting-edit.png" alt="Meeting edit form &mdash; same fields, current values pre-filled." loading="lazy"><figcaption>Meeting edit form &mdash; same fields, current values pre-filled.</figcaption></figure></div>
+</div>
+
+  <div class="step">
+  <div class="n">12</div>
+  <div class="body"><h4>Inline status updates</h4><p>On the manager page, the Status dropdown updates immediately on change &mdash; no save button, no modal. Same pattern for individual task status (Not started / In Progress / Blocked / Done) on the fund's Kanban board. The KPI strip on the pipeline view re-counts on every change.</p><figure><img src="screenshots/deal-13-status-update.png" alt="Inline status dropdown &mdash; one click, immediate save." loading="lazy"><figcaption>Inline status dropdown &mdash; one click, immediate save.</figcaption></figure></div>
+</div>
+
+  <div class="step">
+  <div class="n">13</div>
+  <div class="body"><h4>Navigate via the sidebar</h4><p>Persistent left-side nav across every page: Pipeline / Dashboard / Calendar / My tasks / Switch user. The current user is shown at the bottom; click &quot;Switch user&quot; to clear the cookie and re-pick.</p><figure><img src="screenshots/deal-08-sidebar.png" alt="Sidebar &mdash; navigation + current-user widget." loading="lazy"><figcaption>Sidebar &mdash; navigation + current-user widget.</figcaption></figure></div>
+</div>
+</section>
+
+<div class="footer-cta">
+  <h3>Open the live demo</h3>
+  <p>33 managers, 9 funds, 153 tasks &mdash; all anonymized with mountain-themed names.</p>
+  <a href="dealflow/index.html">Open Dealflow Tracker &rsaquo;</a>
+</div>
+
+</main>
+
+<footer class="page-footer">
+  All names, fund identifiers and financial figures shown are fictional and have no relation to any real entity.
+</footer>
+</body>
+</html>

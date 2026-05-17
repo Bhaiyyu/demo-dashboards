@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Private Fund Recon &middot; Guide &middot; Blue Maple Foundation</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --card:#fff; --border:#e3e6ec; --text:#1f2937; --muted:#6b7280;
+    --blue:#1d4ed8; --blue-dk:#1e3a8a; --blue-lt:#dbeafe; --blue-50:#eff6ff;
+    --accent:#0b1e54;
+    --ok:#16a34a; --warn:#d97706; --alert:#dc2626;
+    --row-hover:#f1f5f9;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,'Inter',Segoe UI,Roboto,sans-serif;
+    font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .top-nav{
+    position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--border);
+    padding:10px 22px;display:flex;align-items:center;gap:14px
+  }
+  .top-nav .logo{height:32px;width:32px;display:inline-flex}
+  .top-nav .logo svg{height:100%;width:100%}
+  .top-nav .brand-name{font-size:14px;font-weight:700;color:var(--blue-dk);
+    letter-spacing:.04em}
+  .top-nav .spacer{flex:1}
+  .top-nav a{font-size:13px;color:var(--text);font-weight:500}
+  .top-nav a.cta{background:var(--blue);color:#fff;padding:6px 14px;border-radius:6px;font-weight:600}
+  .top-nav a.cta:hover{background:var(--blue-dk);text-decoration:none}
+
+  .hero{background:linear-gradient(135deg,#0b1e54 0%, #1d4ed8 70%, #3b82f6 100%);
+    color:#fff;padding:64px 22px 56px;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;
+    background-image:radial-gradient(circle at 15% 30%, rgba(255,255,255,.08), transparent 40%),
+    radial-gradient(circle at 85% 70%, rgba(255,255,255,.05), transparent 40%);}
+  .hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1}
+  .hero .eyebrow{font-size:12px;font-weight:700;color:#bfdbfe;
+    letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
+  .hero h1{font-size:42px;font-weight:800;margin:0 0 14px;line-height:1.15;letter-spacing:-.01em}
+  .hero h2{font-size:32px;font-weight:800;margin:0 0 14px;line-height:1.2}
+  .hero .lede{font-size:18px;color:rgba(255,255,255,.85);max-width:720px;margin:0;line-height:1.55}
+  .hero .stats{display:flex;gap:36px;margin-top:30px;flex-wrap:wrap}
+  .hero .stats .stat .n{font-size:30px;font-weight:800;color:#fff}
+  .hero .stats .stat .l{font-size:11px;color:#bfdbfe;text-transform:uppercase;
+    letter-spacing:.1em;margin-top:2px;font-weight:600}
+  .hero .actions{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+  .hero .actions a{padding:12px 22px;border-radius:8px;font-weight:600;font-size:15px;
+    display:inline-flex;align-items:center;gap:8px}
+  .hero .actions .primary{background:#fff;color:var(--blue-dk)}
+  .hero .actions .primary:hover{background:#bfdbfe;text-decoration:none}
+  .hero .actions .secondary{background:rgba(255,255,255,.12);color:#fff;
+    border:1px solid rgba(255,255,255,.3)}
+  .hero .actions .secondary:hover{background:rgba(255,255,255,.2);text-decoration:none}
+
+  main{max-width:1100px;margin:0 auto;padding:48px 22px}
+  section{margin-bottom:56px}
+  section h2{font-size:26px;font-weight:800;margin:0 0 6px;color:var(--blue-dk);
+    letter-spacing:-.01em}
+  section h2 .num{display:inline-block;font-size:12px;font-weight:700;color:var(--blue);
+    background:var(--blue-lt);padding:2px 8px;border-radius:10px;
+    margin-right:10px;vertical-align:middle;letter-spacing:.05em}
+  section h3{font-size:18px;font-weight:700;margin:24px 0 8px;color:var(--text)}
+  section .sub{color:var(--muted);font-size:14px;margin:0 0 24px}
+  section p{margin:0 0 14px}
+  section ul{margin:0 0 14px;padding-left:22px}
+  section li{margin:6px 0}
+  section li strong{color:var(--blue-dk)}
+  .pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;
+    border-radius:10px;background:var(--blue-50);color:var(--blue-dk);
+    letter-spacing:.04em;margin:0 4px 4px 0}
+  .pill.warn{background:#fef3c7;color:#92400e}
+  .pill.ok{background:#dcfce7;color:#166534}
+  .pill.bad{background:#fee2e2;color:#991b1b}
+  code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+    background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:.92em}
+
+  .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:18px;margin:24px 0}
+  .feat-card{background:var(--card);border:1px solid var(--border);
+    border-radius:10px;padding:18px}
+  .feat-card .icon{font-size:22px;margin-bottom:8px}
+  .feat-card h4{margin:0 0 6px;font-size:15px;color:var(--blue-dk)}
+  .feat-card p{font-size:13px;color:var(--muted);margin:0;line-height:1.5}
+
+  .step{display:flex;gap:18px;align-items:flex-start;margin:30px 0;
+    padding:18px;background:var(--card);border:1px solid var(--border);
+    border-radius:10px}
+  .step .n{flex-shrink:0;width:32px;height:32px;border-radius:50%;
+    background:var(--blue);color:#fff;font-weight:700;
+    display:flex;align-items:center;justify-content:center;font-size:14px}
+  .step .body{flex:1;min-width:0}
+  .step h4{margin:0 0 4px;font-size:16px}
+  .step p{margin:0 0 8px;font-size:14px;color:var(--text)}
+  .step .tip{font-size:12px;color:var(--muted);font-style:italic;margin-top:6px}
+
+  figure{margin:18px 0;border:1px solid var(--border);border-radius:8px;
+    overflow:hidden;background:#fafbfc;text-align:center}
+  /* Display each screenshot at no larger than its natural pixel size so small clips
+     (sidebar, detail panels, waterfalls) stay crisp instead of being upscaled. */
+  figure img{max-width:100%;height:auto;display:block;margin:0 auto;
+    image-rendering:-webkit-optimize-contrast}
+  figcaption{padding:8px 14px;font-size:12px;color:var(--muted);
+    background:#fff;border-top:1px solid var(--border);text-align:left}
+
+  .data-table{width:100%;border-collapse:collapse;margin:14px 0;
+    background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+  .data-table th{background:var(--blue-50);color:var(--blue-dk);
+    font-size:11px;text-transform:uppercase;letter-spacing:.06em;
+    padding:8px 12px;text-align:left;border-bottom:1px solid var(--border)}
+  .data-table td{padding:8px 12px;border-bottom:1px solid var(--border);font-size:14px;vertical-align:top}
+  .data-table tr:last-child td{border-bottom:none}
+
+  .callout{background:var(--blue-50);border-left:4px solid var(--blue);
+    padding:14px 18px;border-radius:6px;margin:18px 0;font-size:14px}
+  .callout strong{color:var(--blue-dk)}
+
+  .footer-cta{background:linear-gradient(135deg,#0b1e54,#1d4ed8);color:#fff;
+    padding:48px 22px;text-align:center;border-radius:12px;margin:48px 0 0}
+  .footer-cta h3{font-size:24px;margin:0 0 8px;color:#fff;font-weight:800}
+  .footer-cta p{color:rgba(255,255,255,.8);margin:0 0 22px;font-size:15px}
+  .footer-cta a{background:#fff;color:var(--blue-dk);padding:12px 24px;
+    border-radius:8px;font-weight:700;display:inline-block}
+  .footer-cta a:hover{background:#bfdbfe;text-decoration:none}
+
+  footer.page-footer{padding:24px 22px;text-align:center;font-size:12px;color:#9ca3af}
+
+  .dashboard-card{background:var(--card);border:1px solid var(--border);
+    border-radius:14px;overflow:hidden;display:flex;flex-direction:column;
+    transition:box-shadow .15s,transform .15s}
+  .dashboard-card:hover{box-shadow:0 8px 24px rgba(0,0,0,.08);transform:translateY(-2px)}
+  .dashboard-card .thumb{aspect-ratio:16/9;background:#0b1e54;
+    background-size:cover;background-position:top center;border-bottom:1px solid var(--border)}
+  .dashboard-card .body{padding:20px 22px;display:flex;flex-direction:column;flex:1}
+  .dashboard-card h3{margin:0 0 8px;font-size:18px;color:var(--blue-dk)}
+  .dashboard-card .lede{color:var(--muted);font-size:13.5px;margin:0 0 14px;line-height:1.55;flex:1}
+  .dashboard-card .meta{font-size:11px;color:var(--blue);
+    text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:10px}
+  .dashboard-card .actions{display:flex;gap:10px;margin-top:auto}
+  .dashboard-card .actions a{padding:8px 14px;border-radius:6px;font-size:13px;font-weight:600;
+    text-align:center;flex:1}
+  .dashboard-card .actions .primary{background:var(--blue);color:#fff}
+  .dashboard-card .actions .primary:hover{background:var(--blue-dk);text-decoration:none}
+  .dashboard-card .actions .secondary{background:var(--blue-50);color:var(--blue-dk);
+    border:1px solid var(--blue-lt)}
+  .dashboard-card .actions .secondary:hover{background:var(--blue-lt);text-decoration:none}
+
+  .toc{background:var(--card);border:1px solid var(--border);border-radius:10px;
+    padding:14px 18px;margin:0 0 32px;font-size:13px;display:flex;gap:18px;flex-wrap:wrap}
+  .toc strong{color:var(--blue-dk);margin-right:6px}
+  .toc a{color:var(--text)}
+
+  
+  .group-heading{font-size:18px;font-weight:800;color:var(--blue-dk);
+    margin:8px 0 4px;display:flex;align-items:center;gap:10px;letter-spacing:-.005em}
+  .group-tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.14em;
+    text-transform:uppercase;padding:3px 9px;border-radius:12px}
+  .group-tag-inv{background:#dcfce7;color:#15803d}
+  .group-tag-ops{background:#dbeafe;color:#1e3a8a}
+  .group-sub{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+  @media (max-width:720px){
+    .hero h1{font-size:30px}
+    .hero h2{font-size:24px}
+    .hero .lede{font-size:15px}
+    .step{padding:14px;gap:12px}
+    main{padding:32px 16px}
+    section h2{font-size:22px}
+  }
+</style>
+</head>
+<body>
+<nav class="top-nav">
+  <span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -52 100 104" aria-label="Blue Maple Foundation">
+  <g>
+    <rect x="-1.2" y="36" width="2.4" height="14" rx="1" fill="#1e3a8a"/>
+    <path fill="#2563eb" stroke="#1e3a8a" stroke-width="1" stroke-linejoin="round"
+          d="M0,-46
+             L7,-26 L24,-30 L17,-13 L33,-6 L19,3 L37,12 L23,18 L28,36 L9,28 L0,42 L-9,28 L-28,36 L-23,18 L-37,12 L-19,3 L-33,-6 L-17,-13 L-24,-30 L-7,-26 Z"/>
+  </g>
+</svg></span>
+  <a href="index.html" class="brand-name">Blue Maple Foundation</a>
+  <span class="spacer"></span>
+  <a href="index.html">Overview</a>
+  <a href="performance-guide.html">Performance</a>
+  <a href="signoffs-guide.html">Sign-offs</a>
+  <a href="private-recon-guide.html">Private Recon</a>
+  <a href="public-recon-guide.html">Public Recon</a>
+  <a href="dealflow-guide.html">Dealflow</a>
+  <a href="canoe-guide.html">Canoe</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Dashboard 3 of 4 &middot; Quarterly &middot; PCAP extraction</div>
+    <h2>Private Fund Recon</h2>
+    <p class="lede">Three-way reconciliation for ~160 private fund positions across MSCI, Backstop, and PDF capital account statements (PCAPs). Includes a scatter-plot explorer with selectable X/Y systems and metrics, plus a column-visibility picker so you only see what matters.</p>
+    <div class="stats">
+      <div class="stat"><div class="n">161</div><div class="l">Private funds</div></div>
+      <div class="stat"><div class="n">3</div><div class="l">Quarterly periods</div></div>
+      <div class="stat"><div class="n">3</div><div class="l">Source systems</div></div>
+      <div class="stat"><div class="n">7</div><div class="l">Metrics per system</div></div>
+    </div>
+    <div class="actions">
+      <a href="private-recon.html" class="primary">Open live demo &nbsp;&rsaquo;</a>
+      <a href="index.html" class="secondary">&lsaquo; All dashboards</a>
+    </div>
+  </div>
+</div>
+
+<main>
+<div class="toc">
+  <strong>On this page:</strong>
+  <a href="#why">Why it exists</a>
+  <a href="#data">Data sources</a>
+  <a href="#features">Salient features</a>
+  <a href="#guide">How to use</a>
+</div>
+
+<section id="why">
+  <h2><span class="num">01</span>Why this exists</h2>
+  <p>Private funds report quarterly via capital account statements (PCAPs) &mdash; PDFs that arrive separately for every fund, in every fund's own template. By the time they're loaded into Backstop and then aggregated into MSCI's quarterly export, three versions of the truth exist for each fund:</p>
+  <ul>
+    <li><strong>The PCAP itself</strong> &mdash; what the GP says</li>
+    <li><strong>Backstop's snapshot</strong> &mdash; what the back office booked</li>
+    <li><strong>MSCI's export</strong> &mdash; what the analytics platform shows</li>
+  </ul>
+  <p>For 160+ funds, manually reading three sources and tracking which ones agree is a multi-day quarterly exercise. This dashboard collapses it into <strong>one screen with a scatter plot and a filterable table</strong>. A glance tells you which funds agree (dots on the diagonal) and which ones don't.</p>
+  <div class="callout">
+    <strong>Concrete pain killed:</strong> The quarterly private fund recon used to be a three-day exercise across Excel, the PCAP folder, and the Backstop UI. The dashboard shows you the problem funds in seconds.
+  </div>
+</section>
+
+<section id="data">
+  <h2><span class="num">02</span>Data sources &amp; pipeline</h2>
+  <p>This dashboard is a static snapshot of a live FastAPI + SQLite backend. The live version supports adding annotations, marking cells crossed-off, and proposing fix transactions; the demo shows the read-only view.</p>
+  <table class="data-table">
+    <thead><tr><th>Source</th><th>Format</th><th>Tables touched</th></tr></thead>
+    <tbody>
+      <tr><td>MSCI quarterly export</td><td>Excel</td><td><code>msci_snapshot</code> &mdash; commitment, unfunded, paid-in, distributions, NAV, TVPI, DPI</td></tr>
+      <tr><td>Backstop holdings export</td><td>Excel</td><td><code>backstop_snapshot</code> &mdash; same 7 metrics + manager name + matched-by</td></tr>
+      <tr><td>Capital account statements</td><td>~100 PDFs per quarter</td><td><code>pdf_extraction</code> &mdash; same 7 metrics extracted via the Anthropic API with confidence scores</td></tr>
+      <tr><td>Fund metadata</td><td>Backstop master list</td><td><code>fund</code> &mdash; fund name, asset class, vintage, currency, canonical name</td></tr>
+    </tbody>
+  </table>
+  <div class="callout" style="border-left-color:#16a34a;background:#dcfce7">
+    <strong style="color:#166534">The PCAP extraction replaces a vendor contract.</strong>
+    Reading capital account statements is the part of fund-ops most firms outsource. Vendors like Canoe Intelligence, Backstop's PCAP service, and Cogent build entire businesses around it &mdash; an investment office of this size typically pays <strong>$50k&ndash;$300k+ per year</strong> in subscription fees, plus per-statement charges on top, for the same work. Here the pipeline reads every PCAP directly through the Anthropic API, returns a structured object the recon engine can join against MSCI and Backstop in real time, and costs roughly <strong>a few cents per statement</strong>.
+  </div>
+  <p>For each PDF the LLM is asked to produce a structured JSON: commitment, unfunded, paid-in since inception, distributions since inception, ending NAV, DPI, TVPI. Every field comes back with a page reference, the verbatim text snippet it was pulled from, and a confidence label (high / medium / low). Low-confidence extractions get flagged for human verification in the dashboard's live mode &mdash; so the auto-extraction is fast where the PDF is unambiguous and conservative where it isn't. The verbatim snippet means a reviewer can audit any number back to the page and line in the original statement.</p>
+  <p>Funds are matched across sources using a cascade: MSCI ID first (when present), then Cambridge ID, then BNY IAS account number, then fuzzy name match. The match method is stored alongside the snapshot so the recon team can see how confident the join is.</p>
+</section>
+
+<section id="features">
+  <h2><span class="num">03</span>Salient features</h2>
+  <div class="card-grid">
+    <div class="feat-card"><div class="icon">&#x1F4CA;</div><h4>Scatter plot explorer</h4><p>Pick any X system, any Y system, and any of seven metrics &mdash; the scatter re-plots in real time. Dots on the dashed diagonal agree perfectly; off-diagonal dots are the recon gaps.</p></div>
+    <div class="feat-card"><div class="icon">&#x1F39A;</div><h4>Column visibility picker</h4><p>21 metric columns plus 4 static columns. The picker opens from the toolbar; check or uncheck any column. Selections persist in localStorage and group colspans auto-update.</p></div>
+    <div class="feat-card"><div class="icon">&#x1F4D0;</div><h4>Column resizers</h4><p>Drag the right edge of any column header to resize. Double-click the grip to reset to auto width. Works even with the grouped two-row header.</p></div>
+    <div class="feat-card"><div class="icon">&#x1F4C5;</div><h4>Period selector</h4><p>Switch between quarterly periods (e.g. 2025-06-30 &rarr; 2025-09-30 &rarr; 2025-12-31). The scatter, status cards, and table all re-render.</p></div>
+    <div class="feat-card"><div class="icon">&#x1F50D;</div><h4>Asset class filter + search</h4><p>Drop down to filter to one asset class (Buyout, Growth, Venture, Real Assets, etc.) or type a fund name in the search box to scope the table.</p></div>
+    <div class="feat-card"><div class="icon">&#x1F3F7;</div><h4>Status badges</h4><p>Each fund is auto-tagged: <span class=&quot;pill ok&quot;>Match</span> (&le; 5% delta) &middot; <span class=&quot;pill warn&quot;>Variance</span> (5&ndash;20%) &middot; <span class=&quot;pill bad&quot;>Mismatch</span> (&gt; 20%) &middot; <span class=&quot;pill&quot;>Unmatched</span> (one side missing).</p></div>
+  </div>
+</section>
+
+<section id="guide">
+  <h2><span class="num">04</span>How to use it</h2>
+  <p class="sub">Demo URL: <a href="private-recon.html">private-recon.html</a>.</p>
+
+  <div class="step">
+  <div class="n">1</div>
+  <div class="body"><h4>Land on the dashboard</h4><p>Top is the brand strip and period selector (defaults to the most recent quarter). Below: four summary cards (funds shown / match / variance / mismatch), then the scatter plot, then the table.</p><figure><img src="screenshots/priv-01-hero.png" alt="Default view &mdash; toolbar, summary cards, scatter, table." loading="lazy"><figcaption>Default view &mdash; toolbar, summary cards, scatter, table.</figcaption></figure></div>
+</div>
+
+  <div class="step">
+  <div class="n">2</div>
+  <div class="body"><h4>Read the scatter plot</h4><p>X axis defaults to MSCI NAV ($M), Y axis to Backstop NAV ($M). The dashed line is y = x &mdash; any dot on it means the two systems agree perfectly. Dots are colour-coded by match status. Hover any dot to see the fund's name and exact MSCI and Backstop NAV.</p><figure><img src="screenshots/priv-02-scatter.png" alt="Scatter plot &mdash; MSCI NAV (x) vs Backstop NAV (y), with diagonal reference line." loading="lazy"><figcaption>Scatter plot &mdash; MSCI NAV (x) vs Backstop NAV (y), with diagonal reference line.</figcaption></figure></div>
+</div>
+
+  <div class="step">
+  <div class="n">3</div>
+  <div class="body"><h4>Switch the metric</h4><p>Use the Metric dropdown above the scatter. NAV is the default; you can also pick Commitment, Unfunded, Paid-in, Distributions, TVPI, or DPI. The axes auto-relabel and switch between $M (for cash metrics) and x-multiples (for TVPI/DPI).</p><figure><img src="screenshots/priv-03-scatter-tvpi.png" alt="Scatter switched to TVPI &mdash; axes auto-update to x-multiples." loading="lazy"><figcaption>Scatter switched to TVPI &mdash; axes auto-update to x-multiples.</figcaption></figure></div>
+</div>
+
+  <div class="step">
+  <div class="n">4</div>
+  <div class="body"><h4>Compare different system pairs</h4><p>Change the X or Y dropdown to compare any two systems. MSCI vs PCAP highlights where the analytics platform disagrees with the manager's own statement; Backstop vs PCAP highlights back-office data-entry differences.</p><figure><img src="screenshots/priv-04-scatter-pcap.png" alt="Scatter switched to MSCI vs PCAP &mdash; shows where MSCI disagrees with the manager's statement." loading="lazy"><figcaption>Scatter switched to MSCI vs PCAP &mdash; shows where MSCI disagrees with the manager's statement.</figcaption></figure></div>
+</div>
+
+  <div class="step">
+  <div class="n">5</div>
+  <div class="body"><h4>Browse the full table</h4><p>Below the scatter, every fund has its own row. Three super-headers group the columns: MSCI (blue), Backstop (amber), PCAP (violet). Inside each group: Commitment, Unfunded, Paid-in, Distributions, NAV, TVPI, DPI &mdash; 7 metric columns per system.</p><figure><img src="screenshots/priv-05-table.png" alt="Table close-up &mdash; grouped headers and colour-tinted cells per system." loading="lazy"><figcaption>Table close-up &mdash; grouped headers and colour-tinted cells per system.</figcaption></figure></div>
+</div>
+
+  <div class="step">
+  <div class="n">6</div>
+  <div class="body"><h4>Open the column visibility picker</h4><p>Top-right of the toolbar, click the Columns dropdown. A panel appears with every column grouped by system. PCAP commitment, unfunded, paid-in, and distributions are hidden by default (because the source data is sparse for those fields). Uncheck any column to hide it; group super-headers auto-update.</p><div class="tip">Tip &mdash; Selections persist per-page in localStorage. Use the Reset button to restore the original defaults.</div><figure><img src="screenshots/priv-06-column-picker.png" alt="Column picker open &mdash; per-group checkboxes for all 25 columns." loading="lazy"><figcaption>Column picker open &mdash; per-group checkboxes for all 25 columns.</figcaption></figure></div>
+</div>
+
+  <div class="step">
+  <div class="n">7</div>
+  <div class="body"><h4>Resize columns to taste</h4><p>Drag the right edge of any column header. The cursor turns into a resize handle. Double-click to reset to auto width. Useful when fund names get long.</p><div class="tip">Tip &mdash; Resizing works under the grouped header too &mdash; the JS attaches grips to the leaf row, not the super-header row.</div></div>
+</div>
+
+  <div class="step">
+  <div class="n">8</div>
+  <div class="body"><h4>Filter by period &amp; asset class</h4><p>Pick a different period from the leftmost dropdown to see prior quarters. Pick an asset class (Buyout, Growth, etc.) to scope the table to one strategy. The scatter and summary cards re-render in sync.</p><figure><img src="screenshots/priv-08-filtered.png" alt="Filtered to one asset class &mdash; scatter and table both scoped." loading="lazy"><figcaption>Filtered to one asset class &mdash; scatter and table both scoped.</figcaption></figure></div>
+</div>
+
+  <div class="step">
+  <div class="n">9</div>
+  <div class="body"><h4>Search by fund name</h4><p>Type into the Filter box to scope by fund name (or asset class substring). Useful for finding a single fund quickly when you have 160 to choose from.</p><figure><img src="screenshots/priv-07-toolbar.png" alt="Toolbar &mdash; period, search, asset-class filter, column picker." loading="lazy"><figcaption>Toolbar &mdash; period, search, asset-class filter, column picker.</figcaption></figure></div>
+</div>
+
+  <div class="step">
+  <div class="n">10</div>
+  <div class="body"><h4>Read the summary cards</h4><p>The four cards at the top tell you the state of the recon at a glance: how many funds are shown after filters, how many match, how many have variance (5&ndash;20%), how many mismatch (&gt; 20%). Cards re-count on every filter change.</p><figure><img src="screenshots/priv-09-cards.png" alt="Summary stats &mdash; counts of funds shown, matched, variance, mismatch." loading="lazy"><figcaption>Summary stats &mdash; counts of funds shown, matched, variance, mismatch.</figcaption></figure></div>
+</div>
+</section>
+
+<div class="footer-cta">
+  <h3>Click a dot, drag a column, switch a metric</h3>
+  <p>The scatter, picker, and resizers are all live.</p>
+  <a href="private-recon.html">Open Private Recon &rsaquo;</a>
+</div>
+
+</main>
+
+<footer class="page-footer">
+  All names, fund identifiers and financial figures shown are fictional and have no relation to any real entity.
+</footer>
+</body>
+</html>

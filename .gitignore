@@ -1,0 +1,36 @@
+# Secrets — never commit
+.env
+.env.*
+*.env
+*.pem
+*.key
+secrets/
+credentials*
+
+# Build scratch (contains private paths + anonymized source DB)
+_dealflow_build/
+_build_log.txt
+_subprocess.stderr.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# Editors / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local Claude / agent caches
+.claude/

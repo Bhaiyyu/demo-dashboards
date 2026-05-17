@@ -1,0 +1,4496 @@
+<!doctype html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Tasks — Dealflow Tracker</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23006d3b'%3E%3Cpath d='M17.75 2c-2.5 0-4.7 1.2-6.1 3.05C10.2 3.2 8 2 5.5 2 3.6 2 2 3.6 2 5.5c0 6.4 5.2 11.6 11.6 11.6.6 0 1.1-.05 1.7-.13v4.53a.5.5 0 0 0 1 0v-4.7c4.6-1.05 8.1-5.15 8.1-10.05C24.4 4.5 21.4 2 17.75 2z'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+  <script src="https://unpkg.com/htmx.org@1.9.12" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="static/app.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans:  ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+          },
+          colors: {
+            // Forest-green ramp (matches Canoe + CRM)
+            primary: {
+              50:'#f0f9f3', 100:'#dcefe2', 200:'#b8dec5', 300:'#8bc7a1',
+              400:'#5fac7c', 500:'#3d9261', 600:'#006d3b', 700:'#005a30',
+              800:'#004a28', 900:'#003a1f',
+            },
+            // Earth/sand accent
+            earth: {
+              50:'#faf8f3', 100:'#f3ede0', 200:'#e6d9bf', 300:'#d4be93',
+              400:'#bfa066', 500:'#a68548', 600:'#8a6b36', 700:'#6b522a',
+            },
+            // Sky/water teal accent — used for "In Progress" status
+            sky2: {
+              50:'#eef7f9', 100:'#d4ebef', 200:'#a8d7df', 300:'#7bc3cf',
+              400:'#4ea4b4', 500:'#3a8a96', 600:'#2d6e78', 700:'#21525a',
+            },
+            // Keep the legacy `brand` key as an alias so older classes still work.
+            brand: {
+              50:'#f0f9f3', 100:'#dcefe2', 200:'#b8dec5', 300:'#8bc7a1',
+              400:'#5fac7c', 500:'#3d9261', 600:'#006d3b', 700:'#005a30',
+              800:'#004a28', 900:'#003a1f',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; background: #f8f9f6; }
+    h1, h2, .serif { font-family: 'Source Serif 4', Georgia, serif; letter-spacing: -0.01em; }
+  </style>
+</head>
+<body class="h-full antialiased text-slate-800">
+  
+  <div class="flex h-full">
+    <aside class="w-64 shrink-0 bg-primary-900 text-white flex flex-col">
+  <div class="px-5 py-5 border-b border-white/10">
+    <div class="flex items-center gap-3">
+      <div class="h-9 w-9 rounded-lg bg-gradient-to-br from-primary-400 to-primary-700 grid place-content-center shadow-sm">
+        <svg class="h-5 w-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.75 2c-2.5 0-4.7 1.2-6.1 3.05C10.2 3.2 8 2 5.5 2 3.6 2 2 3.6 2 5.5c0 6.4 5.2 11.6 11.6 11.6.6 0 1.1-.05 1.7-.13v4.53a.5.5 0 0 0 1 0v-4.7c4.6-1.05 8.1-5.15 8.1-10.05C24.4 4.5 21.4 2 17.75 2z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="serif text-base font-semibold leading-tight">Dealflow Tracker</div>
+        <div class="text-[10px] uppercase tracking-[0.16em] text-primary-200/70">Blue Maple Foundation</div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="px-3 py-4 flex-1 text-sm">
+    <div class="text-[10px] uppercase tracking-wider text-primary-200/60 px-3 mb-2 font-semibold">Workspace</div>
+    <a href="index.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-white/10 ">
+      <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M3 4h14v2H3V4zm0 5h14v2H3V9zm0 5h14v2H3v-2z"/></svg>
+      Pipeline
+    </a>
+    <a href="dashboard.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-white/10 ">
+      <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M2 11h4v7H2v-7zm6-6h4v13H8V5zm6 3h4v10h-4V8z"/></svg>
+      Dashboards
+    </a>
+    <a href="calendar.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-white/10 ">
+      <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M6 2a1 1 0 011 1v1h6V3a1 1 0 112 0v1h1a2 2 0 012 2v11a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2h1V3a1 1 0 011-1zm10 7H4v8h12V9zM4 7h12V6H4v1z" clip-rule="evenodd"/></svg>
+      Calendar
+    </a>
+    <a href="my-tasks.html" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-white/10 bg-white/10 font-semibold">
+      <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a2 2 0 012-2h2.586A2 2 0 019 2.586l1 1A2 2 0 0011.414 4H15a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V4z"/></svg>
+      My Tasks
+    </a>
+  </nav>
+
+  <div class="px-3 py-3 border-t border-white/10">
+    <div class="flex items-center gap-2 px-2 py-2 rounded-lg bg-white/5">
+      <div class="h-8 w-8 rounded-full grid place-content-center text-xs font-semibold text-white"
+           style="background-color: #6366f1">
+        E
+      </div>
+      <div class="flex-1 min-w-0">
+        <div class="text-xs font-semibold truncate">Erin</div>
+        <a href="#" class="text-[11px] text-primary-200/80 hover:text-white">Switch user</a>
+      </div>
+    </div>
+  </div>
+</aside>
+    <main class="flex-1 overflow-y-auto">
+      
+<div class="px-8 py-6 border-b border-slate-200 bg-white">
+  <h1 class="text-2xl font-bold tracking-tight text-slate-900">All open tasks</h1>
+  <p class="text-sm text-slate-500 mt-0.5">Open tasks grouped by due date.</p>
+  <div class="mt-3 inline-flex rounded-lg border border-slate-200 p-0.5 bg-white text-xs font-semibold">
+    <a href="my-tasks.html" class="px-3 py-1.5 rounded-md text-slate-600">My tasks</a>
+    <a href="my-tasks-all.html" class="px-3 py-1.5 rounded-md bg-primary-600 text-white">All open</a>
+  </div>
+</div>
+
+<div class="px-8 py-6 space-y-5">
+  
+
+  <section class="rounded-xl border border-slate-200 bg-white overflow-hidden">
+    <div class="px-4 py-2.5 border-b border-slate-200 bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-600">Due this week (1)</div>
+    <ul class="divide-y divide-slate-100">
+      
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/189" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Management Background Check</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-25.html" class="hover:text-primary-700">Westfall Partners</a>
+        · <a href="fund-12.html" class="hover:text-primary-700">Westfall Partners Strategic Fund IV</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      2026-05-20
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-primary-700
+        ">
+        In Progress
+      </span>
+    </div>
+  </li>
+
+    </ul>
+  </section>
+
+  <section class="rounded-xl border border-slate-200 bg-white overflow-hidden">
+    <div class="px-4 py-2.5 border-b border-slate-200 bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-600">Later (3)</div>
+    <ul class="divide-y divide-slate-100">
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/190" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Initial Performance Assessment</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-25.html" class="hover:text-primary-700">Westfall Partners</a>
+        · <a href="fund-12.html" class="hover:text-primary-700">Westfall Partners Strategic Fund IV</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      2026-05-30
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-rose-700
+        ">
+        Blocked
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/191" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Regulatory Compliance Verification</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-25.html" class="hover:text-primary-700">Westfall Partners</a>
+        · <a href="fund-12.html" class="hover:text-primary-700">Westfall Partners Strategic Fund IV</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      2026-06-04
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-rose-700
+        ">
+        Blocked
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/192" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Impact / Climate Thesis Screen</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-25.html" class="hover:text-primary-700">Westfall Partners</a>
+        · <a href="fund-12.html" class="hover:text-primary-700">Westfall Partners Strategic Fund IV</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      2026-06-05
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-rose-700
+        ">
+        Blocked
+      </span>
+    </div>
+  </li>
+</ul>
+  </section>
+
+  <section class="rounded-xl border border-slate-200 bg-white overflow-hidden">
+    <div class="px-4 py-2.5 border-b border-slate-200 bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-600">No due date (163)</div>
+    <ul class="divide-y divide-slate-100">
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/1" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Fund Strategy Overview</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-1.html" class="hover:text-primary-700">Stonebridge Management</a>
+        · <a href="fund-1.html" class="hover:text-primary-700">Stonebridge Management Flagship Fund II</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/2" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Management Background Check</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-1.html" class="hover:text-primary-700">Stonebridge Management</a>
+        · <a href="fund-1.html" class="hover:text-primary-700">Stonebridge Management Flagship Fund II</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/3" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Initial Performance Assessment</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-1.html" class="hover:text-primary-700">Stonebridge Management</a>
+        · <a href="fund-1.html" class="hover:text-primary-700">Stonebridge Management Flagship Fund II</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/4" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Regulatory Compliance Verification</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-1.html" class="hover:text-primary-700">Stonebridge Management</a>
+        · <a href="fund-1.html" class="hover:text-primary-700">Stonebridge Management Flagship Fund II</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/5" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Impact / Climate Thesis Screen</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-1.html" class="hover:text-primary-700">Stonebridge Management</a>
+        · <a href="fund-1.html" class="hover:text-primary-700">Stonebridge Management Flagship Fund II</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/6" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">In-depth Fund Strategy Analysis</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-1.html" class="hover:text-primary-700">Stonebridge Management</a>
+        · <a href="fund-1.html" class="hover:text-primary-700">Stonebridge Management Flagship Fund II</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/7" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Detailed Performance Evaluation</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-1.html" class="hover:text-primary-700">Stonebridge Management</a>
+        · <a href="fund-1.html" class="hover:text-primary-700">Stonebridge Management Flagship Fund II</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/8" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Operational Risk Assessment</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-1.html" class="hover:text-primary-700">Stonebridge Management</a>
+        · <a href="fund-1.html" class="hover:text-primary-700">Stonebridge Management Flagship Fund II</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/9" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Legal and Structural Review</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-1.html" class="hover:text-primary-700">Stonebridge Management</a>
+        · <a href="fund-1.html" class="hover:text-primary-700">Stonebridge Management Flagship Fund II</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/10" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Reference Calls</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-1.html" class="hover:text-primary-700">Stonebridge Management</a>
+        · <a href="fund-1.html" class="hover:text-primary-700">Stonebridge Management Flagship Fund II</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/11" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Final IC Memo and Pack</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-1.html" class="hover:text-primary-700">Stonebridge Management</a>
+        · <a href="fund-1.html" class="hover:text-primary-700">Stonebridge Management Flagship Fund II</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/12" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q1</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-1.html" class="hover:text-primary-700">Stonebridge Management</a>
+        · <a href="fund-1.html" class="hover:text-primary-700">Stonebridge Management Flagship Fund II</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/13" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q2</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-1.html" class="hover:text-primary-700">Stonebridge Management</a>
+        · <a href="fund-1.html" class="hover:text-primary-700">Stonebridge Management Flagship Fund II</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/14" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q3</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-1.html" class="hover:text-primary-700">Stonebridge Management</a>
+        · <a href="fund-1.html" class="hover:text-primary-700">Stonebridge Management Flagship Fund II</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/15" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q4</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-1.html" class="hover:text-primary-700">Stonebridge Management</a>
+        · <a href="fund-1.html" class="hover:text-primary-700">Stonebridge Management Flagship Fund II</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/16" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Annual ODD Questionnaire</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-1.html" class="hover:text-primary-700">Stonebridge Management</a>
+        · <a href="fund-1.html" class="hover:text-primary-700">Stonebridge Management Flagship Fund II</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/17" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Annual ESG / Impact Report Review</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-1.html" class="hover:text-primary-700">Stonebridge Management</a>
+        · <a href="fund-1.html" class="hover:text-primary-700">Stonebridge Management Flagship Fund II</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/18" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Fund Strategy Overview</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-2.html" class="hover:text-primary-700">Glacier Sustainable Capital</a>
+        · <a href="fund-2.html" class="hover:text-primary-700">Glacier Sustainable Capital Strategic Fund VIII</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/19" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Management Background Check</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-2.html" class="hover:text-primary-700">Glacier Sustainable Capital</a>
+        · <a href="fund-2.html" class="hover:text-primary-700">Glacier Sustainable Capital Strategic Fund VIII</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/20" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Initial Performance Assessment</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-2.html" class="hover:text-primary-700">Glacier Sustainable Capital</a>
+        · <a href="fund-2.html" class="hover:text-primary-700">Glacier Sustainable Capital Strategic Fund VIII</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/21" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Regulatory Compliance Verification</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-2.html" class="hover:text-primary-700">Glacier Sustainable Capital</a>
+        · <a href="fund-2.html" class="hover:text-primary-700">Glacier Sustainable Capital Strategic Fund VIII</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/22" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Impact / Climate Thesis Screen</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-2.html" class="hover:text-primary-700">Glacier Sustainable Capital</a>
+        · <a href="fund-2.html" class="hover:text-primary-700">Glacier Sustainable Capital Strategic Fund VIII</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/23" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">In-depth Fund Strategy Analysis</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-2.html" class="hover:text-primary-700">Glacier Sustainable Capital</a>
+        · <a href="fund-2.html" class="hover:text-primary-700">Glacier Sustainable Capital Strategic Fund VIII</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/24" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Detailed Performance Evaluation</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-2.html" class="hover:text-primary-700">Glacier Sustainable Capital</a>
+        · <a href="fund-2.html" class="hover:text-primary-700">Glacier Sustainable Capital Strategic Fund VIII</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/25" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Operational Risk Assessment</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-2.html" class="hover:text-primary-700">Glacier Sustainable Capital</a>
+        · <a href="fund-2.html" class="hover:text-primary-700">Glacier Sustainable Capital Strategic Fund VIII</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/26" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Legal and Structural Review</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-2.html" class="hover:text-primary-700">Glacier Sustainable Capital</a>
+        · <a href="fund-2.html" class="hover:text-primary-700">Glacier Sustainable Capital Strategic Fund VIII</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/27" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Reference Calls</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-2.html" class="hover:text-primary-700">Glacier Sustainable Capital</a>
+        · <a href="fund-2.html" class="hover:text-primary-700">Glacier Sustainable Capital Strategic Fund VIII</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/28" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Final IC Memo and Pack</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-2.html" class="hover:text-primary-700">Glacier Sustainable Capital</a>
+        · <a href="fund-2.html" class="hover:text-primary-700">Glacier Sustainable Capital Strategic Fund VIII</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/29" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q1</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-2.html" class="hover:text-primary-700">Glacier Sustainable Capital</a>
+        · <a href="fund-2.html" class="hover:text-primary-700">Glacier Sustainable Capital Strategic Fund VIII</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/30" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q2</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-2.html" class="hover:text-primary-700">Glacier Sustainable Capital</a>
+        · <a href="fund-2.html" class="hover:text-primary-700">Glacier Sustainable Capital Strategic Fund VIII</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/31" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q3</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-2.html" class="hover:text-primary-700">Glacier Sustainable Capital</a>
+        · <a href="fund-2.html" class="hover:text-primary-700">Glacier Sustainable Capital Strategic Fund VIII</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/32" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q4</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-2.html" class="hover:text-primary-700">Glacier Sustainable Capital</a>
+        · <a href="fund-2.html" class="hover:text-primary-700">Glacier Sustainable Capital Strategic Fund VIII</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/33" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Annual ODD Questionnaire</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-2.html" class="hover:text-primary-700">Glacier Sustainable Capital</a>
+        · <a href="fund-2.html" class="hover:text-primary-700">Glacier Sustainable Capital Strategic Fund VIII</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/34" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Annual ESG / Impact Report Review</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-2.html" class="hover:text-primary-700">Glacier Sustainable Capital</a>
+        · <a href="fund-2.html" class="hover:text-primary-700">Glacier Sustainable Capital Strategic Fund VIII</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/35" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Fund Strategy Overview</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-3.html" class="hover:text-primary-700">Granite Partners</a>
+        · <a href="fund-3.html" class="hover:text-primary-700">Granite Partners Fund V</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/36" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Management Background Check</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-3.html" class="hover:text-primary-700">Granite Partners</a>
+        · <a href="fund-3.html" class="hover:text-primary-700">Granite Partners Fund V</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/37" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Initial Performance Assessment</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-3.html" class="hover:text-primary-700">Granite Partners</a>
+        · <a href="fund-3.html" class="hover:text-primary-700">Granite Partners Fund V</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/38" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Regulatory Compliance Verification</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-3.html" class="hover:text-primary-700">Granite Partners</a>
+        · <a href="fund-3.html" class="hover:text-primary-700">Granite Partners Fund V</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/39" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Impact / Climate Thesis Screen</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-3.html" class="hover:text-primary-700">Granite Partners</a>
+        · <a href="fund-3.html" class="hover:text-primary-700">Granite Partners Fund V</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/40" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">In-depth Fund Strategy Analysis</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-3.html" class="hover:text-primary-700">Granite Partners</a>
+        · <a href="fund-3.html" class="hover:text-primary-700">Granite Partners Fund V</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/41" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Detailed Performance Evaluation</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-3.html" class="hover:text-primary-700">Granite Partners</a>
+        · <a href="fund-3.html" class="hover:text-primary-700">Granite Partners Fund V</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/42" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Operational Risk Assessment</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-3.html" class="hover:text-primary-700">Granite Partners</a>
+        · <a href="fund-3.html" class="hover:text-primary-700">Granite Partners Fund V</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/43" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Legal and Structural Review</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-3.html" class="hover:text-primary-700">Granite Partners</a>
+        · <a href="fund-3.html" class="hover:text-primary-700">Granite Partners Fund V</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/44" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Reference Calls</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-3.html" class="hover:text-primary-700">Granite Partners</a>
+        · <a href="fund-3.html" class="hover:text-primary-700">Granite Partners Fund V</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/45" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Final IC Memo and Pack</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-3.html" class="hover:text-primary-700">Granite Partners</a>
+        · <a href="fund-3.html" class="hover:text-primary-700">Granite Partners Fund V</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/46" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q1</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-3.html" class="hover:text-primary-700">Granite Partners</a>
+        · <a href="fund-3.html" class="hover:text-primary-700">Granite Partners Fund V</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/47" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q2</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-3.html" class="hover:text-primary-700">Granite Partners</a>
+        · <a href="fund-3.html" class="hover:text-primary-700">Granite Partners Fund V</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/48" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q3</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-3.html" class="hover:text-primary-700">Granite Partners</a>
+        · <a href="fund-3.html" class="hover:text-primary-700">Granite Partners Fund V</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/49" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q4</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-3.html" class="hover:text-primary-700">Granite Partners</a>
+        · <a href="fund-3.html" class="hover:text-primary-700">Granite Partners Fund V</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/50" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Annual ODD Questionnaire</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-3.html" class="hover:text-primary-700">Granite Partners</a>
+        · <a href="fund-3.html" class="hover:text-primary-700">Granite Partners Fund V</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/51" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Annual ESG / Impact Report Review</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-3.html" class="hover:text-primary-700">Granite Partners</a>
+        · <a href="fund-3.html" class="hover:text-primary-700">Granite Partners Fund V</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/52" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Fund Strategy Overview</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-12.html" class="hover:text-primary-700">Pinewood Group</a>
+        · <a href="fund-4.html" class="hover:text-primary-700">Pinewood Group Fund I</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/53" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Management Background Check</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-12.html" class="hover:text-primary-700">Pinewood Group</a>
+        · <a href="fund-4.html" class="hover:text-primary-700">Pinewood Group Fund I</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/54" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Initial Performance Assessment</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-12.html" class="hover:text-primary-700">Pinewood Group</a>
+        · <a href="fund-4.html" class="hover:text-primary-700">Pinewood Group Fund I</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/55" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Regulatory Compliance Verification</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-12.html" class="hover:text-primary-700">Pinewood Group</a>
+        · <a href="fund-4.html" class="hover:text-primary-700">Pinewood Group Fund I</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/56" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Impact / Climate Thesis Screen</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-12.html" class="hover:text-primary-700">Pinewood Group</a>
+        · <a href="fund-4.html" class="hover:text-primary-700">Pinewood Group Fund I</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/57" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">In-depth Fund Strategy Analysis</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-12.html" class="hover:text-primary-700">Pinewood Group</a>
+        · <a href="fund-4.html" class="hover:text-primary-700">Pinewood Group Fund I</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/58" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Detailed Performance Evaluation</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-12.html" class="hover:text-primary-700">Pinewood Group</a>
+        · <a href="fund-4.html" class="hover:text-primary-700">Pinewood Group Fund I</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/59" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Operational Risk Assessment</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-12.html" class="hover:text-primary-700">Pinewood Group</a>
+        · <a href="fund-4.html" class="hover:text-primary-700">Pinewood Group Fund I</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/60" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Legal and Structural Review</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-12.html" class="hover:text-primary-700">Pinewood Group</a>
+        · <a href="fund-4.html" class="hover:text-primary-700">Pinewood Group Fund I</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/61" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Reference Calls</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-12.html" class="hover:text-primary-700">Pinewood Group</a>
+        · <a href="fund-4.html" class="hover:text-primary-700">Pinewood Group Fund I</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/62" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Final IC Memo and Pack</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-12.html" class="hover:text-primary-700">Pinewood Group</a>
+        · <a href="fund-4.html" class="hover:text-primary-700">Pinewood Group Fund I</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/63" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q1</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-12.html" class="hover:text-primary-700">Pinewood Group</a>
+        · <a href="fund-4.html" class="hover:text-primary-700">Pinewood Group Fund I</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/64" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q2</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-12.html" class="hover:text-primary-700">Pinewood Group</a>
+        · <a href="fund-4.html" class="hover:text-primary-700">Pinewood Group Fund I</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/65" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q3</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-12.html" class="hover:text-primary-700">Pinewood Group</a>
+        · <a href="fund-4.html" class="hover:text-primary-700">Pinewood Group Fund I</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/66" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q4</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-12.html" class="hover:text-primary-700">Pinewood Group</a>
+        · <a href="fund-4.html" class="hover:text-primary-700">Pinewood Group Fund I</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/67" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Annual ODD Questionnaire</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-12.html" class="hover:text-primary-700">Pinewood Group</a>
+        · <a href="fund-4.html" class="hover:text-primary-700">Pinewood Group Fund I</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/68" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Annual ESG / Impact Report Review</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-12.html" class="hover:text-primary-700">Pinewood Group</a>
+        · <a href="fund-4.html" class="hover:text-primary-700">Pinewood Group Fund I</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/69" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Fund Strategy Overview</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-14.html" class="hover:text-primary-700">Pinecrest Strategies</a>
+        · <a href="fund-5.html" class="hover:text-primary-700">Pinecrest Strategies Strategic Fund IV</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/70" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Management Background Check</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-14.html" class="hover:text-primary-700">Pinecrest Strategies</a>
+        · <a href="fund-5.html" class="hover:text-primary-700">Pinecrest Strategies Strategic Fund IV</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/71" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Initial Performance Assessment</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-14.html" class="hover:text-primary-700">Pinecrest Strategies</a>
+        · <a href="fund-5.html" class="hover:text-primary-700">Pinecrest Strategies Strategic Fund IV</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/72" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Regulatory Compliance Verification</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-14.html" class="hover:text-primary-700">Pinecrest Strategies</a>
+        · <a href="fund-5.html" class="hover:text-primary-700">Pinecrest Strategies Strategic Fund IV</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/73" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Impact / Climate Thesis Screen</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-14.html" class="hover:text-primary-700">Pinecrest Strategies</a>
+        · <a href="fund-5.html" class="hover:text-primary-700">Pinecrest Strategies Strategic Fund IV</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/74" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">In-depth Fund Strategy Analysis</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-14.html" class="hover:text-primary-700">Pinecrest Strategies</a>
+        · <a href="fund-5.html" class="hover:text-primary-700">Pinecrest Strategies Strategic Fund IV</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/75" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Detailed Performance Evaluation</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-14.html" class="hover:text-primary-700">Pinecrest Strategies</a>
+        · <a href="fund-5.html" class="hover:text-primary-700">Pinecrest Strategies Strategic Fund IV</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/76" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Operational Risk Assessment</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-14.html" class="hover:text-primary-700">Pinecrest Strategies</a>
+        · <a href="fund-5.html" class="hover:text-primary-700">Pinecrest Strategies Strategic Fund IV</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/77" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Legal and Structural Review</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-14.html" class="hover:text-primary-700">Pinecrest Strategies</a>
+        · <a href="fund-5.html" class="hover:text-primary-700">Pinecrest Strategies Strategic Fund IV</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/78" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Reference Calls</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-14.html" class="hover:text-primary-700">Pinecrest Strategies</a>
+        · <a href="fund-5.html" class="hover:text-primary-700">Pinecrest Strategies Strategic Fund IV</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/79" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Final IC Memo and Pack</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-14.html" class="hover:text-primary-700">Pinecrest Strategies</a>
+        · <a href="fund-5.html" class="hover:text-primary-700">Pinecrest Strategies Strategic Fund IV</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/80" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q1</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-14.html" class="hover:text-primary-700">Pinecrest Strategies</a>
+        · <a href="fund-5.html" class="hover:text-primary-700">Pinecrest Strategies Strategic Fund IV</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/81" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q2</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-14.html" class="hover:text-primary-700">Pinecrest Strategies</a>
+        · <a href="fund-5.html" class="hover:text-primary-700">Pinecrest Strategies Strategic Fund IV</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/82" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q3</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-14.html" class="hover:text-primary-700">Pinecrest Strategies</a>
+        · <a href="fund-5.html" class="hover:text-primary-700">Pinecrest Strategies Strategic Fund IV</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/83" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q4</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-14.html" class="hover:text-primary-700">Pinecrest Strategies</a>
+        · <a href="fund-5.html" class="hover:text-primary-700">Pinecrest Strategies Strategic Fund IV</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/84" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Annual ODD Questionnaire</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-14.html" class="hover:text-primary-700">Pinecrest Strategies</a>
+        · <a href="fund-5.html" class="hover:text-primary-700">Pinecrest Strategies Strategic Fund IV</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/85" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Annual ESG / Impact Report Review</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-14.html" class="hover:text-primary-700">Pinecrest Strategies</a>
+        · <a href="fund-5.html" class="hover:text-primary-700">Pinecrest Strategies Strategic Fund IV</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/86" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Fund Strategy Overview</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-20.html" class="hover:text-primary-700">Meadowlark Holdings</a>
+        · <a href="fund-6.html" class="hover:text-primary-700">Meadowlark Holdings Fund III</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/87" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Management Background Check</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-20.html" class="hover:text-primary-700">Meadowlark Holdings</a>
+        · <a href="fund-6.html" class="hover:text-primary-700">Meadowlark Holdings Fund III</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/88" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Initial Performance Assessment</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-20.html" class="hover:text-primary-700">Meadowlark Holdings</a>
+        · <a href="fund-6.html" class="hover:text-primary-700">Meadowlark Holdings Fund III</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/89" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Regulatory Compliance Verification</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-20.html" class="hover:text-primary-700">Meadowlark Holdings</a>
+        · <a href="fund-6.html" class="hover:text-primary-700">Meadowlark Holdings Fund III</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/90" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Impact / Climate Thesis Screen</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-20.html" class="hover:text-primary-700">Meadowlark Holdings</a>
+        · <a href="fund-6.html" class="hover:text-primary-700">Meadowlark Holdings Fund III</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/91" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">In-depth Fund Strategy Analysis</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-20.html" class="hover:text-primary-700">Meadowlark Holdings</a>
+        · <a href="fund-6.html" class="hover:text-primary-700">Meadowlark Holdings Fund III</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/92" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Detailed Performance Evaluation</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-20.html" class="hover:text-primary-700">Meadowlark Holdings</a>
+        · <a href="fund-6.html" class="hover:text-primary-700">Meadowlark Holdings Fund III</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/93" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Operational Risk Assessment</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-20.html" class="hover:text-primary-700">Meadowlark Holdings</a>
+        · <a href="fund-6.html" class="hover:text-primary-700">Meadowlark Holdings Fund III</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/94" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Legal and Structural Review</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-20.html" class="hover:text-primary-700">Meadowlark Holdings</a>
+        · <a href="fund-6.html" class="hover:text-primary-700">Meadowlark Holdings Fund III</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/95" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Reference Calls</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-20.html" class="hover:text-primary-700">Meadowlark Holdings</a>
+        · <a href="fund-6.html" class="hover:text-primary-700">Meadowlark Holdings Fund III</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/96" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Final IC Memo and Pack</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-20.html" class="hover:text-primary-700">Meadowlark Holdings</a>
+        · <a href="fund-6.html" class="hover:text-primary-700">Meadowlark Holdings Fund III</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/97" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q1</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-20.html" class="hover:text-primary-700">Meadowlark Holdings</a>
+        · <a href="fund-6.html" class="hover:text-primary-700">Meadowlark Holdings Fund III</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/98" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q2</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-20.html" class="hover:text-primary-700">Meadowlark Holdings</a>
+        · <a href="fund-6.html" class="hover:text-primary-700">Meadowlark Holdings Fund III</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/99" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q3</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-20.html" class="hover:text-primary-700">Meadowlark Holdings</a>
+        · <a href="fund-6.html" class="hover:text-primary-700">Meadowlark Holdings Fund III</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/100" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q4</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-20.html" class="hover:text-primary-700">Meadowlark Holdings</a>
+        · <a href="fund-6.html" class="hover:text-primary-700">Meadowlark Holdings Fund III</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/101" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Annual ODD Questionnaire</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-20.html" class="hover:text-primary-700">Meadowlark Holdings</a>
+        · <a href="fund-6.html" class="hover:text-primary-700">Meadowlark Holdings Fund III</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/102" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Annual ESG / Impact Report Review</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-20.html" class="hover:text-primary-700">Meadowlark Holdings</a>
+        · <a href="fund-6.html" class="hover:text-primary-700">Meadowlark Holdings Fund III</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/103" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Fund Strategy Overview</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-21.html" class="hover:text-primary-700">Rimrock Investments</a>
+        · <a href="fund-7.html" class="hover:text-primary-700">Rimrock Investments Fund VII</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/104" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Management Background Check</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-21.html" class="hover:text-primary-700">Rimrock Investments</a>
+        · <a href="fund-7.html" class="hover:text-primary-700">Rimrock Investments Fund VII</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/105" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Initial Performance Assessment</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-21.html" class="hover:text-primary-700">Rimrock Investments</a>
+        · <a href="fund-7.html" class="hover:text-primary-700">Rimrock Investments Fund VII</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/106" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Regulatory Compliance Verification</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-21.html" class="hover:text-primary-700">Rimrock Investments</a>
+        · <a href="fund-7.html" class="hover:text-primary-700">Rimrock Investments Fund VII</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/107" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Impact / Climate Thesis Screen</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-21.html" class="hover:text-primary-700">Rimrock Investments</a>
+        · <a href="fund-7.html" class="hover:text-primary-700">Rimrock Investments Fund VII</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/108" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">In-depth Fund Strategy Analysis</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-21.html" class="hover:text-primary-700">Rimrock Investments</a>
+        · <a href="fund-7.html" class="hover:text-primary-700">Rimrock Investments Fund VII</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/109" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Detailed Performance Evaluation</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-21.html" class="hover:text-primary-700">Rimrock Investments</a>
+        · <a href="fund-7.html" class="hover:text-primary-700">Rimrock Investments Fund VII</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/110" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Operational Risk Assessment</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-21.html" class="hover:text-primary-700">Rimrock Investments</a>
+        · <a href="fund-7.html" class="hover:text-primary-700">Rimrock Investments Fund VII</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/111" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Legal and Structural Review</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-21.html" class="hover:text-primary-700">Rimrock Investments</a>
+        · <a href="fund-7.html" class="hover:text-primary-700">Rimrock Investments Fund VII</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/112" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Reference Calls</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-21.html" class="hover:text-primary-700">Rimrock Investments</a>
+        · <a href="fund-7.html" class="hover:text-primary-700">Rimrock Investments Fund VII</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/113" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Final IC Memo and Pack</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-21.html" class="hover:text-primary-700">Rimrock Investments</a>
+        · <a href="fund-7.html" class="hover:text-primary-700">Rimrock Investments Fund VII</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/114" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q1</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-21.html" class="hover:text-primary-700">Rimrock Investments</a>
+        · <a href="fund-7.html" class="hover:text-primary-700">Rimrock Investments Fund VII</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/115" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q2</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-21.html" class="hover:text-primary-700">Rimrock Investments</a>
+        · <a href="fund-7.html" class="hover:text-primary-700">Rimrock Investments Fund VII</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/116" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q3</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-21.html" class="hover:text-primary-700">Rimrock Investments</a>
+        · <a href="fund-7.html" class="hover:text-primary-700">Rimrock Investments Fund VII</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/117" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q4</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-21.html" class="hover:text-primary-700">Rimrock Investments</a>
+        · <a href="fund-7.html" class="hover:text-primary-700">Rimrock Investments Fund VII</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/118" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Annual ODD Questionnaire</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-21.html" class="hover:text-primary-700">Rimrock Investments</a>
+        · <a href="fund-7.html" class="hover:text-primary-700">Rimrock Investments Fund VII</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/119" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Annual ESG / Impact Report Review</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-21.html" class="hover:text-primary-700">Rimrock Investments</a>
+        · <a href="fund-7.html" class="hover:text-primary-700">Rimrock Investments Fund VII</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/120" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Fund Strategy Overview</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-24.html" class="hover:text-primary-700">Eaglecrest Impact Partners</a>
+        · <a href="fund-8.html" class="hover:text-primary-700">Eaglecrest Impact Partners Fund IX</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/121" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Management Background Check</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-24.html" class="hover:text-primary-700">Eaglecrest Impact Partners</a>
+        · <a href="fund-8.html" class="hover:text-primary-700">Eaglecrest Impact Partners Fund IX</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/122" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Initial Performance Assessment</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-24.html" class="hover:text-primary-700">Eaglecrest Impact Partners</a>
+        · <a href="fund-8.html" class="hover:text-primary-700">Eaglecrest Impact Partners Fund IX</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/123" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Regulatory Compliance Verification</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-24.html" class="hover:text-primary-700">Eaglecrest Impact Partners</a>
+        · <a href="fund-8.html" class="hover:text-primary-700">Eaglecrest Impact Partners Fund IX</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/124" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Impact / Climate Thesis Screen</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-24.html" class="hover:text-primary-700">Eaglecrest Impact Partners</a>
+        · <a href="fund-8.html" class="hover:text-primary-700">Eaglecrest Impact Partners Fund IX</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/125" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">In-depth Fund Strategy Analysis</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-24.html" class="hover:text-primary-700">Eaglecrest Impact Partners</a>
+        · <a href="fund-8.html" class="hover:text-primary-700">Eaglecrest Impact Partners Fund IX</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/126" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Detailed Performance Evaluation</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-24.html" class="hover:text-primary-700">Eaglecrest Impact Partners</a>
+        · <a href="fund-8.html" class="hover:text-primary-700">Eaglecrest Impact Partners Fund IX</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/127" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Operational Risk Assessment</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-24.html" class="hover:text-primary-700">Eaglecrest Impact Partners</a>
+        · <a href="fund-8.html" class="hover:text-primary-700">Eaglecrest Impact Partners Fund IX</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/128" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Legal and Structural Review</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-24.html" class="hover:text-primary-700">Eaglecrest Impact Partners</a>
+        · <a href="fund-8.html" class="hover:text-primary-700">Eaglecrest Impact Partners Fund IX</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/129" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Reference Calls</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-24.html" class="hover:text-primary-700">Eaglecrest Impact Partners</a>
+        · <a href="fund-8.html" class="hover:text-primary-700">Eaglecrest Impact Partners Fund IX</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/130" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Final IC Memo and Pack</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-24.html" class="hover:text-primary-700">Eaglecrest Impact Partners</a>
+        · <a href="fund-8.html" class="hover:text-primary-700">Eaglecrest Impact Partners Fund IX</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/131" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q1</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-24.html" class="hover:text-primary-700">Eaglecrest Impact Partners</a>
+        · <a href="fund-8.html" class="hover:text-primary-700">Eaglecrest Impact Partners Fund IX</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/132" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q2</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-24.html" class="hover:text-primary-700">Eaglecrest Impact Partners</a>
+        · <a href="fund-8.html" class="hover:text-primary-700">Eaglecrest Impact Partners Fund IX</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/133" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q3</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-24.html" class="hover:text-primary-700">Eaglecrest Impact Partners</a>
+        · <a href="fund-8.html" class="hover:text-primary-700">Eaglecrest Impact Partners Fund IX</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/134" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q4</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-24.html" class="hover:text-primary-700">Eaglecrest Impact Partners</a>
+        · <a href="fund-8.html" class="hover:text-primary-700">Eaglecrest Impact Partners Fund IX</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/135" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Annual ODD Questionnaire</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-24.html" class="hover:text-primary-700">Eaglecrest Impact Partners</a>
+        · <a href="fund-8.html" class="hover:text-primary-700">Eaglecrest Impact Partners Fund IX</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/136" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Annual ESG / Impact Report Review</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-24.html" class="hover:text-primary-700">Eaglecrest Impact Partners</a>
+        · <a href="fund-8.html" class="hover:text-primary-700">Eaglecrest Impact Partners Fund IX</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/155" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Management Background Check</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-22.html" class="hover:text-primary-700">Falconcrest Asset Management</a>
+        · <a href="fund-10.html" class="hover:text-primary-700">Falconcrest Asset Management Fund I</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-primary-700
+        ">
+        In Progress
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/156" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Initial Performance Assessment</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-22.html" class="hover:text-primary-700">Falconcrest Asset Management</a>
+        · <a href="fund-10.html" class="hover:text-primary-700">Falconcrest Asset Management Fund I</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-rose-700
+        ">
+        Blocked
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/158" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Impact / Climate Thesis Screen</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-22.html" class="hover:text-primary-700">Falconcrest Asset Management</a>
+        · <a href="fund-10.html" class="hover:text-primary-700">Falconcrest Asset Management Fund I</a>
+        · Screening
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/159" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">In-depth Fund Strategy Analysis</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-22.html" class="hover:text-primary-700">Falconcrest Asset Management</a>
+        · <a href="fund-10.html" class="hover:text-primary-700">Falconcrest Asset Management Fund I</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-primary-700
+        ">
+        In Progress
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/160" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Detailed Performance Evaluation</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-22.html" class="hover:text-primary-700">Falconcrest Asset Management</a>
+        · <a href="fund-10.html" class="hover:text-primary-700">Falconcrest Asset Management Fund I</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-primary-700
+        ">
+        In Progress
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/161" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Operational Risk Assessment</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-22.html" class="hover:text-primary-700">Falconcrest Asset Management</a>
+        · <a href="fund-10.html" class="hover:text-primary-700">Falconcrest Asset Management Fund I</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-primary-700
+        ">
+        In Progress
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/162" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Legal and Structural Review</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-22.html" class="hover:text-primary-700">Falconcrest Asset Management</a>
+        · <a href="fund-10.html" class="hover:text-primary-700">Falconcrest Asset Management Fund I</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-rose-700
+        ">
+        Blocked
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/163" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Reference Calls</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-22.html" class="hover:text-primary-700">Falconcrest Asset Management</a>
+        · <a href="fund-10.html" class="hover:text-primary-700">Falconcrest Asset Management Fund I</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/164" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Final IC Memo and Pack</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-22.html" class="hover:text-primary-700">Falconcrest Asset Management</a>
+        · <a href="fund-10.html" class="hover:text-primary-700">Falconcrest Asset Management Fund I</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/165" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q1</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-22.html" class="hover:text-primary-700">Falconcrest Asset Management</a>
+        · <a href="fund-10.html" class="hover:text-primary-700">Falconcrest Asset Management Fund I</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/166" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q2</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-22.html" class="hover:text-primary-700">Falconcrest Asset Management</a>
+        · <a href="fund-10.html" class="hover:text-primary-700">Falconcrest Asset Management Fund I</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/167" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q3</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-22.html" class="hover:text-primary-700">Falconcrest Asset Management</a>
+        · <a href="fund-10.html" class="hover:text-primary-700">Falconcrest Asset Management Fund I</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/168" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q4</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-22.html" class="hover:text-primary-700">Falconcrest Asset Management</a>
+        · <a href="fund-10.html" class="hover:text-primary-700">Falconcrest Asset Management Fund I</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/169" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Annual ODD Questionnaire</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-22.html" class="hover:text-primary-700">Falconcrest Asset Management</a>
+        · <a href="fund-10.html" class="hover:text-primary-700">Falconcrest Asset Management Fund I</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/170" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Annual ESG / Impact Report Review</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-22.html" class="hover:text-primary-700">Falconcrest Asset Management</a>
+        · <a href="fund-10.html" class="hover:text-primary-700">Falconcrest Asset Management Fund I</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/193" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">In-depth Fund Strategy Analysis</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-25.html" class="hover:text-primary-700">Westfall Partners</a>
+        · <a href="fund-12.html" class="hover:text-primary-700">Westfall Partners Strategic Fund IV</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/194" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Detailed Performance Evaluation</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-25.html" class="hover:text-primary-700">Westfall Partners</a>
+        · <a href="fund-12.html" class="hover:text-primary-700">Westfall Partners Strategic Fund IV</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/195" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Operational Risk Assessment</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-25.html" class="hover:text-primary-700">Westfall Partners</a>
+        · <a href="fund-12.html" class="hover:text-primary-700">Westfall Partners Strategic Fund IV</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/196" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Legal and Structural Review</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-25.html" class="hover:text-primary-700">Westfall Partners</a>
+        · <a href="fund-12.html" class="hover:text-primary-700">Westfall Partners Strategic Fund IV</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/197" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Reference Calls</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-25.html" class="hover:text-primary-700">Westfall Partners</a>
+        · <a href="fund-12.html" class="hover:text-primary-700">Westfall Partners Strategic Fund IV</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/198" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Final IC Memo and Pack</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-25.html" class="hover:text-primary-700">Westfall Partners</a>
+        · <a href="fund-12.html" class="hover:text-primary-700">Westfall Partners Strategic Fund IV</a>
+        · Diligence
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/199" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q1</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-25.html" class="hover:text-primary-700">Westfall Partners</a>
+        · <a href="fund-12.html" class="hover:text-primary-700">Westfall Partners Strategic Fund IV</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/200" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q2</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-25.html" class="hover:text-primary-700">Westfall Partners</a>
+        · <a href="fund-12.html" class="hover:text-primary-700">Westfall Partners Strategic Fund IV</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/201" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q3</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-25.html" class="hover:text-primary-700">Westfall Partners</a>
+        · <a href="fund-12.html" class="hover:text-primary-700">Westfall Partners Strategic Fund IV</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/202" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Quarterly Check-In Q4</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-25.html" class="hover:text-primary-700">Westfall Partners</a>
+        · <a href="fund-12.html" class="hover:text-primary-700">Westfall Partners Strategic Fund IV</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/203" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Annual ODD Questionnaire</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-25.html" class="hover:text-primary-700">Westfall Partners</a>
+        · <a href="fund-12.html" class="hover:text-primary-700">Westfall Partners Strategic Fund IV</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+
+  <li class="px-4 py-3 hover:bg-slate-50/70 grid grid-cols-12 items-center gap-3">
+    <button hx-get="/tasks/204" hx-target="#modal-container" hx-swap="innerHTML"
+            class="col-span-6 text-left">
+      <div class="font-medium text-slate-900 text-sm">Annual ESG / Impact Report Review</div>
+      <div class="text-[11px] text-slate-500 mt-0.5">
+        <a href="manager-25.html" class="hover:text-primary-700">Westfall Partners</a>
+        · <a href="fund-12.html" class="hover:text-primary-700">Westfall Partners Strategic Fund IV</a>
+        · Monitoring
+      </div>
+    </button>
+    <div class="col-span-3">
+      
+        <span class="text-xs text-slate-400">Unassigned</span>
+      
+    </div>
+    <div class="col-span-2 text-xs font-mono text-slate-600">
+      —
+    </div>
+    <div class="col-span-1 text-right">
+      <span class="text-[11px] font-semibold
+        text-slate-500">
+        Not started
+      </span>
+    </div>
+  </li>
+</ul>
+  </section>
+</div>
+
+    </main>
+  </div>
+  
+
+  <div id="modal-container"></div>
+</body>
+</html>
